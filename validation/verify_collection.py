@@ -106,13 +106,19 @@ def checked_msbf_table(folder, entry, page):
                 "MSBF: detail page changes the scenario or denominator")
 
 
+def offline_registry(path, variable):
+    source = path.read_text(encoding="utf-8").strip()
+    prefix = f"window.{variable} = "
+    require(source.startswith(prefix) and source.endswith(";"), f"Invalid offline registry: {path.name}")
+    return json.loads(source[len(prefix):-1])
+
+
 def check_website(root, checked):
     site = root / "site"
-    registry = (site / "portfolio-cases.js").read_text(encoding="utf-8").strip()
-    prefix = "window.ForensicCasesV2 = "
-    require(registry.startswith(prefix) and registry.endswith(";"), "Invalid offline case registry")
-    data = json.loads(registry[len(prefix):-1])
+    data = offline_registry(site / "portfolio-cases.js", "ForensicCasesV2")
+    live_inputs = offline_registry(site / "portfolio-inputs.js", "ForensicCaseInputs")
     cases = [*data["portfolio"], data["public_story"]]
+    require(set(live_inputs) == {case["slug"] for case in cases}, "Missing or unrecognized live case input")
     require(len({entry["slug"] for entry in cases}) == len(cases) == len(checked),
             "Missing, repeated or extra portfolio entry")
     seen = set()
@@ -121,6 +127,12 @@ def check_website(root, checked):
         require(name is not None and name not in seen, f"Unknown or repeated source in {entry['slug']}")
         seen.add(name)
         folder = root / "examples" / name
+        source_strings = live_inputs[entry["slug"]]
+        require(set(source_strings) == {"csv", "contractText"}, f"{name}: unexpected live input fields")
+        for key, filename, identity in (("csv", "input.csv", "input_sha256"), ("contractText", "contract.json", "contract_sha256")):
+            encoded = source_strings[key].encode("utf-8")
+            require(encoded == (folder / filename).read_bytes() and sha256(encoded).hexdigest() == entry["report"][identity],
+                    f"{name}: wrong embedded {filename} in the live workbench")
         case = read_json(folder / "case.json")
         for key in ("title", "project", "question", "scope", "answer", "interpretation", "source_url", "metrics"):
             require(entry[key] == case[key], f"{name}: displayed {key} differs from case evidence")

@@ -19,12 +19,64 @@
     if (alert.rule==="Format_Inconsistency") return count(alert.count)+" of "+count(alert.denominator)+" observed entries have a different width from the most common width.";
     return count(field.distinct)+" distinct values across "+count(field.observed)+" observed entries.";
   }
+  function frequentValues(field, values) {
+    const disclosure=node("details",undefined,"frequency-inspector");
+    disclosure.append(node("summary","Show most frequent values"));
+    const privacy=node("p","Opening this list displays raw cell values on this screen. They stay in this tab and are omitted from the saved scorecard.","hint");
+    const panel=node("div",undefined,"frequency-panel");
+    disclosure.append(privacy,panel);
+    disclosure.addEventListener("toggle",()=>{
+      panel.replaceChildren();
+      if (!disclosure.open) return;
+      panel.append(node("p",count(field.observed)+" of "+count(field.observed+field.missing)+" records have observed values. Missing entries excluded below · "+count(field.physical_missing)+" empty · "+count(field.placeholder_missing)+" other missing markers."));
+      if (!field.observed) {
+        panel.append(node("p","No observed values in this field."));
+        return;
+      }
+      const table=node("table",undefined,"frequency-table");
+      table.append(node("caption","Most frequent observed values"));
+      const head=node("thead"), labels=node("tr");
+      for (const label of ["Exact value","Occurrences","Share of observed"]) {
+        const th=node("th",label); th.scope="col"; labels.append(th);
+      }
+      head.append(labels);
+      const body=node("tbody");
+      for (const {value,count:occurrences} of values) {
+        const tr=node("tr"), cell=node("th"); cell.scope="row";
+        cell.append(node("code",JSON.stringify(value)));
+        tr.append(cell,node("td",count(occurrences)),node("td",pct(100*occurrences/field.observed)));
+        body.append(tr);
+      }
+      table.append(head,body);
+      panel.append(table,node("p","Showing "+count(values.length)+" of "+count(field.distinct)+" distinct observed values. Quotes preserve spaces and leading zeroes. Ties follow first appearance.","hint"));
+    });
+    return disclosure;
+  }
+  function renderDiscovery(report, sourceNote) {
+    el("grain-note").textContent=sourceNote || "Start by asking what one record represents. A value that appears once on each row is a possible key. Confirm its meaning with the source owner.";
+    const definitions=[
+      ["Populated on every row",c=>c.observed===report.rows],
+      ["Contain repeated values",c=>c.distinct<c.observed],
+      ["Distinct value on every row",c=>c.distinct===report.rows && c.observed===report.rows]
+    ];
+    const list=el("file-profile"); list.replaceChildren();
+    for (const [label,test] of definitions) {
+      const fields=report.columns.filter(test).map(c=>c.field);
+      const item=node("div"), summary=node("dd");
+      summary.append(node("strong",count(fields.length)+" of "+count(report.field_count)+" fields"));
+      if (fields.length) {
+        const visible=fields.slice(0,3).join(", ");
+        summary.append(node("span",visible+(fields.length>3?" and "+count(fields.length-3)+" more":"")));
+      }
+      item.append(node("dt",label),summary); list.append(item);
+    }
+  }
   function renderFields() {
     const out=el("field-results");
     out.replaceChildren();
     const fields=current.report.columns.filter(c=>el("show-fields").value==="all" || c.alerts.length);
     if (!fields.length) { out.append(node("p","No fields triggered a default scoring rule under this profile.","hint")); return; }
-    const active = fields.find(c=>c.alerts.length);
+    const active = fields.find(c=>c.alerts.length) || fields[0];
     fields.forEach(c=>{
       const details=node("details",undefined,"field");
       const summary=node("summary");
@@ -41,19 +93,29 @@
           list.append(item);
         }
         body.append(list);
-      } else body.append(node("p","The active thresholds produced no scoring flags. A field can still contain plausible but incorrect values.","hint"));
+      } else body.append(node("p","No pattern crossed a scoring threshold. Explore the values to see how this field is used.","hint"));
+      body.append(frequentValues(c,current.topValues[current.report.columns.indexOf(c)]));
       details.append(summary,body); details.open = c===active;
       out.append(details);
     });
   }
   function renderResult(state) {
-    const {report:r, name, sample, duplicate}=state;
+    const {report:r, name, sample, duplicate, sourceCase}=state;
+    const grainNotes={
+      original:"One row is one generated intake record in the original demonstration.",
+      central_park:"One row is one daily observation at the Central Park station in October 2024.",
+      cds_offers:"One source row represents one simulated application on the selected baseline run."
+    };
+    const scope=sourceCase?.scope || grainNotes[sample];
+    renderDiscovery(r,scope ? scope+" A distinct value on every row describes this file. Check the source definition before choosing an identifier." : null);
     const flagged=r.columns.filter(c=>c.alerts.length).length;
     el("results-title").textContent=name;
     el("metric-score").textContent=pct(r.score_pct); el("metric-potential").textContent=pct(r.potential_pct);
     el("metric-fields").textContent=flagged+" of "+r.field_count;
+    const formats=r.policy.contract.format_fields;
+    const widths=!formats?"Width checks apply to every field.":formats.length?"Text-width checks apply to "+formats.join(", ")+".":"No fields are selected for width checks.";
     el("result-interpretation").textContent=count(r.rows)+" data records · "+count(r.field_count)+" fields. "+
-      (sample?"Worked-example profile. Text-width checks apply to "+r.policy.contract.format_fields.join(", ")+".":"Default CSV profile. Width checks apply to every field. Values are read as text.")+
+      (sample || sourceCase?"Worked-example profile. ":"Default CSV profile. Values are read as text. ")+widths+
       " Record numbers start at 1 after the header.";
     const box=el("contract-result"); box.replaceChildren(); box.className="";
     if (r.contract_status==="Review") {
@@ -62,7 +124,7 @@
     } else if(r.contract_status==="Passed") {
       box.append(node("p","Business rules passed for the configured required fields, key and patterns.","hint"));
     } else {
-      box.append(node("p",sample ? "This example specifies width checks. It has no required-field, key or pattern rules." :
+      box.append(node("p",sample || sourceCase ? "This example specifies width checks. It has no required-field, key or pattern rules." :
         "No business contract supplied. Use the Python kit for your own required fields, key and patterns.","hint"));
     }
     el("trial-panel").hidden=sample!=="cds_offers";
@@ -77,7 +139,9 @@
   }
   function hideReport() {
     current=null; el("results").hidden=true; el("field-results").replaceChildren();
-    el("contract-result").replaceChildren(); el("trial-panel").hidden=true;
+    el("contract-result").replaceChildren(); el("file-profile").replaceChildren();
+    el("grain-note").textContent=""; el("results-title").textContent="";
+    el("result-interpretation").textContent=""; el("trial-panel").hidden=true;
   }
   function setPaste(visible,focus) {
     el("paste-panel").hidden=!visible; el("paste-open").setAttribute("aria-expanded",String(visible));
@@ -88,7 +152,7 @@
     const result=await crypto.subtle.digest("SHA-256",data);
     return [...new Uint8Array(result)].map(b=>b.toString(16).padStart(2,"0")).join("");
   }
-  async function run(getSource,name,sample=null,duplicate=false) {
+  async function run(getSource,name,sample=null,duplicate=false,sourceCase=null) {
     const seq=++requestNumber;
     hideReport();
     el("run-error").hidden=true; el("run-error").textContent="";
@@ -97,12 +161,12 @@
       const source=await getSource();
       const data=typeof source==="string"?new TextEncoder().encode(source):source;
       const text=typeof source==="string"?source:new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(source);
-      const contractText=sample ? window.forensicContracts[sample] : null;
-      const report=runs.auditCSV(text,contractText?JSON.parse(contractText):{});
+      const contractText=sourceCase ? window.ForensicCaseInputs[sourceCase.slug].contractText : sample ? window.forensicContracts[sample] : null;
+      const {report,topValues}=runs.auditCSVWithValues(text,contractText?JSON.parse(contractText):{});
       const hashes=await Promise.all([hash(data),contractText?hash(new TextEncoder().encode(contractText)):null]);
       if(seq!==requestNumber) return;
       report.input_sha256=hashes[0]; report.contract_sha256=hashes[1];
-      current={report,name,sample,duplicate};
+      current={report,topValues,name,sample,duplicate,sourceCase};
       el("results").hidden=false; renderResult(current);
       el("run-status").textContent="Scorecard ready.";
       el("results").focus({preventScroll:true}); el("results").scrollIntoView({block:"start"});
@@ -125,6 +189,21 @@
     }
     run(()=>csv,sampleNames[sample]+(duplicate?" · deliberate duplicate":""),sample,duplicate);
   }
+  document.addEventListener("click",event=>{
+    const button=event.target.closest?.("button[data-study]");
+    if (!button) return;
+    const slug=button.dataset.study;
+    const collection=window.ForensicCasesV2;
+    const sourceCase=collection.portfolio.find(c=>c.slug===slug) || (collection.public_story?.slug===slug ? collection.public_story : null);
+    const input=window.ForensicCaseInputs?.[slug];
+    if (!sourceCase || !input) return;
+    if (slug==="cds") {
+      runExample("cds_offers");
+      return;
+    }
+    el("file").value=""; setPaste(false,false);
+    run(()=>input.csv,sourceCase.title,null,false,sourceCase);
+  });
   el("file").addEventListener("change",()=>{
     const file=el("file").files[0]; if (!file) return;
     setPaste(false,false);

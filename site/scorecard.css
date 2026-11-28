@@ -207,3 +207,27 @@ pre {padding:.9rem;border-left:3px solid #92baab;background:#edf2ef;max-width:10
 @media(max-width:480px){.cohort-comparison th,.cohort-comparison td{padding:.42rem .28rem;font-size:.9rem}}
 
 .research-note{margin-top:1.5rem;border-top:1px solid #b9ceca;padding-top:1rem}.research-note summary{font-weight:700;cursor:pointer}.research-note p{max-width:68ch}.research-note code{overflow-wrap:anywhere}
+
+.hero-copy h1 {max-width:12ch}
+.discovery {background:#f1f6f2;border-left:3px solid var(--sea);padding:.85rem 1rem;margin:1rem 0}
+.discovery h4 {font:1.4rem/1.2 Georgia,serif;letter-spacing:-.02em;margin:0 0 .3rem}
+.discovery p {max-width:80ch}
+#file-profile {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem 1.1rem;margin:.85rem 0 0}
+#file-profile dt {color:var(--light);font-size:.87rem}
+#file-profile dd {margin:0;overflow-wrap:anywhere}
+#file-profile dd strong,#file-profile dd span {display:block}
+#file-profile dd span {font-size:.87rem}
+.inspection-hint {color:var(--light);margin:.25rem 0 .6rem;max-width:82ch;font-size:.9rem}
+.frequency-inspector {margin-top:.45rem}
+.field .frequency-inspector>summary {display:inline-flex;gap:.45rem;color:var(--sea);font-weight:650;padding:.38rem 0}
+.field .frequency-inspector>summary::after {content:"+"}
+.field .frequency-inspector[open]>summary::after {content:"−"}
+.frequency-panel {margin-top:.4rem}
+.frequency-table {border-collapse:collapse;table-layout:fixed;width:100%;max-width:42rem;margin:.55rem 0 .4rem}
+.frequency-table caption {text-align:left;font-weight:650;margin-bottom:.25rem}
+.frequency-table thead {background:var(--mint)}
+.frequency-table td,.frequency-table th {padding:.35rem .45rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.frequency-table thead th:first-child {width:44%}
+.frequency-table tbody th {font-weight:400}
+.frequency-table code {white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:580px){#file-profile{grid-template-columns:1fr;gap:.45rem}#file-profile dd strong,#file-profile dd span{display:inline}#file-profile dd span::before{content:" · "}}

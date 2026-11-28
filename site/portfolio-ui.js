@@ -41,6 +41,8 @@
   }
   function evidenceLinks(c) {
     const group = node("div", undefined, "evidence-links");
+    const explore=node("button","Explore these records","secondary");
+    explore.type="button"; explore.dataset.study=c.slug; group.append(explore);
     const destinations = [["Read the case notes", c.documentation_url], ["Input CSV", c.input_url],
       ["Field rules", c.contract_url], ["Scorecard JSON", c.report_url], ["Original source", c.source_url]];
     for (const [name,url] of destinations) if (url) group.append(link(name,url));
@@ -174,15 +176,6 @@
     card.append(heading,findings);
     if (c.comparison) card.append(comparisonTable(c.comparison));
     card.append(score,evidenceLinks(c));
-    if (isCredit(c) && typeof window.forensicExamples?.cds_offers === "string") {
-      const demo=node("button","Open the CDS workbench","secondary");
-      demo.type="button";
-      demo.addEventListener("click",()=>{
-        el("sample").value="cds_offers";
-        el("sample-form").requestSubmit();
-      });
-      card.append(demo);
-    }
     container.replaceChildren(card);
     if(announce) el("portfolio-status").textContent="Showing "+c.project+" — "+c.title+".";
   }

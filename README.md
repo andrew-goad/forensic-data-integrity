@@ -1,8 +1,10 @@
 # Forensic Data Integrity
 
-**Run your own forensic scorecard** to see which fields deserve a second look before you trust a report. Open the workbench, choose a local CSV or paste a few rows, then inspect the count and denominator behind each alert. Your data stays in your browser. [Open the workbench on GitHub Pages](https://andrew-goad.github.io/forensic-data-integrity/#run)
+**Run your own forensic scorecard** to get to know a file. Choose a local CSV or paste a few rows. Inspect all fields to see which values occur most often, where information is missing, and which records deserve a closer look. Your data stays in your browser. [Open the workbench on GitHub Pages](https://andrew-goad.github.io/forensic-data-integrity/#run)
 
 **Using the offline kit?** Extract the whole ZIP and open `site/index.html` in a browser. Choose **Run your own forensic scorecard**. For Excel and PowerPoint reports, or to check a rule such as “every account ID must be unique,” use the local Python runner. [Local setup and commands](docs/RUN_PROCEDURES.md)
+
+Opening an unfamiliar dataset? Start with what one row represents. Explore a field even if it scored 100, then use a companion field to explain a blank or an unexpected value. [Five questions for a first read](docs/FIRST_READ.md)
 
 ## Two decisions worth investigating
 
@@ -22,7 +24,7 @@ The Python runner can also evaluate a data contract. In a controlled copy of the
 
 | Start here | What you can do |
 | --- | --- |
-| [Workbench on GitHub Pages](https://andrew-goad.github.io/forensic-data-integrity/#run) | Run the four default checks on a CSV in a browser. |
+| [Workbench on GitHub Pages](https://andrew-goad.github.io/forensic-data-integrity/#run) | Inspect all fields, see their most common values and run the four default checks locally. |
 | [Run procedures](docs/RUN_PROCEDURES.md) | Set up Python, choose thresholds, test a contract and interpret outputs. |
 | [Portfolio scorecards](docs/PORTFOLIO_COVERAGE.md) | Find a question from MSBF, CDS, Metro 2 or Survival and rerun it. |
 | [Storm-day flights](examples/public_story/README.md) | Reconcile a public reporting headline against all scheduled flights. |

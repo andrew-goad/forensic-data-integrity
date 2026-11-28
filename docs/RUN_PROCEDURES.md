@@ -1,14 +1,14 @@
 # Run your own forensic scorecard
 
-Start with the browser for a quick look at a CSV. Choose Python when you need a business-key check, custom thresholds, an Excel ledger or an executive PowerPoint. Both work locally on your file.
+Start with the browser to learn what a CSV contains. [Five questions for a first read](FIRST_READ.md) connects the field explorer to a worked merchant example. Choose Python when you need a business-key check, custom thresholds, an Excel ledger or an executive PowerPoint. Both work locally on your file.
 
 ## 1. Run it in a browser
 
 Extract the entire kit into a new folder. Open `site/index.html` and choose **Run your own forensic scorecard**. You can also open the [published workbench](https://andrew-goad.github.io/forensic-data-integrity/#run).
 
 1. Choose a built-in example, select a local CSV or paste CSV text. For pasted text, choose **Score pasted CSV**.
-2. Start with the number of data records and fields. Check a flagged field's counts, denominator and reason. Find the example record numbers in the source before deciding what they mean.
-3. Download the browser result as JSON if you want to keep it. Use Python for a data contract and the formatted reports.
+2. Check how many data records and fields are in the file. Open any field, including one without alerts. Inspect the most common values to learn which codes or categories occur. Up to five exact observed values appear in descending frequency. Ties follow first appearance. Each count uses the observed entries in that field as its denominator. An all-missing field has no observed values to display.
+3. For a flagged field, check the reason and trace the example record numbers back to the source. Download the result as JSON to keep its counts and settings. The raw example values are displayed locally and are excluded from this download. Use Python for your own data contract and formatted reports.
 
 When you upload or paste your own CSV, the browser runs the four default profile checks. The three built-in examples carry their teaching profiles. The CDS scenario also lets you add a duplicate record to a temporary copy to see what the key check catches. Its limits are 2 MiB, 25,000 data records, 200 fields and 500,000 cells. For larger files, use the local Python runner. It loads the dataset into memory, so available memory and the size of the generated reports limit a run. No account or database is needed for the offline workbench.
 
@@ -61,7 +61,9 @@ The MSBF field profile scores **88.00** and the flight profile **91.11**. Both c
 
 A CSV must be UTF-8 (an initial BOM is accepted), comma-delimited, and contain a header and at least one data record. Use distinct, nonblank field names and a consistent number of cells in every record. Enclose fields containing commas, newlines or double quotes in double quotes. Double an embedded quote. Every CSV cell enters the analysis as text, preserving leading zeroes in IDs. The tool can also accept an existing pandas DataFrame in Python. To analyze a worksheet, database table or other source, export the intended rows to CSV or read them into pandas first. Refer to the selected source for its data dictionary, grain and null conventions.
 
-**Try an example you can check by hand.** Save this as `records.csv`:
+### Explore four records by hand
+
+Paste these lines into the browser workbench or save them as `records.csv`.
 
 ```csv
 record_id,service_code
@@ -71,7 +73,9 @@ record_id,service_code
 0004,AB14
 ```
 
-Save the following UTF-8 JSON as `contract.json`:
+Select **Score pasted CSV** if you pasted the sample. Open `record_id`. All four entries are populated, the field scored 100, and yet there are only three distinct identifiers. The most frequent value is `0002`, present in two of four records. Open `service_code`. Each of `AB12`, `AB13` and `AB14` occurs once among the three observed entries. Record 3 contains the placeholder `???`. If each record should identify a separate application, check both instances of `0002` before counting applications.
+
+To enforce that expectation in Python, save the following UTF-8 JSON as `contract.json`.
 
 ```json
 {

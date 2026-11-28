@@ -4,8 +4,6 @@
   const limits = Object.freeze({bytes: 2097152, rows: 25000, fields: 200, cells: 500000});
   const weights = {Density: .30, Dominant_Bias: .20, Format_Inconsistency: .25, Zero_Variance: .25};
   const tokens = ["", ".", "???", "n/a", "na", "nan", "none", "null", "undefined"];
-  const missingTokens = new Set(tokens);
-  const isMissing = value => value === "" || missingTokens.has(trim(value).toLowerCase());
   const trim = value => value.replace(/^[\p{White_Space}\u001c-\u001f]+|[\p{White_Space}\u001c-\u001f]+$/gu, "");
   const length = value => [...value].length;
   const limitMessage = "For larger inputs use the local Python kit.";
@@ -69,7 +67,20 @@
     }
     return [key, n];
   }
-  function inspect(field, rows, colIndex, checkWidth) {
+  // Map iteration follows first observation even when an exact text value looks like an integer.
+  // Keep only five frequencies from the map already built to score this field.
+  function topFive(counts) {
+    const top = [];
+    for (const [value, count] of counts) {
+      const index = top.findIndex(item => item.count < count);
+      if (index >= 0) {
+        top.splice(index, 0, {value, count});
+        if (top.length > 5) top.pop();
+      } else if (top.length < 5) top.push({value, count});
+    }
+    return top;
+  }
+  function inspect(field, rows, colIndex, checkWidth, isMissing, topValues) {
     const values = new Map(), widths = new Map(), missingRecords = [], observedRecords = [];
     let physical = 0, placeholder = 0;
     rows.forEach((row,i) => {
@@ -105,11 +116,12 @@
       if (checkWidth && 100 * (observed-widthCount) > 5 * observed) finding("Format_Inconsistency",observed-widthCount,observed,examples(v=>length(v)!==width),"Observed text varies from the most common width (" + width + " characters). Confirm the field specification.");
     }
     if (values.size <= 1) finding("Zero_Variance",observed,observed,observedRecords,values.size + " distinct observed values. Check whether the field is meant to vary.");
+    if (topValues) topValues.push(topFive(values));
     return {field,observed,missing,physical_missing:physical,placeholder_missing:placeholder,distinct:values.size,
       score_pct:100-alerts.reduce((sum,a)=>sum+Math.round(100*weights[a.rule]),0), alerts};
   }
   // Only the site's bundled, reviewed contracts enter this path. A user's CSV always uses the default profile.
-  function checkContract(headers, rows, contract) {
+  function checkContract(headers, rows, contract, isMissing) {
     const findings = [];
     const required = contract.required || [], key = contract.key || [], patterns = contract.patterns || {};
     const index = new Map(headers.map((h,i)=>[h,i]));
@@ -154,19 +166,31 @@
     const up=twiceRemainder>count || (twiceRemainder===count && floor%2===1);
     return (floor+Number(up))/10000;
   }
-  function auditCSV(text, contract = {}) {
+  function score(text, contract, topValues) {
     const {headers,rows}=parseCSV(text);
-    const columns=headers.map((name,index)=>inspect(name,rows,index,!contract.format_fields || contract.format_fields.includes(name)));
-    const findings=checkContract(headers,rows,contract);
+    const configured = contract.null_tokens === undefined ? tokens : contract.null_tokens;
+    if (!Array.isArray(configured) || configured.some(t => typeof t !== "string")) throw new Error("Contract null_tokens must be a list of strings.");
+    const missingTokens = new Set(configured.map(t => trim(t).toLowerCase()));
+    const isMissing = value => value === "" || missingTokens.has(trim(value).toLowerCase());
+    const columns=headers.map((name,index)=>inspect(name,rows,index,!contract.format_fields || contract.format_fields.includes(name),isMissing,topValues));
+    const findings=checkContract(headers,rows,contract,isMissing);
     const active=(contract.required || []).length || (contract.key || []).length || Object.keys(contract.patterns || {}).length;
     const total=columns.reduce((a,c)=>a+c.score_pct,0);
     const reclaim=columns.reduce((a,c)=>a+c.alerts.reduce((s,f)=>s+(["Density","Format_Inconsistency"].includes(f.rule)?Math.round(weights[f.rule]*100):0),0),0);
     return {schema_version:1,input_kind:"csv",input_sha256:null,contract_sha256:null,rows:rows.length,field_count:headers.length,
       score_pct:meanPoints(total,columns.length),potential_pct:meanPoints(total+reclaim,columns.length),
       contract_status:findings.length?"Review":active?"Passed":"Not configured",contract_findings:findings,columns,
-      policy:{null_threshold:.2,format_deviation_limit:.05,bias_threshold:.99,weights:{...weights},contract:contract,null_tokens:[...tokens].sort(),sample_limit:10}};
+      policy:{null_threshold:.2,format_deviation_limit:.05,bias_threshold:.99,weights:{...weights},contract:contract,null_tokens:[...missingTokens].sort(),sample_limit:10}};
   }
-  const api = Object.freeze({auditCSV,parseCSV,limits});
+  function auditCSV(text, contract = {}) {
+    return score(text, contract);
+  }
+  function auditCSVWithValues(text, contract = {}) {
+    const topValues = [];
+    const report = score(text, contract, topValues);
+    return {report, topValues};
+  }
+  const api = Object.freeze({auditCSV,auditCSVWithValues,parseCSV,limits});
   if (typeof module !== "undefined" && module.exports) module.exports=api;
   else root.ForensicScorecard=api;
 })(globalThis);

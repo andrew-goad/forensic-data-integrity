@@ -1,5 +1,7 @@
 # What a flagged field means in practice
 
+For a first look at an unfamiliar file, start with the row, the distribution and what is missing. [Five questions to ask of the data](FIRST_READ.md). For the six cross-project exhibits see [Portfolio coverage](PORTFOLIO_COVERAGE.md).
+
 The same first move works in both studies. Read the field that raised the flag alongside the field that gives it meaning. For a lender, that second field is the offer decision. For a weather analyst, it is the observer’s measurement flag.
 
 ## Lending · What was the average offer?

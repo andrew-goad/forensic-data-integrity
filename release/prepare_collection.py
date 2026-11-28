@@ -61,6 +61,7 @@ def evidence_html(case, source_folder, digests):
 
 def render(destination):
     entries = []
+    inputs = {}
     for slug, source_folder in CASES:
         source = ROOT / "examples" / source_folder
         case = json.loads((source / "case.json").read_text())
@@ -82,6 +83,13 @@ def render(destination):
                     report_url=prefix+"scorecard.json", documentation_url=prefix+"evidence.html")
         (folder / "evidence.html").write_text(evidence_html(case, source_folder, digests),encoding="utf-8")
         entries.append(case)
+        # Distribute only the reviewed CSV projection and its exact field contract.
+        # Script bytes make the same Explore button available when opened from disk.
+        inputs[slug] = {
+            "csv": (source / "input.csv").read_bytes().decode("utf-8"),
+            "contractText": (source / "contract.json").read_bytes().decode("utf-8"),
+        }
+    (destination / "portfolio-inputs.js").write_text("window.ForensicCaseInputs = "+json.dumps(inputs,ensure_ascii=True)+";\n",encoding="utf-8")
     collection = {"portfolio": entries[:-1], "public_story": entries[-1]}
     (destination / "portfolio-cases.js").write_text("window.ForensicCasesV2 = "+json.dumps(collection,ensure_ascii=True,indent=2)+";\n",encoding="utf-8")
 
@@ -100,7 +108,8 @@ def refresh_or_verify(site, write=False):
                     target = site / p.relative_to(out)
                     target.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(p, target)
-        if inventory(site) != inventory(out) or sha(site / "portfolio-cases.js") != sha(out / "portfolio-cases.js"):
+        scripts = ("portfolio-cases.js", "portfolio-inputs.js")
+        if inventory(site) != inventory(out) or any(sha(site / f) != sha(out / f) for f in scripts):
             raise SystemExit("Staged collection differs. Check the source and remove obsolete generated case files.")
     print(f"Verified {len(CASES)} source-linked scorecards and local evidence pages.")
 

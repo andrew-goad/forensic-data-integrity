@@ -1,6 +1,6 @@
 # Forensic Data Integrity v1.0.0
 
-**Run your own forensic scorecard**. Choose a local CSV or paste a few rows. Inspect the field that lost points, how many records triggered a finding, and what a reviewer should check in the source. The website works without installing Python. [Open the scorecard workbench on GitHub Pages](https://andrew-goad.github.io/forensic-data-integrity/#run)
+**Run your own forensic scorecard** to learn what is in a file. Choose a local CSV or paste a few rows. Inspect all fields, open their common values and counts, then follow a finding back to the records behind it. The website works without installing Python. [Open the scorecard workbench on GitHub Pages](https://andrew-goad.github.io/forensic-data-integrity/#run)
 
 ## Choose the right download
 
@@ -13,6 +13,7 @@ In PowerShell, run `Get-FileHash -Algorithm SHA256 .\Forensic_Scorecard_Kit.zip`
 
 ## What you can do
 
+- Open any field, including one with no alerts. The local workbench can display its five most common observed values and their counts. Raw examples stay out of the downloaded scorecard. [Five questions for a first read](https://github.com/andrew-goad/forensic-data-integrity/blob/v1.0.0/docs/FIRST_READ.md)
 - Find missing and disguised blanks, inconsistent text lengths, concentrated values and fields with no variation. The browser counts them locally and shows the evidence behind the field score.
 - Run the local Python tool on your own CSV, add rules for required fields, patterns and business keys, then generate `scorecard.json`, an Excel ledger and a PowerPoint scorecard. The dataset score and contract result answer separate questions.
 - Follow the same 1,005 merchants funded in both MSBF scenarios. The day-120 payoff comparison changes from an apparent stress lead across separately funded portfolios to 969 Baseline payoffs versus 962 stress payoffs in that shared group.

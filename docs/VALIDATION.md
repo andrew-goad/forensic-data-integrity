@@ -56,3 +56,18 @@ All six portfolio results and the flight result were rerun through the Python co
 | Storm-day air travel · source-specific missingness | A recount of all 469,746 February source rows independently produced the 930 included departures. The official arrival-delay indicator divided them into 232 on time, 223 late and 475 without regular arrival measures. In a test copy, zero-filling the 475 raised the profile from 91.11 to 94.44 and the on-time count from 232 to 707. | A higher completeness score can accompany a worse answer. Count the 474 cancellations and one diversion separately. |
 
 Run `python -B validation/verify_collection.py --root .` with the Python environment and Node from the procedures above. In the source checkout, `python -B release/prepare_collection.py` checks that every reading page, downloadable input, contract and saved scorecard matches the corresponding reviewed example. A normal release build performs that check before producing the kit. The private handoff records the clean-build, artifact and visitor checks on this specific successor.
+
+## Getting to know an unflagged field · BR-11
+
+The browser can reveal the five most common observed values in any field, including fields with a score of 100. Independent CSV counts were compared with the browser for all 63 fields in the nine scored examples, including 45 fields with no profile alerts. The CDS outcome field, for example, contains 571 declines, 416 manual reviews, 241 counteroffers and 180 approvals. The figures sum to the 1,408 records in that sample.
+
+Six focused tests cover counts and denominators, zero versus blank, leading zeroes, ties in first-observed order, a contract that defines its own missing-value markers and the supported 25,000-row limit. A synthetic private marker was displayed only when the applicable field disclosure was opened; it was absent from the downloadable scorecard. All seven **Explore these records** inputs and their field rules were checked byte for byte against their saved Python results. The standalone offline kit uses those same inputs.
+
+Run the discovery checks from the extracted kit or source checkout:
+
+```powershell
+node --test tests/test_field_discovery.cjs
+python -B validation/verify_frequencies.py --root .
+```
+
+The four-row example in the [run procedures](RUN_PROCEDURES.md) and the [MSBF first-read exercise](FIRST_READ.md) give a reviewer a way to repeat those checks through the interface.
