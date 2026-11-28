@@ -1,0 +1,112 @@
+"""Prepare (or verify) the offline project selector and its seven local evidence pages."""
+import argparse
+import csv
+from hashlib import sha256
+from html import escape
+import json
+from pathlib import Path
+import shutil
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+CASES = (
+    ("msbf", "portfolio/msbf"),
+    ("cds", "cds_offers"),
+    ("metro2", "portfolio/metro2"),
+    ("mortgage", "portfolio/mortgage"),
+    ("football", "portfolio/survival"),
+    ("baseball", "portfolio/baseball"),
+    ("flights", "public_story"),
+)
+ASSETS = ("input.csv", "contract.json", "scorecard.json")
+
+
+def sha(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def evidence_html(case, source_folder, digests):
+    report = case["report"]
+    title = escape(case["title"])
+    metrics = "".join(f'<dt>{escape(m["label"])}</dt><dd>{escape(m["value"])}</dd>' for m in case["metrics"])
+    comparison = case.get("comparison")
+    comparison_table = ""
+    if comparison:
+        headings = "".join(f'<th scope="col">{escape(label)}</th>' for label in comparison["columns"])
+        body = []
+        for cells in comparison["rows"]:
+            body.append('<tr><th scope="row">' + escape(cells[0]) + '</th>'
+                        + ''.join(f"<td>{escape(cell)}</td>" for cell in cells[1:]) + '</tr>')
+        comparison_table = f"<table><thead><tr>{headings}</tr></thead><tbody>{''.join(body)}</tbody></table>"
+    flags = []
+    for field in report["columns"]:
+        alerts = ", ".join(f'{a["rule"]} ({a["count"]:,}/{a["denominator"]:,})' for a in field["alerts"])
+        flags.append(f'<tr><th scope="row">{escape(field["field"])}</th><td>{field["score_pct"]}</td><td>{escape(alerts or "No profile flags")}</td></tr>')
+    route = "#public-story" if case["slug"] == "flights" else "#case-" + case["slug"]
+    checksums = "".join(f"<li>{escape(name)} <code>{value}</code></li>" for name,value in digests.items())
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · Scorecard evidence</title><link rel="stylesheet" href="../../scorecard.css">
+<style>.case-proof {{max-width:58rem;margin:auto;padding:1.5rem}}.case-proof h1 {{font-size:clamp(2.1rem,6vw,4rem)}}.case-proof h2 {{font-size:1.7rem;margin-top:1.75rem}}.case-proof table {{border-collapse:collapse;width:100%;text-align:left}}.case-proof th,.case-proof td {{padding:.45rem .55rem;border-bottom:1px solid #ccd9d6;overflow-wrap:anywhere}}.case-proof code,.case-proof a {{overflow-wrap:anywhere}}.case-proof dd {{margin:0 0 .5rem;font-weight:bold}}.case-proof .files {{display:flex;flex-wrap:wrap;gap:1.1rem}}</style></head>
+<body><header class="mast"><div class="frame mastrow"><a class="brand" href="../../index.html"><span class="monogram" aria-hidden="true">AG</span> Andrew Goad</a>
+<details><summary>Contents</summary><nav aria-label="Evidence sections"><a href="../../index.html{route}">Return to the case</a><a href="#evidence">Field results</a><a href="#files">Source and files</a></nav></details></div></header>
+<main class="case-proof"><p class="eyebrow">{escape(case["project"])}</p><h1>{title}</h1><p>{escape(case["scope"])}</p>
+<h2>{escape(case["question"])}</h2><p>{escape(case["answer"])}</p>{comparison_table}<dl>{metrics}</dl><p>{escape(case["interpretation"])}</p>
+<h2 id="evidence">What the scorecard found</h2><p>{report["rows"]:,} records · {report["field_count"]} fields · profile {report["score_pct"]:.2f}/100 · business rules {escape(report["contract_status"].lower())}.</p>
+<table><thead><tr><th>Field</th><th>Points</th><th>Rule and count over its eligible records</th></tr></thead><tbody>{''.join(flags)}</tbody></table>
+<h2 id="files">Inspect the evidence</h2><p class="files"><a href="input.csv" download>Input CSV</a><a href="contract.json" download>Field rules</a><a href="scorecard.json" download>Full scorecard JSON</a><a href="{escape(case["source_url"],quote=True)}">Upstream source</a></p>
+<p>The offline kit includes the reproduction procedure in <code>examples/{escape(source_folder)}</code>. In the kit root, pass this case’s <code>input.csv</code> and <code>contract.json</code> to the Python runner. The full JSON lists affected record numbers and denominators for each flag.</p><details><summary>File SHA-256 values</summary><ul>{checksums}</ul></details>
+<p><a href="../../index.html{route}">Return to the case</a></p></main></body></html>"""
+
+
+def render(destination):
+    entries = []
+    for slug, source_folder in CASES:
+        source = ROOT / "examples" / source_folder
+        case = json.loads((source / "case.json").read_text())
+        report = json.loads((source / "scorecard.json").read_text())
+        digests = {name: sha(source / name) for name in ASSETS}
+        if report["input_sha256"] != digests["input.csv"] or report["contract_sha256"] != digests["contract.json"]:
+            raise ValueError(f"Scorecard inputs have changed for {slug}. Rerun the forensic operator.")
+        with (source / "input.csv").open(encoding="utf-8-sig", newline="") as stream:
+            reader = csv.reader(stream)
+            fields = next(reader)
+            if fields != [f["field"] for f in report["columns"]] or sum(1 for row in reader) != report["rows"]:
+                raise ValueError(f"Scorecard coverage differs for {slug}")
+        folder = destination / "collection" / slug
+        folder.mkdir(parents=True, exist_ok=True)
+        for name in ASSETS:
+            shutil.copyfile(source / name, folder / name)
+        prefix = "collection/" + slug + "/"
+        case.update(slug=slug, report=report, input_url=prefix+"input.csv", contract_url=prefix+"contract.json",
+                    report_url=prefix+"scorecard.json", documentation_url=prefix+"evidence.html")
+        (folder / "evidence.html").write_text(evidence_html(case, source_folder, digests),encoding="utf-8")
+        entries.append(case)
+    collection = {"portfolio": entries[:-1], "public_story": entries[-1]}
+    (destination / "portfolio-cases.js").write_text("window.ForensicCasesV2 = "+json.dumps(collection,ensure_ascii=True,indent=2)+";\n",encoding="utf-8")
+
+
+def inventory(root):
+    return {p.relative_to(root).as_posix():sha(p) for p in (root / "collection").rglob("*") if p.is_file()}
+
+
+def refresh_or_verify(site, write=False):
+    with tempfile.TemporaryDirectory() as temporary:
+        out = Path(temporary)
+        render(out)
+        if write:
+            for p in out.rglob("*"):
+                if p.is_file():
+                    target = site / p.relative_to(out)
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(p, target)
+        if inventory(site) != inventory(out) or sha(site / "portfolio-cases.js") != sha(out / "portfolio-cases.js"):
+            raise SystemExit("Staged collection differs. Check the source and remove obsolete generated case files.")
+    print(f"Verified {len(CASES)} source-linked scorecards and local evidence pages.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="Refresh generated assets after reviewing source changes")
+    args = parser.parse_args()
+    refresh_or_verify(ROOT / "site", args.write)

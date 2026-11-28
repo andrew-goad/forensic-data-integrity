@@ -1,0 +1,6 @@
+{
+  "required": ["game_date", "game_pk", "disposition"],
+  "key": ["game_pk"],
+  "patterns": {"game_date": "[0-9]{4}-[0-9]{2}-[0-9]{2}", "game_pk": "[0-9]{6}", "regular_takes": "[0-9]+", "tracked_regulation_reviews": "[0-9]+", "geometry_disagreements": "[0-9]+", "missing_tracking": "[0-9]+"},
+  "format_fields": ["game_date", "game_pk"]
+}

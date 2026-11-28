@@ -7,6 +7,8 @@ import shutil
 import tempfile
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
+from prepare_collection import refresh_or_verify
+
 ROOT = Path(__file__).resolve().parents[1]
 KIT = "Forensic_Scorecard_Kit.zip"
 FILES = ("README.md", "START_HERE.md", "CHANGELOG.md", "RELEASE_NOTES.md", "requirements.txt")
@@ -53,6 +55,7 @@ def build(source, output):
     if output.exists():
         raise ValueError(f"Choose a new output folder: {output}")
     output.parent.mkdir(parents=True, exist_ok=True)
+    refresh_or_verify(source / "site")
     entries = collect(source)
     entries["KIT_SHA256SUMS.txt"] = manifest(entries)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:

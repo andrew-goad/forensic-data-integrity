@@ -1,0 +1,27 @@
+{
+  "title": "The storm-day flights a delay dashboard loses",
+  "project": "New York air travel · U.S. Bureau of Transportation Statistics",
+  "question": "Could an airport operations team tell travelers that half the day’s scheduled flights arrived on time?",
+  "scope": "Friday, February 8, 2013. All 930 domestic flights in the BTS reporting-carrier file scheduled to depart JFK, LaGuardia or Newark that day, including flights that never left.",
+  "answer": "232 flights had a nondiverted arrival less than 15 minutes late. Divide by the 455 flights with a reported arrival delay and that is 51.0%. Divide by all 930 scheduled flights and only 24.9% had a documented on-time nondiverted arrival.",
+  "interpretation": "The source explains all 475 missing arrival delays: 474 flights were canceled and one was diverted. In a test copy, filling those blanks with zero raised the profile score from 91.11 to 94.44, but made 707 flights look on time. Only 232 had a documented on-time, nondiverted arrival.",
+  "source_url": "https://www.transtats.bts.gov/TableInfo.asp?QO_fu146_anzr=b0-gvzr&V0s1_b0yB=D&gnoyr_VQ=FGJ",
+  "metrics": [
+    {
+      "label": "On time among measured arrivals",
+      "value": "51.0%"
+    },
+    {
+      "label": "Documented on-time nondiverted arrivals among scheduled flights",
+      "value": "24.9%"
+    },
+    {
+      "label": "Cancellations outside the delay calculation",
+      "value": "474"
+    },
+    {
+      "label": "Diversions outside the delay calculation",
+      "value": "1"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "source_url": "https://www.transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2013_2.zip?download=full",
+  "archive_sha256": "2d80d120b9c6827be1019ae4ec15a62efe3ea5b7314592e5c9d4928922e55023",
+  "source_csv": "On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2013_2.csv",
+  "source_month_rows": 469746,
+  "flight_date": "2013-02-08",
+  "input_sha256": "30d25547d8ba13e87818f42b7370921d2addb32155d5df149d7405feb8fd1cbc",
+  "all_flights": {
+    "scheduled": 930,
+    "delay_reported": 455,
+    "on_time": 232,
+    "late_15_or_more": 223,
+    "cancelled": 474,
+    "diverted": 1,
+    "weather_coded_cancellations": 465
+  },
+  "diversion_records": [
+    {
+      "origin": "EWR",
+      "destination": "PHX",
+      "scheduled_departure": "0800",
+      "first_diversion_airport": "IND",
+      "reached_destination": "1",
+      "diverted_arrival_delay_minutes": "111"
+    }
+  ],
+  "by_origin": {
+    "EWR": {
+      "scheduled": 341,
+      "delay_reported": 162,
+      "on_time": 91,
+      "late_15_or_more": 71,
+      "cancelled": 178,
+      "diverted": 1,
+      "weather_coded_cancellations": 176
+    },
+    "JFK": {
+      "scheduled": 304,
+      "delay_reported": 145,
+      "on_time": 78,
+      "late_15_or_more": 67,
+      "cancelled": 159,
+      "diverted": 0,
+      "weather_coded_cancellations": 154
+    },
+    "LGA": {
+      "scheduled": 285,
+      "delay_reported": 148,
+      "on_time": 63,
+      "late_15_or_more": 85,
+      "cancelled": 137,
+      "diverted": 0,
+      "weather_coded_cancellations": 135
+    }
+  },
+  "before_noon_local": {
+    "scheduled": 371,
+    "delay_reported": 332,
+    "on_time": 182,
+    "late_15_or_more": 150,
+    "cancelled": 38,
+    "diverted": 1,
+    "weather_coded_cancellations": 36
+  },
+  "noon_or_later_local": {
+    "scheduled": 559,
+    "delay_reported": 123,
+    "on_time": 50,
+    "late_15_or_more": 73,
+    "cancelled": 436,
+    "diverted": 0,
+    "weather_coded_cancellations": 429
+  }
+}

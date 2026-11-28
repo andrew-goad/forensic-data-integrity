@@ -1,0 +1,14 @@
+{
+  "title": "One blank date, three decisions",
+  "project": "Metro 2 Remediation Sandbox",
+  "question": "Does a blank effective delinquency date mean the bank instructed someone to clear it?",
+  "scope": "3,178 distinct synthetic accounts from two disjoint worklists in the archived 25,000-account study: 3,048 open cure reviews and 130 source-date exceptions.",
+  "answer": "Every effective date is blank. Only 2,340 carry an explicit proposed clear. Another 708 already had a blank date, while 130 need servicing research because the required date was missing at source.",
+  "interpretation": "Read the original date, proposed action, reporting cutoff and queue together. Account 24064 preserves its November late history, proposes clearing the November date and stays under review. The scorecard flags a field with no observed dates; the case identifies which action each bank reviewer needs to take.",
+  "source_url": "https://github.com/andrew-goad/metro2-remediation-sandbox/tree/d09a27901841c4f98994ea6268d4e120a7ed754a/docs/downloads",
+  "metrics": [
+    {"label": "Explicit proposed clear", "value": "2,340"},
+    {"label": "Already blank in cure queue", "value": "708"},
+    {"label": "Required date to research", "value": "130"}
+  ]
+}

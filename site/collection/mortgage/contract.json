@@ -1,0 +1,14 @@
+{
+  "required": ["origin", "fourth_release", "mortgage_fell", "treasury_fell", "treasury_fell_lag2", "releases_seen", "hit"],
+  "key": ["origin"],
+  "patterns": {
+    "origin": "[0-9]{4}-[0-9]{2}-[0-9]{2}",
+    "fourth_release": "[0-9]{4}-[0-9]{2}-[0-9]{2}",
+    "mortgage_fell": "[01]",
+    "treasury_fell": "[01]",
+    "treasury_fell_lag2": "[01]",
+    "releases_seen": "[1-4]",
+    "hit": "[01]"
+  },
+  "format_fields": ["origin", "fourth_release"]
+}

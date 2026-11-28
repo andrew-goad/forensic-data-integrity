@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "input_kind": "csv",
+  "input_sha256": "30d25547d8ba13e87818f42b7370921d2addb32155d5df149d7405feb8fd1cbc",
+  "contract_sha256": "feca4e71364c27cdc44a48ba5a00452caf72b30f1979a0e129d36d0788628aad",
+  "rows": 930,
+  "field_count": 9,
+  "score_pct": 91.1111,
+  "potential_pct": 97.7778,
+  "contract_status": "Passed",
+  "contract_findings": [],
+  "columns": [
+    {
+      "field": "origin",
+      "observed": 930,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 3,
+      "score_pct": 100,
+      "alerts": []
+    },
+    {
+      "field": "destination",
+      "observed": 930,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 86,
+      "score_pct": 100,
+      "alerts": []
+    },
+    {
+      "field": "carrier",
+      "observed": 930,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 15,
+      "score_pct": 100,
+      "alerts": []
+    },
+    {
+      "field": "flight_number",
+      "observed": 930,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 833,
+      "score_pct": 100,
+      "alerts": []
+    },
+    {
+      "field": "scheduled_departure",
+      "observed": 930,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 323,
+      "score_pct": 100,
+      "alerts": []
+    },
+    {
+      "field": "arrival_delay_minutes",
+      "observed": 455,
+      "missing": 475,
+      "physical_missing": 475,
+      "placeholder_missing": 0,
+      "distinct": 125,
+      "score_pct": 70,
+      "alerts": [
+        {
+          "rule": "Density",
+          "count": 475,
+          "denominator": 930,
+          "record_numbers": [
+            9,
+            15,
+            28,
+            31,
+            35,
+            50,
+            56,
+            60,
+            61,
+            62
+          ],
+          "note": "Missing cells exceed the density threshold. Check source coverage and sentinel definitions."
+        }
+      ]
+    },
+    {
+      "field": "cancelled",
+      "observed": 930,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 2,
+      "score_pct": 100,
+      "alerts": []
+    },
+    {
+      "field": "diverted",
+      "observed": 930,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 2,
+      "score_pct": 80,
+      "alerts": [
+        {
+          "rule": "Dominant_Bias",
+          "count": 929,
+          "denominator": 930,
+          "record_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "note": "One value dominates the observed cells. Confirm whether the field is expected to be concentrated."
+        }
+      ]
+    },
+    {
+      "field": "cancellation_code",
+      "observed": 474,
+      "missing": 456,
+      "physical_missing": 456,
+      "placeholder_missing": 0,
+      "distinct": 3,
+      "score_pct": 70,
+      "alerts": [
+        {
+          "rule": "Density",
+          "count": 456,
+          "denominator": 930,
+          "record_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "note": "Missing cells exceed the density threshold. Check source coverage and sentinel definitions."
+        }
+      ]
+    }
+  ],
+  "policy": {
+    "null_threshold": 0.2,
+    "format_deviation_limit": 0.05,
+    "bias_threshold": 0.99,
+    "weights": {
+      "Density": 0.3,
+      "Format_Inconsistency": 0.25,
+      "Dominant_Bias": 0.2,
+      "Zero_Variance": 0.25
+    },
+    "contract": {
+      "required": [
+        "origin",
+        "destination",
+        "carrier",
+        "flight_number",
+        "scheduled_departure",
+        "cancelled",
+        "diverted"
+      ],
+      "key": [
+        "origin",
+        "carrier",
+        "flight_number",
+        "scheduled_departure"
+      ],
+      "patterns": {
+        "origin": "EWR|JFK|LGA",
+        "destination": "[A-Z]{3}",
+        "scheduled_departure": "([01][0-9]|2[0-3])[0-5][0-9]|2400",
+        "flight_number": "[0-9]+",
+        "arrival_delay_minutes": "-?[0-9]+",
+        "cancelled": "[01]",
+        "diverted": "[01]",
+        "cancellation_code": "[ABCD]"
+      },
+      "format_fields": [
+        "origin",
+        "destination",
+        "scheduled_departure"
+      ]
+    },
+    "null_tokens": [
+      "",
+      ".",
+      "???",
+      "n/a",
+      "na",
+      "nan",
+      "none",
+      "null",
+      "undefined"
+    ],
+    "sample_limit": 10
+  }
+}

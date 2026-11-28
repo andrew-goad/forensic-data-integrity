@@ -1,0 +1,14 @@
+{
+  "title": "When does pitch tracking disagree with a ruling?",
+  "project": "Survival Strategy Framework · Baseball",
+  "question": "Can a tracking-based ball or strike stand in for an official challenge ruling?",
+  "scope": "One derived audit row for each of 2,430 scheduled 2026 regular-season MLB games in the published challenge study. The seven selected columns describe game coverage and observed agreement.",
+  "answer": "Among 10,339 officially reviewed regulation pitches with a tracking-based call, the reconstructed call disagreed with the official result five times, in five different games.",
+  "interpretation": "The denominator includes only reviewed pitches with usable tracking. Unchallenged pitches have no official challenge ruling to compare. The inventory also records 198 taken pitches without usable tracking across 22 included games. Read an inferred opportunity as an estimate.",
+  "source_url": "https://github.com/andrew-goad/survival-strategy-framework/blob/e653f638d271336f00e9659f411095eb0c432015/labs/abs_challenges/forecast_study/data/game-audit.csv",
+  "metrics": [
+    {"label": "Games admitted to the study", "value": "2,422 of 2,430"},
+    {"label": "Tracked rulings that disagreed", "value": "5 of 10,339"},
+    {"label": "Taken pitches missing tracking", "value": "198 in 22 games"}
+  ]
+}

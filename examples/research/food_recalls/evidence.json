@@ -1,0 +1,24 @@
+{
+  "endpoint_query": "https://api.fda.gov/food/enforcement.json?search=report_date%3A%5B20240101+TO+20240131%5D&sort=report_date%3Aasc&limit=1000",
+  "api_reference": "https://open.fda.gov/apis/food/enforcement/",
+  "fields_reference": "https://open.fda.gov/apis/food/enforcement/searchable-fields/",
+  "retrieved_utc_date": "2026-11-28",
+  "openfda_last_updated": "2026-11-18",
+  "selection": "All food enforcement records whose report_date falls in January 2024, inclusive.",
+  "api_page": {
+    "skip": 0,
+    "limit": 1000,
+    "total": 114
+  },
+  "response_sha256": "8c7ebe21cba7b7f7357d39e07f26d459773323a9aef133c39f18c5ff198cc11c",
+  "projection": "report_date,recall_number,event_id; sorted by reporting date then recall number; UTF-8 LF.",
+  "csv_sha256": "a54c3246fc153d2c1d13f6404d76d840c025a595375fba7fb53ca33598148979",
+  "counts": {
+    "product_recall_records": 114,
+    "distinct_recall_numbers": 114,
+    "distinct_event_ids": 38,
+    "event_ids_covering_multiple_records": 13,
+    "records_whose_event_id_repeats": 89,
+    "records_for_event_93644": 32
+  }
+}

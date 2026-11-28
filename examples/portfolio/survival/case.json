@@ -1,0 +1,14 @@
+{
+  "title": "The offense never got the ball back",
+  "project": "Survival Strategy Framework · NFL fourth down",
+  "question": "If you drop the blank plays, how often does a trailing team appear to get the ball back with a minute left?",
+  "scope": "170 fourth-quarter field-goal decisions in 155 NFL games, seasons 2020–25. The kicking team was down one to eight with five minutes or less left in regulation.",
+  "answer": "36 of 170 decisions led to another offensive snap with at least 60 seconds left (21.2%). Drop the 101 blank return types and the same 36 look like 52.2% of the remaining 69.",
+  "interpretation": "A blank return type and −1 on the return clock identify a game with no later qualifying offensive snap. Keep it as an observed no-return outcome. Green Bay's field goal with 2:09 left is one of those 101. The scorecard flags the blanks; the play definition tells the analyst why to retain them.",
+  "source_url": "https://github.com/andrew-goad/survival-strategy-framework/blob/e653f638d271336f00e9659f411095eb0c432015/labs/fourth_down/README.md",
+  "metrics": [
+    {"label": "No later snap", "value": "101 of 170"},
+    {"label": "Full minute, all decisions", "value": "36 of 170 · 21.2%"},
+    {"label": "Full minute, returns only", "value": "36 of 69 · 52.2%"}
+  ]
+}

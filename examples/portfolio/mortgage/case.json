@@ -1,0 +1,15 @@
+{
+  "title": "Can you tell whether waiting paid off from the clock alone?",
+  "project": "Survival Strategy Framework · Mortgage lock",
+  "question": "When a buyer waited four weekly releases, did the national mortgage rate reach the quarter-point target?",
+  "scope": "203 decision weeks from Andrew Goad's public historical mortgage study. Each origin has four later national mortgage releases in the study.",
+  "answer": "Among 183 windows recorded at four releases, 177 expired above the target and six reached it on that final release. Treating the clock alone as the outcome would erase six of the 26 observed target hits.",
+  "interpretation": "Every field passes the supplied contract, and the intake score is 100. The duration and event flag have to be interpreted together. At the January 1, 2026 split, 160 origins were earlier but only 156 had completed the four-release window used to qualify training labels.",
+  "source_url": "https://github.com/andrew-goad/survival-strategy-framework/blob/e653f638d271336f00e9659f411095eb0c432015/labs/mortgage_lock/origins.csv",
+  "metrics": [
+    {"label": "Historical decision weeks", "value": "203"},
+    {"label": "Windows at duration four", "value": "183"},
+    {"label": "Target hits on release four", "value": "6"},
+    {"label": "Completed pre-2026 windows", "value": "156 of 160"}
+  ]
+}

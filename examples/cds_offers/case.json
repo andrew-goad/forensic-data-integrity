@@ -1,0 +1,23 @@
+{
+  "title": "Which decisions actually received an offer?",
+  "project": "Credit Decisioning Strategy",
+  "question": "What was the average offer to an applicant who received one?",
+  "scope": "1,408 synthetic baseline decisions sampled by decision path. This selected sample represents multiple routes through the policy.",
+  "answer": "The 421 applicants who received an offer averaged $93,514.87. Counting all populated amounts gives $39,687.26 because the 571 declines have explicit zeroes.",
+  "interpretation": "The 416 manual reviews carry blank amounts. Offer size, average proposed dollars per application, and the average of populated cells answer different questions. Use the recorded decision to choose your denominator.",
+  "source_url": "https://github.com/andrew-goad/credit_decisioning_strategy/blob/ebd2b8e57f26d5ecc879690c1f513e347ce013dc/Module_2_Credit_Policy_Strategy_%26_Decision_Outcome_Simulation_Engine/v1.0/outputs/module2_credit_policy_strategy_decision_outcome_simulation_engine_v1.0_OUTPUT_RANDOM_SAMPLE_strategy_decisions_m2_01.csv",
+  "metrics": [
+    {
+      "label": "Average of actual offers",
+      "value": "$93,514.87"
+    },
+    {
+      "label": "Average populated amount",
+      "value": "$39,687.26"
+    },
+    {
+      "label": "Per application, blanks as zero",
+      "value": "$27,961.48"
+    }
+  ]
+}

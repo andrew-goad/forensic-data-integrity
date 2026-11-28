@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "input_kind": "csv",
+  "input_sha256": "e511d128fc0a9bb644858a639d05b3309324b5141150308cca3c7e140aa40a70",
+  "contract_sha256": "bd87867862bb6acc1f8086994bf956c96ff485e5ad27210380aa445a6dbd8a40",
+  "rows": 203,
+  "field_count": 7,
+  "score_pct": 100.0,
+  "potential_pct": 100.0,
+  "contract_status": "Passed",
+  "contract_findings": [],
+  "columns": [
+    {
+      "field": "origin",
+      "observed": 203,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 203,
+      "score_pct": 100,
+      "alerts": []
+    },
+    {
+      "field": "fourth_release",
+      "observed": 203,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 203,
+      "score_pct": 100,
+      "alerts": []
+    },
+    {
+      "field": "mortgage_fell",
+      "observed": 203,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 2,
+      "score_pct": 100,
+      "alerts": []
+    },
+    {
+      "field": "treasury_fell",
+      "observed": 203,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 2,
+      "score_pct": 100,
+      "alerts": []
+    },
+    {
+      "field": "treasury_fell_lag2",
+      "observed": 203,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 2,
+      "score_pct": 100,
+      "alerts": []
+    },
+    {
+      "field": "releases_seen",
+      "observed": 203,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 4,
+      "score_pct": 100,
+      "alerts": []
+    },
+    {
+      "field": "hit",
+      "observed": 203,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 2,
+      "score_pct": 100,
+      "alerts": []
+    }
+  ],
+  "policy": {
+    "null_threshold": 0.2,
+    "format_deviation_limit": 0.05,
+    "bias_threshold": 0.99,
+    "weights": {
+      "Density": 0.3,
+      "Format_Inconsistency": 0.25,
+      "Dominant_Bias": 0.2,
+      "Zero_Variance": 0.25
+    },
+    "contract": {
+      "required": [
+        "origin",
+        "fourth_release",
+        "mortgage_fell",
+        "treasury_fell",
+        "treasury_fell_lag2",
+        "releases_seen",
+        "hit"
+      ],
+      "key": [
+        "origin"
+      ],
+      "patterns": {
+        "origin": "[0-9]{4}-[0-9]{2}-[0-9]{2}",
+        "fourth_release": "[0-9]{4}-[0-9]{2}-[0-9]{2}",
+        "mortgage_fell": "[01]",
+        "treasury_fell": "[01]",
+        "treasury_fell_lag2": "[01]",
+        "releases_seen": "[1-4]",
+        "hit": "[01]"
+      },
+      "format_fields": [
+        "origin",
+        "fourth_release"
+      ]
+    },
+    "null_tokens": [
+      "",
+      ".",
+      "???",
+      "n/a",
+      "na",
+      "nan",
+      "none",
+      "null",
+      "undefined"
+    ],
+    "sample_limit": 10
+  }
+}

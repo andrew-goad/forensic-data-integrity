@@ -1,0 +1,10 @@
+{
+  "required": ["application_id", "product_type", "decision_outcome", "simulated_offer_exposure_flag"],
+  "key": ["application_id"],
+  "patterns": {
+    "application_id": "APP-[0-9]{8}",
+    "decision_outcome": "APPROVE|COUNTEROFFER|MANUAL_REVIEW|DECLINE",
+    "simulated_offer_exposure_flag": "true|false"
+  },
+  "format_fields": ["application_id"]
+}

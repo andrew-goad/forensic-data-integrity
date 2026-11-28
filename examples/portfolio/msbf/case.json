@@ -1,0 +1,42 @@
+{
+  "title": "Did more merchants pay off under stress?",
+  "project": "Merchant sales-based financing",
+  "question": "Did merchants pay off more often under stress, or did a different group receive financing?",
+  "scope": "25,000 simulated applicants. The published file contains 3,337 distinct merchants funded in at least one scenario. Payoff means a zero contractual receivable on monitoring day 120.",
+  "answer": "Using each scenario’s own funded merchants, 94.73% paid off under Baseline and 95.72% under stress. Among the same 1,005 merchants funded twice, Baseline led, 96.42% to 95.72%.",
+  "interpretation": "The scorecard flagged 2,332 blanks in each stress field. Those merchants received no stress financing. Treating a blank receivable as $0 would invent 2,332 payoffs. The paired result describes simulated financing and repayment for this shared group. Financing terms could also change.",
+  "source_url": "https://github.com/andrew-goad/merchant-sales-based-financing-strategy-simulator/blob/d89a9ae1d0ecb3aaa655862e7e343532e33c773d/research-site/evidence/funded_paths_25000.csv",
+  "metrics": [
+    {
+      "label": "Both stress fields blank",
+      "value": "2,332 of 3,337"
+    },
+    {
+      "label": "Funded in both scenarios",
+      "value": "1,005"
+    },
+    {
+      "label": "Paid off in that shared group",
+      "value": "969 Baseline · 962 stress"
+    }
+  ],
+  "comparison": {
+    "columns": [
+      "Merchants compared",
+      "Baseline paid off",
+      "Stress paid off"
+    ],
+    "rows": [
+      [
+        "Each scenario’s funded merchants",
+        "3,161 / 3,337 · 94.73%",
+        "962 / 1,005 · 95.72%"
+      ],
+      [
+        "Same 1,005 merchants",
+        "969 / 1,005 · 96.42%",
+        "962 / 1,005 · 95.72%"
+      ]
+    ]
+  }
+}

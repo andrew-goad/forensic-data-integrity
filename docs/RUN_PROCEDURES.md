@@ -12,6 +12,8 @@ Extract the entire kit into a new folder. Open `site/index.html` and choose **Ru
 
 When you upload or paste your own CSV, the browser runs the four default profile checks. The three built-in examples carry their teaching profiles. The CDS scenario also lets you add a duplicate record to a temporary copy to see what the key check catches. Its limits are 2 MiB, 25,000 data records, 200 fields and 500,000 cells. For larger files, use the local Python runner. It loads the dataset into memory, so available memory and the size of the generated reports limit a run. No account or database is needed for the offline workbench.
 
+The separate **Portfolio scorecards** selector shows the Python results for six dataset-and-contract pairs. Opening a saved result lets you inspect its own policy and evidence. The score ranks fields for follow-up within that run. To compare two scores, first reconcile their field mix, population, contract settings and source conventions. Use the underlying studies for forecast evaluation. [Portfolio source and scope](PORTFOLIO_COVERAGE.md)
+
 ## 2. Install the local Python runner
 
 Download the [operator kit](https://github.com/andrew-goad/forensic-data-integrity/releases/download/v1.0.0/Forensic_Scorecard_Kit.zip) when the release is public, or use the candidate kit supplied for review. Extract it before running commands. Open a terminal **in the folder containing `requirements.txt`, `src` and `examples`**. The repository and operator kit use that same layout. Install [Python](https://www.python.org/downloads/) with `pip` and `venv`. Python 3.12 is a reproducible starting point. Dependencies are listed in [requirements.txt](../requirements.txt). You need an internet connection to install packages the first time, or a local package cache. The scorecard runs offline after setup.
@@ -45,6 +47,17 @@ python src/forensic_diagnostic_engine.py --input "my-feed.csv" --output "runs/my
 ```
 
 On the two frozen case inputs these Python commands yield **94.00** for CDS and **67.50** for Central Park. Both case contracts pass. The contracts restrict the length check to specified identifier or date fields. Uploading your own CSV in the browser or omitting `--contract` in a Python CSV run evaluates lengths across all text columns, so scores can differ even when the source bytes match. For example, the same CDS input scores **74** with the generic profile and **94** with the accompanying contract. Compare inputs **and** effective policies. The independent case arithmetic can be checked with `python examples/reproduce.py --verify` from the project root.
+
+### Run a portfolio or public case
+
+From the kit root, run either example below. Each command uses the bundled data and contract, works offline after installation, and writes its own new output directory.
+
+```powershell
+python src/forensic_diagnostic_engine.py --input examples/portfolio/msbf/input.csv --contract examples/portfolio/msbf/contract.json --output runs/msbf-payoff
+python src/forensic_diagnostic_engine.py --input examples/public_story/input.csv --contract examples/public_story/contract.json --output runs/storm-day
+```
+
+The MSBF field profile scores **88.00** and the flight profile **91.11**. Both contracts pass. Compare the saved JSON with the case’s packaged `scorecard.json`. Then reconcile the two business outcomes. Run `python examples/portfolio/msbf/reproduce.py` to recount funding and payoff from the archived files. Running `python examples/public_story/reproduce.py --fetch` verifies the flight extract against the official monthly archive using an internet connection. For an offline source replay, use the downloaded archive and the flight guide’s `--archive` option. All six portfolio input folders and the original record grains are listed in [Portfolio coverage](PORTFOLIO_COVERAGE.md). The same scorecard command works with their respective `input.csv` and `contract.json`.
 
 A CSV must be UTF-8 (an initial BOM is accepted), comma-delimited, and contain a header and at least one data record. Use distinct, nonblank field names and a consistent number of cells in every record. Enclose fields containing commas, newlines or double quotes in double quotes. Double an embedded quote. Every CSV cell enters the analysis as text, preserving leading zeroes in IDs. The tool can also accept an existing pandas DataFrame in Python. To analyze a worksheet, database table or other source, export the intended rows to CSV or read them into pandas first. Refer to the selected source for its data dictionary, grain and null conventions.
 
