@@ -19,6 +19,12 @@ The reference implementation for this change is commit `6654869c244e74eaaad9794e
 
 The original dashboard image is retained as a historical portfolio artifact. The [portfolio coverage](docs/PORTFOLIO_COVERAGE.md), [storm-day flight study](examples/public_story/README.md), [original teaching cases](docs/CASE_STUDIES.md) and [validation record](docs/VALIDATION.md) identify the inputs, results and execution scope for this edition. [Original repository and source history](docs/PROJECT_HISTORY.md)
 
+## RC3 · Switching files in the workbench
+
+An independent review of RC2 found that reopening **Paste CSV** could reveal an earlier file's pasted rows beside a different file's scorecard. The new file's calculations and saved JSON were correct, but someone sharing the screen could show the wrong source. Choosing another CSV or running a worked example now discards the previous draft. A failed paste stays available for correction. **Clear input and result** also works after an input error. [Operator guidance](docs/RUN_PROCEDURES.md#1-run-it-in-a-browser) · [Source-switch checks](docs/VALIDATION.md#switching-datasets-in-the-workbench--br-12)
+
+The opening of the website now links directly to the storm-day flight question. A reader can see how filling valid blanks with zero raised the score and counted canceled flights as on time.
+
 ## Original public demonstration
 
 In March 2026 the project introduced a Python class and a 100-row, six-field demonstration. Subsequent commits developed the README and executive dashboard. The original six columns remain available for comparison in `examples/original/input.csv`. For method-level changes, compare this candidate with the [pinned original source](https://github.com/andrew-goad/forensic-data-integrity/blob/6654869c244e74eaaad9794e3130c6151b9882a2/src/forensic_diagnostic_engine.py).

@@ -142,6 +142,15 @@
     el("contract-result").replaceChildren(); el("file-profile").replaceChildren();
     el("grain-note").textContent=""; el("results-title").textContent="";
     el("result-interpretation").textContent=""; el("trial-panel").hidden=true;
+    for (const id of ["metric-score","metric-potential","metric-fields","trial-note","trial-toggle"]) el(id).textContent="";
+    el("show-fields").value="all";
+  }
+  function resetOutput() {
+    // A pending file read or digest must never restore an old result or error after a switch.
+    requestNumber++;
+    hideReport();
+    el("run-error").hidden=true; el("run-error").textContent="";
+    el("run-status").textContent="";
   }
   function setPaste(visible,focus) {
     el("paste-panel").hidden=!visible; el("paste-open").setAttribute("aria-expanded",String(visible));
@@ -152,13 +161,19 @@
     const result=await crypto.subtle.digest("SHA-256",data);
     return [...new Uint8Array(result)].map(b=>b.toString(16).padStart(2,"0")).join("");
   }
-  async function run(getSource,name,sample=null,duplicate=false,sourceCase=null) {
-    const seq=++requestNumber;
-    hideReport();
-    el("run-error").hidden=true; el("run-error").textContent="";
+  async function run(getSource,name,{kind,sample=null,duplicate=false,sourceCase=null}) {
+    resetOutput();
+    const seq=requestNumber;
+    if (kind!=="paste") {
+      el("paste-text").value="";
+      setPaste(false,false);
+    }
+    if (kind!=="file") el("file").value="";
+    el("clear").hidden=false;
     el("run-status").textContent="Reading "+name+"…";
     try {
       const source=await getSource();
+      if(seq!==requestNumber) return;
       const data=typeof source==="string"?new TextEncoder().encode(source):source;
       const text=typeof source==="string"?source:new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(source);
       const contractText=sourceCase ? window.ForensicCaseInputs[sourceCase.slug].contractText : sample ? window.forensicContracts[sample] : null;
@@ -180,14 +195,14 @@
   }
   function runExample(sample,duplicate=false) {
     if (!Object.hasOwn(sampleNames,sample)) return;
-    el("file").value=""; el("sample").value=sample; setPaste(false,false);
+    el("sample").value=sample;
     let csv=window.forensicExamples[sample];
     if(duplicate) {
       // This controlled trial uses the fixed single-line, LF-terminated CDS fixture.
       const records=csv.trimEnd().split(/\r?\n/);
       csv=records.concat(records[1]).join("\n")+"\n";
     }
-    run(()=>csv,sampleNames[sample]+(duplicate?" · deliberate duplicate":""),sample,duplicate);
+    run(()=>csv,sampleNames[sample]+(duplicate?" · deliberate duplicate":""),{kind:"example",sample,duplicate});
   }
   document.addEventListener("click",event=>{
     const button=event.target.closest?.("button[data-study]");
@@ -201,20 +216,23 @@
       runExample("cds_offers");
       return;
     }
-    el("file").value=""; setPaste(false,false);
-    run(()=>input.csv,sourceCase.title,null,false,sourceCase);
+    run(()=>input.csv,sourceCase.title,{kind:"example",sourceCase});
   });
   el("file").addEventListener("change",()=>{
     const file=el("file").files[0]; if (!file) return;
-    setPaste(false,false);
     run(async()=>{
       if(file.size>runs.limits.bytes) throw new Error("File exceeds 2 MiB. For larger inputs use the local Python kit.");
       return new Uint8Array(await file.arrayBuffer());
-    },file.name);
+    },file.name,{kind:"file"});
   });
   el("paste-open").addEventListener("click",()=>setPaste(el("paste-panel").hidden,true));
   el("paste-cancel").addEventListener("click",()=>setPaste(false,true));
-  el("paste-run").addEventListener("click",()=>{el("file").value="";run(()=>el("paste-text").value,"Pasted CSV");});
+  el("paste-text").addEventListener("input",()=>{
+    resetOutput();
+    el("file").value="";
+    el("clear").hidden=false;
+  });
+  el("paste-run").addEventListener("click",()=>run(()=>el("paste-text").value,"Pasted CSV",{kind:"paste"}));
   el("sample-form").addEventListener("submit",e=>{e.preventDefault();runExample(el("sample").value);});
   document.querySelectorAll("[data-case]").forEach(b=>b.addEventListener("click",()=>runExample(b.dataset.case)));
   el("trial-toggle").addEventListener("click",()=>{if(current?.sample==="cds_offers")runExample("cds_offers",!current.duplicate);});
@@ -226,7 +244,8 @@
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
   el("clear").addEventListener("click",()=>{
-    requestNumber++;hideReport();el("paste-text").value="";el("file").value="";setPaste(false,false);
+    resetOutput();el("paste-text").value="";el("file").value="";setPaste(false,false);
+    el("clear").hidden=true;
     el("run-status").textContent="Input and result cleared.";el("file").focus();
   });
   const menu=el("menu"); menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{menu.open=false;}));

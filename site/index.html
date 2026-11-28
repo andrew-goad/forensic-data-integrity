@@ -14,7 +14,7 @@
 <section class="hero"><div class="frame hero-grid">
 <div class="hero-copy"><p class="eyebrow">Forensic Data Integrity Scorecard</p><h1>What is this file telling you?</h1>
 <p class="lede">Get to know the records behind a report. What does one row represent? Which values keep appearing? When does a blank make sense? Explore your own file or follow a case from the first clue to the answer.</p>
-<div class="buttons"><a class="button primary" href="#run">Run your own forensic scorecard</a><a class="text-link" href="#portfolio">Explore portfolio scorecards</a></div>
+<div class="hero-actions"><a class="button primary" href="#run">Run your own forensic scorecard</a><a class="text-link" href="#public-story">How did a better score invent 475 on-time arrivals?</a><a class="text-link" href="#portfolio">Explore portfolio scorecards</a></div>
 </div>
 <figure class="weather-figure" aria-labelledby="weather-title"><div class="figure-strap"><span>Central Park, New York</span><span>Oct 2024</span></div>
 <figcaption id="weather-title">Thirty zeroes. <em>How many dry days?</em></figcaption>
@@ -33,9 +33,9 @@
 <form id="sample-form" class="sample-area"><label for="sample">Or use a worked example</label><select id="sample"><option value="original">Original intake demo · 100 rows</option><option value="central_park">Central Park weather · 31 days</option><option value="cds_offers">CDS offers · 1,408 applications</option></select><button type="submit" class="secondary">Run example</button><p class="hint">Each example carries its own field rules. The credit example also tests for duplicate application IDs.</p></form>
 <div id="paste-panel" hidden><label for="paste-text">CSV text, including column names</label><textarea rows="5" id="paste-text" spellcheck="false" placeholder="account_id,status,amount"></textarea><div class="buttons"><button id="paste-run" type="button" class="primary">Score pasted CSV</button><button id="paste-cancel" type="button" class="secondary">Cancel</button></div></div>
 </div>
-<p id="run-status" role="status" aria-live="polite"></p><p id="run-error" role="alert" hidden></p>
+<div class="workbench-feedback"><p id="run-status" role="status" aria-live="polite"></p><p id="run-error" role="alert" hidden></p><button type="button" id="clear" class="text-button" hidden>Clear input and result</button></div>
 <div id="results" hidden tabindex="-1" aria-labelledby="results-title">
-<div class="result-title"><div><p class="eyebrow">File profile</p><h3 id="results-title"></h3></div><div class="buttons"><button type="button" id="save" class="secondary">Save result JSON</button><button type="button" id="clear" class="text-button">Clear result</button></div></div>
+<div class="result-title"><div><p class="eyebrow">File profile</p><h3 id="results-title"></h3></div><button type="button" id="save" class="secondary">Save result JSON</button></div>
 <section class="discovery" aria-labelledby="discovery-title"><h4 id="discovery-title">Get to know this file</h4><p id="grain-note"></p><dl id="file-profile"></dl></section>
 <div class="metrics"><div><span>File profile score</span><strong id="metric-score"></strong></div><div><span>If missingness and width flags clear</span><strong id="metric-potential"></strong></div><div><span>Fields with pattern flags</span><strong id="metric-fields"></strong></div></div>
 <p id="result-interpretation"></p>

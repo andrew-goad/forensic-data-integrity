@@ -71,3 +71,35 @@ python -B validation/verify_frequencies.py --root .
 ```
 
 The four-row example in the [run procedures](RUN_PROCEDURES.md) and the [MSBF first-read exercise](FIRST_READ.md) give a reviewer a way to repeat those checks through the interface.
+
+## Switching datasets in the workbench · BR-12
+
+The independent RC2 audit scored a distinctive pasted CSV, loaded a different file, then reopened **Paste CSV**. The first draft reappeared beside the second file's report. A malformed upload also hid the original **Clear result** button. The second file's saved JSON had the correct aggregates. The regression check exercises what a reviewer can see as well as what they can save.
+
+| Action | Acceptance criterion |
+| --- | --- |
+| Score paste A, then load valid file B | The reopened editor is empty. The field list, displayed frequencies and saved JSON belong to B. |
+| Score A, then choose a malformed file | The error is actionable. A's draft and result are gone. There is no current report to download. **Clear input and result** removes the error and selected input. |
+| Score A, then run a built-in or portfolio example | Reopening the editor shows no A rows. The result belongs to the chosen example. |
+| Submit a malformed paste, correct it and rescore | The draft remains editable, and the resulting fields and saved report match the corrected input. |
+
+At a 390 × 844 viewport in Chromium 149 on Linux, RC2 failed all 11 focused checks. The corrected local website passed all 11. These checks also cover a file read finishing after the input was cleared or after another example opened, a saved JSON comparison with the featured example's reference report, and the opening link to the storm-day case. No scoring action made a network request.
+
+Run the browser test against a freshly extracted kit from its root. Install the optional test dependencies once in your test environment. The subsequent file-based check runs offline.
+
+```powershell
+python -m pip install playwright
+python -m playwright install chromium
+python -B validation/check_workbench_switches.py --page site/index.html --width 390
+```
+
+The [run procedures](RUN_PROCEDURES.md#1-run-it-in-a-browser) describe these controls for operators. The candidate handoff carries execution receipts for the specific build.
+
+## Two Python edge cases
+
+The independent audit identified two limits outside the nine scored CSV examples. Both were replayed on pandas 2.2.3.
+
+| Input | Observed behavior | How to handle this input |
+| --- | --- | --- |
+| One missing value and four distinct one-character codes, with density threshold `0.19999999999999999999999999999` | The exact threshold is below one fifth, but multiplication rounds it to equality at this boundary. The result keeps the field at 100, even though the exact comparison calls for 70. A control with threshold `0.199` scores 70. | Check the reported missing count against the exact policy fraction if that level of precision matters. Default density uses 0.20 and permits exactly one missing value in five. |
+| A pandas categorical column with “open”, a missing value and “open”, plus an unused integer category | The optional DataFrame width check raises `TypeError` when pandas applies the text-length function to that unused integer category. | Removing unused categories in a copy retains both observed values and the missing cell. The replay then completes with two observed values. |

@@ -2,6 +2,10 @@
 
 **Run your own forensic scorecard** to learn what is in a file. Choose a local CSV or paste a few rows. Inspect all fields, open their common values and counts, then follow a finding back to the records behind it. The website works without installing Python. [Open the scorecard workbench on GitHub Pages](https://andrew-goad.github.io/forensic-data-integrity/#run)
 
+On the opening screen, [try the storm-day flight question](https://andrew-goad.github.io/forensic-data-integrity/#public-story). Filling 475 blank delays with zero would raise the file's score and count all 474 canceled flights as on time.
+
+When you switch to another file or run an example, the workbench discards the previous pasted rows. If your paste fails, you can edit and rescore it or choose **Clear input and result** to finish. The same controls work in the offline kit.
+
 ## Choose the right download
 
 | Asset | What you get | First step |

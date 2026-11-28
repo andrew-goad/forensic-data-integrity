@@ -10,6 +10,8 @@ Extract the entire kit into a new folder. Open `site/index.html` and choose **Ru
 2. Check how many data records and fields are in the file. Open any field, including one without alerts. Inspect the most common values to learn which codes or categories occur. Up to five exact observed values appear in descending frequency. Ties follow first appearance. Each count uses the observed entries in that field as its denominator. An all-missing field has no observed values to display.
 3. For a flagged field, check the reason and trace the example record numbers back to the source. Download the result as JSON to keep its counts and settings. The raw example values are displayed locally and are excluded from this download. Use Python for your own data contract and formatted reports.
 
+**Switching files during a review.** Choose another file or run a worked example to discard the previous pasted rows. Reopening **Paste CSV** then gives you an empty editor. If a paste fails, fix the text in place and choose **Score pasted CSV** again. If a file fails, the workbench shows the input error and offers **Clear input and result**. Choose **Clear input and result** before handing the screen to someone else to remove the input, error and field details from the workbench. Previously downloaded files remain in your downloads folder.
+
 When you upload or paste your own CSV, the browser runs the four default profile checks. The three built-in examples carry their teaching profiles. The CDS scenario also lets you add a duplicate record to a temporary copy to see what the key check catches. Its limits are 2 MiB, 25,000 data records, 200 fields and 500,000 cells. For larger files, use the local Python runner. It loads the dataset into memory, so available memory and the size of the generated reports limit a run. No account or database is needed for the offline workbench.
 
 The separate **Portfolio scorecards** selector shows the Python results for six dataset-and-contract pairs. Opening a saved result lets you inspect its own policy and evidence. The score ranks fields for follow-up within that run. To compare two scores, first reconcile their field mix, population, contract settings and source conventions. Use the underlying studies for forecast evaluation. [Portfolio source and scope](PORTFOLIO_COVERAGE.md)
@@ -120,6 +122,8 @@ The default text placeholders use trimmed, case-insensitive matching for the emp
 
 The projected score restores the points deducted for density and length only. It assumes a successful repair of those conditions with everything else held fixed. It does not change a source value or measure a completed repair. Contract results are reported separately and never averaged into the profile score.
 
+For a custom threshold with more significant digits than Python's default decimal precision, the recorded setting can retain digits that round away during comparison. If a decision depends on such a boundary, compare the field's reported count and denominator directly with the exact policy fraction. [Tested example](VALIDATION.md#two-python-edge-cases)
+
 ## 4. Read the handoff
 
 | Output in the new run folder | Use |
@@ -155,5 +159,7 @@ engine.run_audit()
 engine.export_to_excel("Forensic_Audit_Ledger.xlsx")
 engine.export_to_pptx("Executive_Scorecard.pptx")
 ```
+
+One known edge case involves a pandas categorical column containing text and a missing value, with an unused numeric category in its definition. The width check can raise `TypeError` on the unused category. If this matches your input, make a copy and remove unused categories before running the audit, for example `frame["status"] = frame["status"].cat.remove_unused_categories()`. This keeps every observed value and missing cell. The CSV reader imports cells as text. [Tested Python limits](VALIDATION.md#two-python-edge-cases)
 
 This snippet assumes the working directory is the project root and the Python dependencies are installed. Choose fresh output paths for programmatic exports. To verify the teaching examples or inspect independently reproduced cases, see the [case notes](CASE_STUDIES.md) and [validation record](VALIDATION.md).
