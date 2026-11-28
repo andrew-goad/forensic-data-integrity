@@ -25,6 +25,21 @@ LIVE_PROJECT_LINK = re.compile(
     rb"metro2-remediation-sandbox|survival-strategy-framework)/[^)\s]*\)"
 )
 
+# The inline comments bound the repository-only link and its preceding separator.
+REPO_HISTORY = re.compile(
+    rb"<!-- repo-history:start -->[^\[\]|\r\n]*"
+    rb"\[[^\[\]|\r\n]+\]\(AI_COLLABORATION\.md\)[ \t]*<!-- repo-history:end -->"
+)
+
+def offline_readme(data):
+    region = REPO_HISTORY.search(data)
+    if not region or data.count(b"<!-- repo-history:") != 2:
+        raise ValueError("Expected one marked collaboration history link in README.md")
+    offline = data[:region.start()] + data[region.end():]
+    if b"ai_collaboration.md" in offline.lower():
+        raise ValueError("Offline README.md still references the repository-only collaboration history")
+    return offline
+
 def digest(data):
     return sha256(data).hexdigest()
 
@@ -51,6 +66,8 @@ def collect(source):
         data = path.read_bytes()
         if name.as_posix() in ("README.md", "docs/PORTFOLIO_COVERAGE.md"):
             data = LIVE_PROJECT_LINK.sub(rb"\1", data)
+        if name.as_posix() == "README.md":
+            data = offline_readme(data)
         if name.as_posix() == "site/index.html":
             if data.count(DOWNLOAD_LINK.encode()) != 1:
                 raise ValueError("Expected exactly one website kit link to adapt for the offline kit")
@@ -63,12 +80,18 @@ def collect(source):
 def link_hosted_studies(source, website):
     script = "portfolio-links.js"
     shutil.copyfile(source / "release" / script, website / script)
-    pages = [(website / "index.html", script)]
+    home = website / "index.html"
+    pages = [(home, script)]
     for slug, _ in CASES:
         if slug != "flights":
             pages.append((website / "collection" / slug / "evidence.html", "../../" + script))
     for page, src in pages:
         html = page.read_text(encoding="utf-8")
+        if page == home:
+            if html.count("</footer>") != 1:
+                raise ValueError("Expected one footer on the hosted landing page")
+            history = '<a href="https://github.com/andrew-goad/forensic-data-integrity/blob/main/AI_COLLABORATION.md">Development history</a>'
+            html = html.replace("</footer>", history + "</footer>")
         if html.count("</head>") != 1:
             raise ValueError(f"Expected one document head in {page.name}")
         page.write_text(html.replace("</head>", f'<script src="{src}" defer></script></head>'), encoding="utf-8")

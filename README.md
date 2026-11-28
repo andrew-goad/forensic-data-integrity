@@ -29,7 +29,7 @@ The Python runner can also evaluate a data contract. In a controlled copy of the
 | [Portfolio scorecards](docs/PORTFOLIO_COVERAGE.md) | Find a question from MSBF, CDS, Metro 2 or Survival and rerun it. |
 | [Storm-day flights](examples/public_story/README.md) | Reconcile a public reporting headline against all scheduled flights. |
 | [Business requirements](docs/BUSINESS_REQUIREMENTS.md) and [validation record](docs/VALIDATION.md) | Trace each requirement to the implemented check and its acceptance evidence. |
-| [Project history](docs/PROJECT_HISTORY.md), [change log](CHANGELOG.md) and [roadmap](docs/ROADMAP.md) | Follow the original design, this edition's fixes and the next experiments. |
+| [Project history](docs/PROJECT_HISTORY.md)<!-- repo-history:start --> · [AI development record](AI_COLLABORATION.md)<!-- repo-history:end -->, [change log](CHANGELOG.md) and [roadmap](docs/ROADMAP.md) | Follow the original design, this edition's fixes and the next experiments. |
 | [Release notes](RELEASE_NOTES.md) | Choose the right download and verify it. |
 
 The score is an intake heuristic. It measures the configured patterns in this file. Accuracy of individual values, fairness, suitability for a business use and ownership of a repair require source evidence and review.
