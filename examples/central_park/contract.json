@@ -1,0 +1,9 @@
+{
+  "required": ["date", "prcp_tenths_mm"],
+  "key": ["date"],
+  "patterns": {
+    "date": "2024-10-(0[1-9]|[12][0-9]|3[01])",
+    "prcp_tenths_mm": "[0-9]+"
+  },
+  "format_fields": ["date"]
+}

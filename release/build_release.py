@@ -1,0 +1,102 @@
+"""Build the offline scorecard kit and a static website from the same sources."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import shutil
+import tempfile
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+ROOT = Path(__file__).resolve().parents[1]
+KIT = "Forensic_Scorecard_Kit.zip"
+FILES = ("README.md", "START_HERE.md", "CHANGELOG.md", "RELEASE_NOTES.md", "requirements.txt")
+FOLDERS = ("src", "examples", "site", "docs", "tests", "validation")
+DOWNLOAD_LINK = '<a class="button primary" data-kit href="downloads/Forensic_Scorecard_Kit.zip" download>Download the Python kit</a>'
+OFFLINE_LINK = '<a class="button primary" href="../docs/RUN_PROCEDURES.md">Open the Python run guide</a>'
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+def manifest(entries):
+    return "".join(f"{digest(entries[k])}  {k}\n" for k in sorted(entries)).encode("utf-8")
+
+def collect(source):
+    entries = {}
+    paths = [source / name for name in FILES]
+    for folder in FOLDERS:
+        directory = source / folder
+        if not directory.is_dir():
+            raise ValueError(f"Missing release folder: {folder}")
+        paths.extend(p for p in directory.rglob("*") if p.is_file())
+    for path in paths:
+        name = path.relative_to(source)
+        if any(part.startswith(".") or part == "__pycache__" for part in name.parts) or path.suffix == ".pyc":
+            continue
+        if path.is_symlink() or name.parts[:2] == ("site", "downloads"):
+            raise ValueError(f"Unexpected source member: {name}")
+        # Keep the historical graphic in Git. The operator kit ships measured outputs.
+        if name.as_posix() == "docs/executive_dashboard_preview.png":
+            continue
+        data = path.read_bytes()
+        if name.as_posix() == "site/index.html":
+            if data.count(DOWNLOAD_LINK.encode()) != 1:
+                raise ValueError("Expected exactly one website kit link to adapt for the offline kit")
+            data = data.replace(DOWNLOAD_LINK.encode(), OFFLINE_LINK.encode())
+        entries[name.as_posix()] = data
+    if len({name.casefold() for name in entries}) != len(entries):
+        raise ValueError("Case-ambiguous filenames in the kit")
+    return entries
+
+def build(source, output):
+    if output == source or any(output.is_relative_to(source / folder) for folder in (*FOLDERS, 'release', '.git', '.github')):
+        raise ValueError('Choose an output folder outside the release inputs')
+    if output.exists():
+        raise ValueError(f"Choose a new output folder: {output}")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    entries = collect(source)
+    entries["KIT_SHA256SUMS.txt"] = manifest(entries)
+    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+        stage = Path(tmp) / "stage"
+        downloads = stage / "downloads"
+        downloads.mkdir(parents=True)
+        with ZipFile(downloads / KIT, "w") as archive:
+            for name, data in sorted(entries.items()):
+                info = ZipInfo(name, (2000, 1, 1, 0, 0, 0))
+                info.create_system = 3
+                info.external_attr = 0o100644 << 16
+                archive.writestr(info, data, compress_type=ZIP_DEFLATED, compresslevel=9)
+        (downloads / "SHA256SUMS.txt").write_bytes(manifest({KIT: (downloads / KIT).read_bytes()}))
+        website = stage / "pages"
+        shutil.copytree(source / "site", website)
+        shutil.copytree(downloads, website / "downloads")
+        result = verify(stage, entries)
+        stage.rename(output)
+    return result
+
+def verify(output, entries):
+    downloads = output / "downloads"
+    path = downloads / KIT
+    with ZipFile(path) as archive:
+        names = archive.namelist()
+        if archive.testzip() or sorted(names) != sorted(entries):
+            raise ValueError("The ZIP contents differ from the source inventory")
+        for name, expected in entries.items():
+            if archive.read(name) != expected:
+                raise ValueError(f"ZIP bytes differ for {name}")
+    kit = path.read_bytes()
+    if (downloads / "SHA256SUMS.txt").read_bytes() != manifest({KIT: kit}):
+        raise ValueError("Incorrect release checksum")
+    for p in downloads.iterdir():
+        if (output / "pages" / "downloads" / p.name).read_bytes() != p.read_bytes():
+            raise ValueError(f"Website download differs: {p.name}")
+    return {"operator_kit": KIT, "sha256": digest(kit), "members": len(entries),
+            "pages_files": sum(1 for p in (output / "pages").rglob("*") if p.is_file())}
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True, help="New folder for downloads/ and pages/")
+    args = parser.parse_args()
+    try:
+        print(json.dumps(build(ROOT, args.output.resolve()), indent=2))
+    except (OSError, ValueError) as err:
+        parser.exit(2, f"Release build failed: {err}\n")

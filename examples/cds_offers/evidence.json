@@ -1,0 +1,29 @@
+{
+  "input_sha256": "a53a8cfce362fc7d533af38826d402f681f83dcdf819972a48326e28fd6e9357",
+  "source_sha256": "9b8b3d014c9cabbdb05e6ab48839218e41ca787549cc47978cb24762a4241bf1",
+  "source_revision": "ebd2b8e57f26d5ecc879690c1f513e347ce013dc",
+  "sample": "M2_01_LATEST_RUN_DECISION_PATH_STRATIFIED_RANDOM",
+  "rows": 1408,
+  "unique_applications": 1408,
+  "decision_counts": {
+    "APPROVE": 180,
+    "COUNTEROFFER": 241,
+    "DECLINE": 571,
+    "MANUAL_REVIEW": 416
+  },
+  "offer_rows": 421,
+  "populated_amounts": 992,
+  "blank_amounts": 416,
+  "zero_amounts": 571,
+  "proposed_principal": "39369762.23",
+  "mean_per_offer": "93514.87",
+  "mean_per_populated_amount": "39687.26",
+  "mean_per_decision_in_sample": "27961.48",
+  "deliberate_duplicate": {
+    "application_id": "APP-00000284",
+    "source_record": 1,
+    "appended_record": 1409,
+    "extra_proposed_principal": "12601.65",
+    "naive_total": "39382363.88"
+  }
+}

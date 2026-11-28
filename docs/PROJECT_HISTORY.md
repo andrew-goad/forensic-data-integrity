@@ -1,0 +1,21 @@
+# Why the forensic scorecard exists
+
+Andrew Goad designed this tool to answer a question that comes before modeling or reporting. When someone hands you an unfamiliar table, which fields deserve a conversation with the data owner, and what evidence would help that conversation? His March 2026 design discussions called this an **initial data interviewer**. An analyst could start with one table before choosing a record key, declaring required fields, or finding a prior version.
+
+## From the first question to the published prototype
+
+| When | Project decision | Evidence |
+| --- | --- | --- |
+| March 20, 2026 | Andrew asked for a repeatable first look at unknown data, adjustable thresholds with explanations, and a job aid for nontechnical readers. His examples included occasional digits in an otherwise alphabetic code and dates that could be read in more than one order. He asked how the tool could justify calling a category unexpected before it knew the field's meaning. | Original design discussion in Gemini and same-day ChatGPT code review. The March implementation subsequently documented four checks and centralized their defaults. |
+| March 23 | The first Python implementation accepted a pandas DataFrame, scored each column, averaged the scores, and produced a chart. Its optional Excel and PowerPoint exports gave the data owner a field ledger and the decision-maker a summary. The file moved into `src/` with identical contents. | [First Python implementation](https://github.com/andrew-goad/forensic-data-integrity/commit/b9258759562832168ad965c7bd231750907a5734) · [Move to src](https://github.com/andrew-goad/forensic-data-integrity/commit/5b91d3a81ce6dbf328a1fb5f9e2c472cdbd6f0d5) |
+| March 23–25 | Andrew iterated on the dashboard so a reader could see a warning, understand its significance, and find a recommendation. The saved design script used illustrative numbers in graphic labels. Claims in that image about recovered records and financial impact have no matching outcome study. | [Archived dashboard revision](https://github.com/andrew-goad/forensic-data-integrity/tree/0fac9259b3476ad2d77134eeb7abb1a4131c1b42/docs) |
+| May 29 (US Eastern) | The README described how to run the synthetic example, what the weights mean, and how to interpret simulated remediation. This was a documentation revision. The Python source still matched the March implementation. | [Historical README and changes](https://github.com/andrew-goad/forensic-data-integrity/commit/6654869c244e74eaaad9794e3130c6151b9882a2) |
+| September 10–11 | A separate review exercised the original six-field, 100-row example and both exports. Running the archived code with pandas 2.2.3 yielded **71.67%**. Restoring the missingness and format deductions in arithmetic yielded **89.17%**. No values were repaired. Andrew subsequently described the tool as a pre-model fitness check, with reconciliation serving a separate purpose in his portfolio. | Reviewer replay of the [archived source](https://github.com/andrew-goad/forensic-data-integrity/blob/6654869c244e74eaaad9794e3130c6151b9882a2/src/forensic_diagnostic_engine.py). |
+
+## Three lessons for a data owner
+
+**Ask what the field means.** A constant portfolio label can be correct. A constant product code in a mixed-product portfolio deserves investigation. Literal `None` may be a valid survey response. The same value can be an undocumented missing-value marker elsewhere. A useful scorecard shows the observation and identifies the field definition needed to interpret it.
+
+**Show evidence that can change the decision.** The March code checked string lengths. Two date strings can have the same length and different meanings. A rule that promises a particular date order needs a declared input format, an example that distinguishes the two interpretations, and a treatment for ambiguous values.
+
+**Keep simulation and observed repair distinct.** The historical engine added back selected deductions to illustrate a scenario. An observed improvement requires a corrected input and a fresh run. The September review also showed why a critical field deserves its own decision. A constant field scored 55% under the historical weights. Adding 99 full-scoring fields raised the average to 99.55% while the original field still scored 55%.

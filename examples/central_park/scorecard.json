@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "input_kind": "csv",
+  "input_sha256": "4f9489f3db17e72aace74b376583e74a6c02e089850ad33ea8b622cbae8cca65",
+  "contract_sha256": "df3cdc76f8b0e3a926e0de66249d35e74850bd76b2e095e655588ea4f737647c",
+  "rows": 31,
+  "field_count": 4,
+  "score_pct": 67.5,
+  "potential_pct": 82.5,
+  "contract_status": "Passed",
+  "contract_findings": [],
+  "columns": [
+    {
+      "field": "date",
+      "observed": 31,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 31,
+      "score_pct": 100,
+      "alerts": []
+    },
+    {
+      "field": "prcp_tenths_mm",
+      "observed": 31,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 2,
+      "score_pct": 100,
+      "alerts": []
+    },
+    {
+      "field": "measurement_flag",
+      "observed": 2,
+      "missing": 29,
+      "physical_missing": 29,
+      "placeholder_missing": 0,
+      "distinct": 1,
+      "score_pct": 25,
+      "alerts": [
+        {
+          "rule": "Density",
+          "count": 29,
+          "denominator": 31,
+          "record_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "note": "Missing cells exceed the density threshold. Check source coverage and sentinel definitions."
+        },
+        {
+          "rule": "Dominant_Bias",
+          "count": 2,
+          "denominator": 2,
+          "record_numbers": [
+            9,
+            24
+          ],
+          "note": "One value dominates the observed cells. Confirm whether the field is expected to be concentrated."
+        },
+        {
+          "rule": "Zero_Variance",
+          "count": 2,
+          "denominator": 2,
+          "record_numbers": [
+            9,
+            24
+          ],
+          "note": "1 distinct observed values. Check whether the field is meant to vary."
+        }
+      ]
+    },
+    {
+      "field": "quality_flag",
+      "observed": 0,
+      "missing": 31,
+      "physical_missing": 31,
+      "placeholder_missing": 0,
+      "distinct": 0,
+      "score_pct": 45,
+      "alerts": [
+        {
+          "rule": "Density",
+          "count": 31,
+          "denominator": 31,
+          "record_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "note": "Missing cells exceed the density threshold. Check source coverage and sentinel definitions."
+        },
+        {
+          "rule": "Zero_Variance",
+          "count": 0,
+          "denominator": 0,
+          "record_numbers": [],
+          "note": "0 distinct observed values. Check whether the field is meant to vary."
+        }
+      ]
+    }
+  ],
+  "policy": {
+    "null_threshold": 0.2,
+    "format_deviation_limit": 0.05,
+    "bias_threshold": 0.99,
+    "weights": {
+      "Density": 0.3,
+      "Format_Inconsistency": 0.25,
+      "Dominant_Bias": 0.2,
+      "Zero_Variance": 0.25
+    },
+    "contract": {
+      "required": [
+        "date",
+        "prcp_tenths_mm"
+      ],
+      "key": [
+        "date"
+      ],
+      "patterns": {
+        "date": "2024-10-(0[1-9]|[12][0-9]|3[01])",
+        "prcp_tenths_mm": "[0-9]+"
+      },
+      "format_fields": [
+        "date"
+      ]
+    },
+    "null_tokens": [
+      "",
+      ".",
+      "???",
+      "n/a",
+      "na",
+      "nan",
+      "none",
+      "null",
+      "undefined"
+    ],
+    "sample_limit": 10
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "input_sha256": "4f9489f3db17e72aace74b376583e74a6c02e089850ad33ea8b622cbae8cca65",
+  "selected_record_sha256": "2b09ef323cdb2bc32472ad23f46f26ce204d5952b838e013bf0eb58d7365eada",
+  "station": "USW00094728",
+  "rows": 31,
+  "numeric_zeroes": 30,
+  "blank_measurement_flags": 29,
+  "blank_quality_flags": 31,
+  "trace_dates": [
+    "2024-10-09",
+    "2024-10-24"
+  ],
+  "measurable_dates": [
+    "2024-10-29"
+  ],
+  "days_with_any_recorded_precipitation": 3,
+  "days_with_no_recorded_precipitation": 28,
+  "reported_total_mm": "0.3"
+}

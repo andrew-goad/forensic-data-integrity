@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "input_kind": "csv",
+  "input_sha256": "a53a8cfce362fc7d533af38826d402f681f83dcdf819972a48326e28fd6e9357",
+  "contract_sha256": "241ca9dd5618b0f111e774cf9c77d6a9aaa42259a030599f0d3a564fad8e9440",
+  "rows": 1408,
+  "field_count": 5,
+  "score_pct": 94.0,
+  "potential_pct": 100.0,
+  "contract_status": "Passed",
+  "contract_findings": [],
+  "columns": [
+    {
+      "field": "application_id",
+      "observed": 1408,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 1408,
+      "score_pct": 100,
+      "alerts": []
+    },
+    {
+      "field": "product_type",
+      "observed": 1408,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 5,
+      "score_pct": 100,
+      "alerts": []
+    },
+    {
+      "field": "decision_outcome",
+      "observed": 1408,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 4,
+      "score_pct": 100,
+      "alerts": []
+    },
+    {
+      "field": "simulated_offer_exposure_flag",
+      "observed": 1408,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 2,
+      "score_pct": 100,
+      "alerts": []
+    },
+    {
+      "field": "approved_amount",
+      "observed": 992,
+      "missing": 416,
+      "physical_missing": 416,
+      "placeholder_missing": 0,
+      "distinct": 282,
+      "score_pct": 70,
+      "alerts": [
+        {
+          "rule": "Density",
+          "count": 416,
+          "denominator": 1408,
+          "record_numbers": [
+            993,
+            994,
+            995,
+            996,
+            997,
+            998,
+            999,
+            1000,
+            1001,
+            1002
+          ],
+          "note": "Missing cells exceed the density threshold. Check source coverage and sentinel definitions."
+        }
+      ]
+    }
+  ],
+  "policy": {
+    "null_threshold": 0.2,
+    "format_deviation_limit": 0.05,
+    "bias_threshold": 0.99,
+    "weights": {
+      "Density": 0.3,
+      "Format_Inconsistency": 0.25,
+      "Dominant_Bias": 0.2,
+      "Zero_Variance": 0.25
+    },
+    "contract": {
+      "required": [
+        "application_id",
+        "product_type",
+        "decision_outcome",
+        "simulated_offer_exposure_flag"
+      ],
+      "key": [
+        "application_id"
+      ],
+      "patterns": {
+        "application_id": "APP-[0-9]{8}",
+        "decision_outcome": "APPROVE|COUNTEROFFER|MANUAL_REVIEW|DECLINE",
+        "simulated_offer_exposure_flag": "true|false"
+      },
+      "format_fields": [
+        "application_id"
+      ]
+    },
+    "null_tokens": [
+      "",
+      ".",
+      "???",
+      "n/a",
+      "na",
+      "nan",
+      "none",
+      "null",
+      "undefined"
+    ],
+    "sample_limit": 10
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "input_kind": "csv",
+  "input_sha256": "04c09737d7990f82045dc76b8d1e4d4e9f0bc0d8e6d08f7a9a09761b22f034a8",
+  "contract_sha256": "c5119523a0dfa072738e835fb605ace173a78ba401880b86232319de373904fa",
+  "rows": 100,
+  "field_count": 6,
+  "score_pct": 72.5,
+  "potential_pct": 81.6667,
+  "contract_status": "Not configured",
+  "contract_findings": [],
+  "columns": [
+    {
+      "field": "User_ID",
+      "observed": 100,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 100,
+      "score_pct": 100,
+      "alerts": []
+    },
+    {
+      "field": "Account_Code",
+      "observed": 98,
+      "missing": 2,
+      "physical_missing": 0,
+      "placeholder_missing": 2,
+      "distinct": 4,
+      "score_pct": 100,
+      "alerts": []
+    },
+    {
+      "field": "Status",
+      "observed": 100,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 2,
+      "score_pct": 80,
+      "alerts": [
+        {
+          "rule": "Dominant_Bias",
+          "count": 99,
+          "denominator": 100,
+          "record_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "note": "One value dominates the observed cells. Confirm whether the field is expected to be concentrated."
+        }
+      ]
+    },
+    {
+      "field": "Legacy_Field",
+      "observed": 60,
+      "missing": 40,
+      "physical_missing": 30,
+      "placeholder_missing": 10,
+      "distinct": 1,
+      "score_pct": 25,
+      "alerts": [
+        {
+          "rule": "Density",
+          "count": 40,
+          "denominator": 100,
+          "record_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "note": "Missing cells exceed the density threshold. Check source coverage and sentinel definitions."
+        },
+        {
+          "rule": "Dominant_Bias",
+          "count": 60,
+          "denominator": 60,
+          "record_numbers": [
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ],
+          "note": "One value dominates the observed cells. Confirm whether the field is expected to be concentrated."
+        },
+        {
+          "rule": "Zero_Variance",
+          "count": 60,
+          "denominator": 60,
+          "record_numbers": [
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ],
+          "note": "1 distinct observed values. Check whether the field is meant to vary."
+        }
+      ]
+    },
+    {
+      "field": "Unique_Noise",
+      "observed": 100,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 100,
+      "score_pct": 75,
+      "alerts": [
+        {
+          "rule": "Format_Inconsistency",
+          "count": 10,
+          "denominator": 100,
+          "record_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "note": "Observed text varies from the most common width (4 characters). Confirm the field specification."
+        }
+      ]
+    },
+    {
+      "field": "Clean_Field",
+      "observed": 100,
+      "missing": 0,
+      "physical_missing": 0,
+      "placeholder_missing": 0,
+      "distinct": 1,
+      "score_pct": 55,
+      "alerts": [
+        {
+          "rule": "Dominant_Bias",
+          "count": 100,
+          "denominator": 100,
+          "record_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "note": "One value dominates the observed cells. Confirm whether the field is expected to be concentrated."
+        },
+        {
+          "rule": "Zero_Variance",
+          "count": 100,
+          "denominator": 100,
+          "record_numbers": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ],
+          "note": "1 distinct observed values. Check whether the field is meant to vary."
+        }
+      ]
+    }
+  ],
+  "policy": {
+    "null_threshold": 0.2,
+    "format_deviation_limit": 0.05,
+    "bias_threshold": 0.99,
+    "weights": {
+      "Density": 0.3,
+      "Format_Inconsistency": 0.25,
+      "Dominant_Bias": 0.2,
+      "Zero_Variance": 0.25
+    },
+    "contract": {
+      "format_fields": [
+        "Account_Code",
+        "Status",
+        "Legacy_Field",
+        "Unique_Noise"
+      ]
+    },
+    "null_tokens": [
+      "",
+      ".",
+      "???",
+      "n/a",
+      "na",
+      "nan",
+      "none",
+      "null",
+      "undefined"
+    ],
+    "sample_limit": 10
+  }
+}
