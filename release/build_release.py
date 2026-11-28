@@ -2,12 +2,13 @@
 import argparse
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 import shutil
 import tempfile
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-from prepare_collection import refresh_or_verify
+from prepare_collection import CASES, refresh_or_verify
 
 ROOT = Path(__file__).resolve().parents[1]
 KIT = "Forensic_Scorecard_Kit.zip"
@@ -15,6 +16,14 @@ FILES = ("README.md", "START_HERE.md", "CHANGELOG.md", "RELEASE_NOTES.md", "requ
 FOLDERS = ("src", "examples", "site", "docs", "tests", "validation")
 DOWNLOAD_LINK = '<a class="button primary" data-kit href="downloads/Forensic_Scorecard_Kit.zip" download>Download the Python kit</a>'
 OFFLINE_LINK = '<a class="button primary" href="../docs/RUN_PROCEDURES.md">Open the Python run guide</a>'
+
+# On GitHub the two reading guides link project names to live exhibits. The
+# v1.0.0 offline edition keeps those labels as plain text and its existing source links.
+LIVE_PROJECT_LINK = re.compile(
+    rb"\[([^\]\n]+)\]\(https://andrew-goad\.github\.io/"
+    rb"(?:merchant-sales-based-financing-strategy-simulator|credit_decisioning_strategy|"
+    rb"metro2-remediation-sandbox|survival-strategy-framework)/[^)\s]*\)"
+)
 
 def digest(data):
     return sha256(data).hexdigest()
@@ -40,6 +49,8 @@ def collect(source):
         if name.as_posix() == "docs/executive_dashboard_preview.png":
             continue
         data = path.read_bytes()
+        if name.as_posix() in ("README.md", "docs/PORTFOLIO_COVERAGE.md"):
+            data = LIVE_PROJECT_LINK.sub(rb"\1", data)
         if name.as_posix() == "site/index.html":
             if data.count(DOWNLOAD_LINK.encode()) != 1:
                 raise ValueError("Expected exactly one website kit link to adapt for the offline kit")
@@ -48,6 +59,19 @@ def collect(source):
     if len({name.casefold() for name in entries}) != len(entries):
         raise ValueError("Case-ambiguous filenames in the kit")
     return entries
+
+def link_hosted_studies(source, website):
+    script = "portfolio-links.js"
+    shutil.copyfile(source / "release" / script, website / script)
+    pages = [(website / "index.html", script)]
+    for slug, _ in CASES:
+        if slug != "flights":
+            pages.append((website / "collection" / slug / "evidence.html", "../../" + script))
+    for page, src in pages:
+        html = page.read_text(encoding="utf-8")
+        if html.count("</head>") != 1:
+            raise ValueError(f"Expected one document head in {page.name}")
+        page.write_text(html.replace("</head>", f'<script src="{src}" defer></script></head>'), encoding="utf-8")
 
 def build(source, output):
     if output == source or any(output.is_relative_to(source / folder) for folder in (*FOLDERS, 'release', '.git', '.github')):
@@ -71,6 +95,7 @@ def build(source, output):
         (downloads / "SHA256SUMS.txt").write_bytes(manifest({KIT: (downloads / KIT).read_bytes()}))
         website = stage / "pages"
         shutil.copytree(source / "site", website)
+        link_hosted_studies(source, website)
         shutil.copytree(downloads, website / "downloads")
         result = verify(stage, entries)
         stage.rename(output)
