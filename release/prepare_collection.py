@@ -57,6 +57,9 @@ def evidence_html(case, source_folder, digests):
         flags.append(f'<tr><th scope="row">{escape(field["field"])}</th><td>{field["score_pct"]}</td><td>{escape(alerts or "No profile flags")}</td></tr>')
     route = "#public-story" if case["slug"] == "flights" else "#case-" + case["slug"]
     reveal = merchant_reveal(ROOT / "examples" / source_folder) if case["slug"] == "msbf" else ""
+    flight = case["slug"] == "flights"
+    csv_label = "Download CSV only" if flight else "Input CSV"
+    replay_note = '<p>Use the flight field rules for a score of 91.11. Upload the CSV alone for a default score of 85.56. The default also flags varying widths in flight numbers and arrival delays. The flight rules check widths only for origin, destination and scheduled departure time. <a href="../../index.html#public-story">Open the flight replay</a>.</p>' if flight else ""
     checksums = "".join(f"<li>{escape(name)} <code>{value}</code></li>" for name,value in digests.items())
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -68,7 +71,7 @@ def evidence_html(case, source_folder, digests):
 <h2>{escape(case["question"])}</h2><p>{escape(case["answer"])}</p>{comparison_table}<dl>{metrics}</dl><p>{escape(case["interpretation"])}</p>
 <h2 id="evidence">What the scorecard found</h2><p>{report["rows"]:,} records · {report["field_count"]} fields · profile {report["score_pct"]:.2f}/100 · business rules {escape(report["contract_status"].lower())}.</p>
 <table><thead><tr><th>Field</th><th>Points</th><th>Rule and count over its eligible records</th></tr></thead><tbody>{''.join(flags)}</tbody></table>
-<h2 id="files">Inspect the evidence</h2><p class="files"><a href="input.csv" download>Input CSV</a><a href="contract.json" download>Field rules</a><a href="scorecard.json" download>Full scorecard JSON</a><a href="{escape(case["source_url"],quote=True)}">Upstream source</a></p>
+<h2 id="files">Inspect the evidence</h2><p class="files"><a href="input.csv" download>{csv_label}</a><a href="contract.json" download>Field rules</a><a href="scorecard.json" download>Full scorecard JSON</a><a href="{escape(case["source_url"],quote=True)}">Upstream source</a></p>{replay_note}
 <p>The offline kit includes the reproduction procedure in <code>examples/{escape(source_folder)}</code>. In the kit root, pass this case’s <code>input.csv</code> and <code>contract.json</code> to the Python runner. The full JSON lists affected record numbers and denominators for each flag.</p><details><summary>File SHA-256 values</summary><ul>{checksums}</ul></details>
 <p><a href="../../index.html{route}">Return to the case</a></p></main></body></html>"""
 

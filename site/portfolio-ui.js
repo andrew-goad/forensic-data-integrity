@@ -41,11 +41,13 @@
   }
   function evidenceLinks(c) {
     const group = node("div", undefined, "evidence-links");
-    const explore=node("button","Explore these records","secondary");
+    const isFlight = c.slug === "flights";
+    const explore=node("button",isFlight ? "Score with flight field rules" : "Explore these records","secondary");
     explore.type="button"; explore.dataset.study=c.slug; group.append(explore);
-    const destinations = [["Read the case notes", c.documentation_url], ["Input CSV", c.input_url],
+    const destinations = [["Read the case notes", c.documentation_url], [isFlight ? "Download CSV only" : "Input CSV", c.input_url],
       ["Field rules", c.contract_url], ["Scorecard JSON", c.report_url], ["Original source", c.source_url]];
     for (const [name,url] of destinations) if (url) group.append(link(name,url));
+    if (isFlight) group.append(node("p", "Score with flight field rules gives 91.11. Upload the CSV alone in the workbench and it scores 85.56. Both use the same 930 flights. The default also flags varying widths in flight numbers and arrival delays. The flight rules check widths only for the two airport codes and scheduled departure time.", "hint"));
     return group;
   }
   function findingLine(finding) {

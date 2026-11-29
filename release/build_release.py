@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 KIT = "Forensic_Scorecard_Kit.zip"
 TEACHING_KIT = "Forensic_Scorecard_Teaching_Kit.zip"
 TEACHING_CHECKSUM = "Forensic_Teaching_Kit_SHA256.txt"
-FILES = ("README.md", "START_HERE.md", "CHANGELOG.md", "RELEASE_NOTES.md", "requirements.txt")
+FILES = ("LICENSE", "README.md", "START_HERE.md", "CHANGELOG.md", "RELEASE_NOTES.md", "requirements.txt")
 FOLDERS = ("src", "examples", "site", "docs", "tests", "validation")
 DOWNLOAD_LINK = (
     f'<a class="button primary" data-kit href="downloads/{TEACHING_KIT}" download>Updated teaching kit</a>'

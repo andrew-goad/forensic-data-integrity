@@ -1,5 +1,11 @@
 # Change log
 
+## Current teaching edition
+
+- The opening flight figure shows the same 232 on-time arrivals against 455 measured arrivals and 930 scheduled departures. The raw CSV and the flight-specific replay now explain their different scores at the point of use.
+- The Python operator preserves an exact decimal threshold in its record-count comparison and ignores unused category labels when measuring text width. Two focused tests cover the cases reported in the audit.
+- The updated teaching kit carries the project MIT license and keeps the source attribution with its examples. The original v1.0.0 release and its checksum identify the historical operator.
+
 ## v1.0.0 · Forensic scorecard release candidate
 
 The reference implementation for this change is commit `6654869c244e74eaaad9794e3130c6151b9882a2`. Andrew’s original DataFrame audit supplied the four weighted profile checks, the improvement estimate, an Excel ledger and a PowerPoint scorecard. This edition adds a local-file workflow and makes each result easier to verify.

@@ -203,6 +203,23 @@ def delayed_upload(page, clear_after):
         check(saved(page) == reference, "Late read replaced newer example")
 
 
+def flight_replay(page):
+    case = EXAMPLES / "public_story"
+    panel = page.locator("#public-story")
+    check("85.56" in panel.inner_text() and "91.11" in panel.inner_text(), "Missing flight profile guide")
+    check(panel.get_by_role("link", name="Download CSV only").get_attribute("href") == "collection/flights/input.csv",
+          "The raw link opens a different file")
+    upload(page, "input.csv", (case / "input.csv").read_bytes())
+    ready(page)
+    raw = saved(page)
+    check(round(raw["score_pct"], 2) == 85.56, "Default rules produced an unexpected flight score")
+    panel.get_by_role("button", name="Score with flight field rules").click()
+    page.wait_for_function("document.querySelector('#metric-score').textContent.includes('91.11')")
+    configured = saved(page)
+    check(configured == json.loads((case / "scorecard.json").read_text()), "Flight rules differ from the published report")
+    check(raw["input_sha256"] == configured["input_sha256"], "The two paths used different input")
+
+
 def opening(page):
     action = page.locator(".hero").get_by_role("link", name=FLIGHT_LINK, exact=True)
     check(action.is_visible(), "The opening has no direct storm-day link")
@@ -233,6 +250,7 @@ def main():
         "clear during pending read": lambda p: delayed_upload(p, True),
         "example during pending read": lambda p: delayed_upload(p, False),
         "opening link to the storm-day case": opening,
+        "same flight CSV under default and flight-specific rules": flight_replay,
     }
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=args.chromium)

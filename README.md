@@ -2,6 +2,8 @@
 
 **Run your own forensic scorecard** to get to know a file. Choose a local CSV or paste a few rows. Inspect all fields to see which values occur most often, where information is missing, and which records deserve a closer look. Your data stays in your browser. [Open the workbench on GitHub Pages](https://andrew-goad.github.io/forensic-data-integrity/#run)
 
+**Choose your download.** The [updated teaching kit](https://andrew-goad.github.io/forensic-data-integrity/downloads/Forensic_Scorecard_Teaching_Kit.zip) includes the two-merchant exercise and the paired flight replay. [Teaching kit checksum](https://andrew-goad.github.io/forensic-data-integrity/downloads/Forensic_Teaching_Kit_SHA256.txt) · [Audited v1.0.0 kit and checksum](https://github.com/andrew-goad/forensic-data-integrity/releases/tag/v1.0.0)
+
 **Using the offline kit?** Extract the whole ZIP and open `site/index.html` in a browser. Choose **Run your own forensic scorecard**. For Excel and PowerPoint reports, or to check a rule such as “every account ID must be unique,” use the local Python runner. [Local setup and commands](docs/RUN_PROCEDURES.md)
 
 Opening an unfamiliar dataset? Start with what one row represents. Explore a field even if it scored 100, then use a companion field to explain a blank or an unexpected value. [Five questions for a first read](docs/FIRST_READ.md)
@@ -31,5 +33,7 @@ The Python runner can also evaluate a data contract. In a controlled copy of the
 | [Business requirements](docs/BUSINESS_REQUIREMENTS.md) and [validation record](docs/VALIDATION.md) | Trace each requirement to the implemented check and its acceptance evidence. |
 | [Project history](docs/PROJECT_HISTORY.md)<!-- repo-history:start --> · [AI development record](AI_COLLABORATION.md)<!-- repo-history:end -->, [change log](CHANGELOG.md) and [roadmap](docs/ROADMAP.md) | Follow the original design, this edition's fixes and the next experiments. |
 | [Release notes](RELEASE_NOTES.md) | Choose the right download and verify it. |
+
+Andrew’s code and documentation are distributed under the [MIT License](LICENSE). Source datasets and materials credited to other authors retain their own terms and attribution.
 
 The score is an intake heuristic. It measures the configured patterns in this file. Accuracy of individual values, fairness, suitability for a business use and ownership of a repair require source evidence and review.

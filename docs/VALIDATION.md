@@ -95,9 +95,15 @@ python -B validation/check_workbench_switches.py --page site/index.html --width 
 
 The [run procedures](RUN_PROCEDURES.md#1-run-it-in-a-browser) describe these controls for operators. The candidate handoff carries execution receipts for the specific build.
 
+## Current teaching edition
+
+The nine saved inputs retain their published scores. The flight input scores 85.56 using the default width checks and 91.11 using the three declared width fields. Both profiles include 930 flights and 475 missing arrival delays. The flight replay section names the rules beside the input download.
+
+Two regression tests cover precision beyond the usual 28 decimal digits and an unused numeric pandas category. The current Python engine preserves the full policy threshold when it converts a share to a count and measures widths only on the recorded values. With one missing entry in five, an exact threshold below 0.20 now yields 70 and exactly 0.20 yields 100. The mixed-category example now gives the same field report as the corresponding ordinary column.
+
 ## Two Python edge cases
 
-The independent audit identified two limits outside the nine scored CSV examples. Both were replayed on pandas 2.2.3.
+The independent audit identified these two historical v1.0.0 limits outside the nine scored CSV examples. Both were replayed on pandas 2.2.3. The table applies to that archived download.
 
 | Input | Observed behavior | How to handle this input |
 | --- | --- | --- |

@@ -9,7 +9,7 @@ import argparse
 from collections import Counter
 from copy import deepcopy
 import csv
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, MAX_EMAX, MIN_EMIN, localcontext
 import hashlib
 from io import BytesIO, StringIO
 import json
@@ -36,6 +36,15 @@ def _share(value):
     if not ratio.is_finite() or not 0 <= ratio <= 1:
         raise ValueError("Thresholds must be between 0 and 1 inclusive.")
     return ratio
+
+
+def _threshold_count(share, records):
+    # A threshold can have more significant digits than the default Decimal context.
+    # Preserve its full coefficient when converting a proportion to a record count.
+    with localcontext() as ctx:
+        ctx.prec = len(share.as_tuple().digits) + len(str(records))
+        ctx.Emin, ctx.Emax = MIN_EMIN, MAX_EMAX
+        return share * records
 
 
 def _field_list(obj, key):
@@ -144,20 +153,20 @@ class DataForensicEngine:
             raise ValueError(f"Field {field} contains a non-scalar value.") from exc
         distinct = len(frequencies)
         alerts = []
-        if missing_n > self.null_threshold * total:
+        if missing_n > _threshold_count(self.null_threshold, total):
             alerts.append(_finding("Density", missing_n, total, series.index[missing],
                                    "Missing cells exceed the density threshold. Check source coverage and sentinel definitions."))
         if observed_n:
             mode, count = frequencies.most_common(1)[0]
-            if count >= self.bias_threshold * observed_n:
+            if count >= _threshold_count(self.bias_threshold, observed_n):
                 alerts.append(_finding("Dominant_Bias", count, observed_n, _samples(observed, mode),
                                        "One value dominates the observed cells. Confirm whether the field is expected to be concentrated."))
             use_length = "format_fields" not in self.contract or field in self.contract["format_fields"]
             if use_length and all(isinstance(v, str) for v in frequencies):
-                widths = observed.map(len)
+                widths = observed.astype(object).map(len)
                 width, width_n = Counter(widths).most_common(1)[0]
                 outliers = observed_n - width_n
-                if outliers > self.format_deviation_limit * observed_n:
+                if outliers > _threshold_count(self.format_deviation_limit, observed_n):
                     alerts.append(_finding("Format_Inconsistency", outliers, observed_n, widths.index[widths.ne(width)],
                                            f"Observed text varies from the most common width ({width} characters). Confirm the field specification."))
         if distinct <= 1:

@@ -12,6 +12,10 @@ On the first day of the Northeast blizzard, reporting carriers scheduled **930 d
 
 **What to tell travelers.** Publish all four outcomes with the 930-flight denominator. The gap was particularly large from noon onward: 436 of the 559 flights scheduled to leave were canceled. Among all 474 cancellations that day, reporting carriers attributed 465 to weather. These are flight counts, so this table cannot establish how many passengers were stranded. An arrival-delay value of exactly 15 minutes counts as late. [BTS definition](https://www.bts.gov/archive/publications/transportation_statistics_annual_report/2013/table5_2) · [BTS technical directive and cancellation categories](https://www.bts.gov/topics/airlines-and-airports/number-19-technical-directive-time-reporting-effective-jan-1-2010)
 
+## Replay the same CSV two ways
+
+Use the flight field rules for a score of 91.11. Upload the CSV alone for a default score of 85.56. The default also flags varying widths in flight numbers and arrival delays. The flight rules check widths only for origin, destination and scheduled departure time. [Download the nine fields](input.csv) · [Inspect the flight rules](contract.json)
+
 ## What the scorecard found
 
 The nine fields scored **91.11 out of 100**. The contract passed its required-field, key and format checks. The ledger nevertheless flags **475 missing arrival delays**. The cancellation and diversion flags account for every blank. The opposite pattern appears in the reason field: all 474 canceled flights have a reason, and all 456 other flights leave it blank. The diversion indicator also triggered the dominance check because 929 flights carried zero. Each warning points to a real pattern with a clear business explanation.

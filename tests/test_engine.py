@@ -30,6 +30,23 @@ def by_rule(findings):
 
 
 class ForensicScoreTests(unittest.TestCase):
+    def test_policy_thresholds_keep_exact_decimal_boundaries(self):
+        below = "0.19999999999999999999999999999"
+        above = "0.20000000000000000000000000001"
+        frame = pd.DataFrame({"field": ["a", "b", "c", "d", ""]})
+        for threshold, score in [(below, 70), ("0.20", 100), (above, 100)]:
+            with self.subTest(threshold=threshold):
+                self.assertEqual(audit(frame, null_threshold=threshold).report["score_pct"], score)
+        widths = pd.DataFrame({"field": ["a", "b", "c", "d", "ee"]})
+        alerts = audit(widths, format_deviation_limit=below, bias_threshold=above).report["columns"][0]["alerts"]
+        self.assertEqual(set(by_rule(alerts)), {"Format_Inconsistency"})
+
+    def test_unused_category_cannot_change_observed_widths(self):
+        values = ["open", None, "open"]
+        categorical = pd.DataFrame({"field": pd.Categorical(values, categories=["open", 7])})
+        plain = pd.DataFrame({"field": values})
+        self.assertEqual(audit(categorical).report["columns"], audit(plain).report["columns"])
+
     def test_object_and_nullable_string_missing_values_once(self):
         for dtype in ("object", "string", "category"):
             with self.subTest(dtype=dtype):

@@ -47,22 +47,17 @@ p {line-height:1.55}
 .secondary:hover,.secondary:focus-visible {background:#eaf2ed}
 .text-link,.text-button {font-weight:650;color:var(--sea)}
 .text-button {background:transparent;border:0;text-decoration:underline}
-.weather-figure {background:var(--deep);border-radius:7px;color:#f5fbf6;padding:clamp(1.15rem,2.1vw,1.9rem);min-width:0}
+.flight-figure {background:var(--deep);border-radius:7px;color:#f5fbf6;padding:clamp(1.15rem,2.1vw,1.9rem);min-width:0}
 .figure-strap {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem;color:#bad6c9;letter-spacing:.06em}
-.weather-figure figcaption {font:clamp(1.4rem,2.5vw,2.1rem)/1.14 Georgia,serif;letter-spacing:-.02em;margin:.55rem 0 .85rem}
-.weather-figure figcaption em {font-style:normal;color:#c1e3cc}
-.calendar {display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-variant-numeric:tabular-nums}
-.calendar span {display:grid;place-items:center;border-radius:2px;background:#255253;min-height:23px;font-size:.88rem}
-.calendar .weekday,.calendar span:empty {background:transparent;color:#c0d6cf}
-.calendar .weekday {font-size:.75rem}
-.calendar .trace,.legend .trace {background:#e3bd75;color:#2a321c}
-.calendar .measurable,.legend .measurable {background:#e9f4eb;color:#143e3c}
-.calendar .trace,.calendar .measurable {font-weight:800}
-.legend {display:flex;flex-wrap:wrap;gap:.4rem .75rem;margin:.65rem 0;font-size:.82rem}
-.legend span {display:inline-flex;align-items:center;gap:.3rem}
-.legend i {display:inline-block;width:.68rem;height:.68rem;border:1px solid #93a9a4;border-radius:2px;background:#255253}
-.weather-figure p {font-size:.9rem;color:#d4e5dc}
-.weather-figure a {color:white}
+.flight-figure figcaption {font:clamp(1.4rem,2.5vw,2.1rem)/1.14 Georgia,serif;letter-spacing:-.02em;margin:.55rem 0 .85rem}
+.flight-figure figcaption em {font-style:normal;color:#c1e3cc}
+.flight-stat {display:grid;grid-template-columns:1fr auto;gap:.3rem .75rem;align-items:baseline;margin:.85rem 0}
+.flight-stat strong {font-size:1.35rem;font-variant-numeric:tabular-nums;color:#f5fbf6}
+.flight-track {grid-column:1/-1;height:.45rem;background:#346366;border-radius:1rem;overflow:hidden}
+.flight-track span {display:block;height:100%;background:#b9dfc8}
+.flight-stat + .flight-stat .flight-track span {background:#e3bd75}
+.flight-figure p {font-size:.9rem;color:#d4e5dc}
+.flight-figure a {color:white}
 .block {border-bottom:1px solid var(--line);padding:clamp(2.1rem,4.2vw,3.9rem) 0}
 .section-head {display:grid;grid-template-columns:1.5fr .65fr;align-items:end;gap:1rem 2.4rem;margin-bottom:1.1rem}
 .section-description,.hint,.footer,.subtle {color:var(--light)}
@@ -141,21 +136,19 @@ pre {padding:.9rem;border-left:3px solid #92baab;background:#edf2ef;max-width:10
   .hero-grid,.input-panel {grid-template-columns:1fr}
   .hero {padding:2rem 0}
   h1 {font-size:clamp(3.25rem,12vw,4.4rem)}
-  .calendar span {min-height:22px}
-  .weather-figure {max-width:34rem}
+  .flight-figure {max-width:34rem}
   .sample-area {border-left:0;border-top:1px solid var(--line)}
   .metrics {grid-template-columns:1fr 1fr}
   .metrics>div:nth-child(2) {border-right:0}
   .metrics>div:last-child {grid-column:1/-1;border-top:1px solid var(--line);padding-left:0}
   .section-head {gap:.55rem}
   .field summary {gap:.42rem}
-  .legend {gap:.4rem .65rem}
 }
 @media(max-width:385px){
   .frame {width:calc(100% - 1.25rem)}
   .mastrow{min-height:52px}
   .field summary {flex-wrap:wrap}
-  .case-card,.weather-figure {padding:1rem}
+  .case-card,.flight-figure {padding:1rem}
 }
 .outputs {display:flex;flex-wrap:wrap;gap:.35rem .9rem;margin-top:1.15rem;font-size:.95rem}
 .outputs strong {flex-basis:100%}
