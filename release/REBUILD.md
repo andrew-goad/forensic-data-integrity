@@ -24,3 +24,5 @@ The historical dashboard graphic is retained in repository history and the sourc
 The release build checks the seven published case records before packaging. After an intentional study update, rerun the case using its input, declared field rules and local reproduction procedure. Run `python release/prepare_collection.py --write` to refresh the saved reports, site downloads and evidence pages, then `python -B validation/verify_collection.py --root .` for the cross-engine check. A change to a calculation or a reader-facing interpretation requires its supporting evidence to be reviewed as well.
 
 Project names on the hosted portfolio scorecards and their evidence pages open the corresponding live exhibit. The GitHub README and portfolio guide link to those exhibits as well. These navigation links are added to the website and online reading guides so the v1.0.0 offline download retains its audited checksum.
+
+The Pages build also supplies `pages/downloads/Forensic_Scorecard_Teaching_Kit.zip` and its matching `Forensic_Teaching_Kit_SHA256.txt`. The original GitHub v1.0.0 assets retain their published hashes.

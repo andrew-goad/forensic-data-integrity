@@ -236,3 +236,8 @@ pre {padding:.9rem;border-left:3px solid #92baab;background:#edf2ef;max-width:10
 .frequency-table tbody th {font-weight:400}
 .frequency-table code {white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:580px){#file-profile{grid-template-columns:1fr;gap:.45rem}#file-profile dd strong,#file-profile dd span{display:inline}#file-profile dd span::before{content:" · "}}
+
+.missing-guide { min-width: 0; max-width: 100%; }
+.missing-guide summary { color: var(--sea); cursor: pointer; padding: .65rem 0; font-weight: 650; }
+.missing-guide[open] { flex-basis: 100%; }
+.missing-guide p { max-width: 62ch; margin: .4rem 0 .7rem; }

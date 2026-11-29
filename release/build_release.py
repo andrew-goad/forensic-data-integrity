@@ -12,10 +12,15 @@ from prepare_collection import CASES, refresh_or_verify
 
 ROOT = Path(__file__).resolve().parents[1]
 KIT = "Forensic_Scorecard_Kit.zip"
+TEACHING_KIT = "Forensic_Scorecard_Teaching_Kit.zip"
+TEACHING_CHECKSUM = "Forensic_Teaching_Kit_SHA256.txt"
 FILES = ("README.md", "START_HERE.md", "CHANGELOG.md", "RELEASE_NOTES.md", "requirements.txt")
 FOLDERS = ("src", "examples", "site", "docs", "tests", "validation")
-DOWNLOAD_LINK = '<a class="button primary" data-kit href="downloads/Forensic_Scorecard_Kit.zip" download>Download the Python kit</a>'
-OFFLINE_LINK = '<a class="button primary" href="../docs/RUN_PROCEDURES.md">Open the Python run guide</a>'
+DOWNLOAD_LINK = (
+    f'<a class="button primary" data-kit href="downloads/{TEACHING_KIT}" download>Updated teaching kit</a>'
+    f'<a href="downloads/{TEACHING_CHECKSUM}">Teaching kit checksum (SHA-256)</a>'
+)
+OFFLINE_LINK = '<a class="button primary" href="../docs/RUN_PROCEDURES.md">Open the Python run guide</a><a href="../KIT_SHA256SUMS.txt">Checksums for the extracted files</a>'
 
 # On GitHub the two reading guides link project names to live exhibits. The
 # v1.0.0 offline edition keeps those labels as plain text and its existing source links.
@@ -119,7 +124,11 @@ def build(source, output):
         website = stage / "pages"
         shutil.copytree(source / "site", website)
         link_hosted_studies(source, website)
-        shutil.copytree(downloads, website / "downloads")
+        # Keep existing Pages bookmarks while giving the current edition its own download name and digest.
+        hosted_downloads = website / "downloads"
+        shutil.copytree(downloads, hosted_downloads)
+        shutil.copyfile(downloads / KIT, hosted_downloads / TEACHING_KIT)
+        (hosted_downloads / TEACHING_CHECKSUM).write_bytes(manifest({TEACHING_KIT: (downloads / KIT).read_bytes()}))
         result = verify(stage, entries)
         stage.rename(output)
     return result
@@ -140,6 +149,9 @@ def verify(output, entries):
     for p in downloads.iterdir():
         if (output / "pages" / "downloads" / p.name).read_bytes() != p.read_bytes():
             raise ValueError(f"Website download differs: {p.name}")
+    hosted = output / "pages" / "downloads"
+    if (hosted / TEACHING_KIT).read_bytes() != kit or (hosted / TEACHING_CHECKSUM).read_bytes() != manifest({TEACHING_KIT: kit}):
+        raise ValueError("The teaching download or its named checksum differs from the built kit")
     return {"operator_kit": KIT, "sha256": digest(kit), "members": len(entries),
             "pages_files": sum(1 for p in (output / "pages").rglob("*") if p.is_file())}
 
