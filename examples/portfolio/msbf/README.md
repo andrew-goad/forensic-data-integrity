@@ -13,6 +13,8 @@ Differences use unrounded rates. Among the 1,005 merchants eligible for a paired
 
 **Decision.** Report each portfolio’s payoff rate when describing the simulated book. Use the matched group when comparing performance on the same simulated merchants. Changes in financing terms and simulated sales can both contribute to the observed paired difference. This replay uses synthetic scenarios and supplies no causal estimate for actual merchants.
 
+[Try the two-record reveal in the scorecard](../../../site/collection/msbf/evidence.html#two-merchants).
+
 ## Source and reproduction
 
 The two CSVs are complete files from Andrew’s public MSBF repository at commit `d89a9ae1d0ecb3aaa655862e7e343532e33c773d`. `input.csv` is a byte-identical copy of `funded_paths_25000.csv`. `cohort_counts.csv` is a byte-identical copy of `decision_counts.csv`. The recount selects the rows labeled 25,000 and sums the governed outcomes and funding authorizations by scenario. The program calculates the payoff table from the unique paired merchant IDs. The two published tables agree on the 3,337 Baseline authorizations (2,815 as requested and 522 counteroffers) and 1,005 stress authorizations (862 and 143). The other 21,663 applicants received financing under neither scenario and are outside this funded-path extract.

@@ -25,6 +25,19 @@ def sha(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
+def merchant_reveal(source):
+    with (source / "input.csv").open(newline="", encoding="utf-8-sig") as stream:
+        rows = {row["merchant_key"]: row for row in csv.DictReader(stream)
+                if row["merchant_key"] in {"M000006", "M005143"}}
+    amounts = {}
+    for merchant in (6, 5143):
+        record = rows[f"M{merchant:06d}"]
+        for scenario, prefix in (("baseline", "baseline"), ("stress", "recession_energy")):
+            value = record[f"{prefix}_day120_receivable_usd"]
+            amounts[f"{scenario}_{merchant}"] = "$" + escape(value) if value else "Blank"
+    return (source / "two-merchants.html").read_text(encoding="utf-8").format(**amounts)
+
+
 def evidence_html(case, source_folder, digests):
     report = case["report"]
     title = escape(case["title"])
@@ -43,6 +56,7 @@ def evidence_html(case, source_folder, digests):
         alerts = ", ".join(f'{a["rule"]} ({a["count"]:,}/{a["denominator"]:,})' for a in field["alerts"])
         flags.append(f'<tr><th scope="row">{escape(field["field"])}</th><td>{field["score_pct"]}</td><td>{escape(alerts or "No profile flags")}</td></tr>')
     route = "#public-story" if case["slug"] == "flights" else "#case-" + case["slug"]
+    reveal = merchant_reveal(ROOT / "examples" / source_folder) if case["slug"] == "msbf" else ""
     checksums = "".join(f"<li>{escape(name)} <code>{value}</code></li>" for name,value in digests.items())
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -50,7 +64,7 @@ def evidence_html(case, source_folder, digests):
 <style>.case-proof {{max-width:58rem;margin:auto;padding:1.5rem}}.case-proof h1 {{font-size:clamp(2.1rem,6vw,4rem)}}.case-proof h2 {{font-size:1.7rem;margin-top:1.75rem}}.case-proof table {{border-collapse:collapse;width:100%;text-align:left}}.case-proof th,.case-proof td {{padding:.45rem .55rem;border-bottom:1px solid #ccd9d6;overflow-wrap:anywhere}}.case-proof code,.case-proof a {{overflow-wrap:anywhere}}.case-proof dd {{margin:0 0 .5rem;font-weight:bold}}.case-proof .files {{display:flex;flex-wrap:wrap;gap:1.1rem}}</style></head>
 <body><header class="mast"><div class="frame mastrow"><a class="brand" href="../../index.html"><span class="monogram" aria-hidden="true">AG</span> Andrew Goad</a>
 <details><summary>Contents</summary><nav aria-label="Evidence sections"><a href="../../index.html{route}">Return to the case</a><a href="#evidence">Field results</a><a href="#files">Source and files</a></nav></details></div></header>
-<main class="case-proof"><p class="eyebrow">{escape(case["project"])}</p><h1>{title}</h1><p>{escape(case["scope"])}</p>
+<main class="case-proof"><p class="eyebrow">{escape(case["project"])}</p><h1>{title}</h1><p>{escape(case["scope"])}</p>{reveal}
 <h2>{escape(case["question"])}</h2><p>{escape(case["answer"])}</p>{comparison_table}<dl>{metrics}</dl><p>{escape(case["interpretation"])}</p>
 <h2 id="evidence">What the scorecard found</h2><p>{report["rows"]:,} records · {report["field_count"]} fields · profile {report["score_pct"]:.2f}/100 · business rules {escape(report["contract_status"].lower())}.</p>
 <table><thead><tr><th>Field</th><th>Points</th><th>Rule and count over its eligible records</th></tr></thead><tbody>{''.join(flags)}</tbody></table>

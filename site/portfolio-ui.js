@@ -167,6 +167,9 @@
     }
     const heading=node("div",undefined,"saved-heading");
     heading.append(node("p",c.project,"eyebrow"),node("h3",c.question || c.title),node("p",c.scope,"story-scope"));
+    if (c.slug === "msbf") {
+      heading.append(link("Try two records: would you count a blank as a payoff?", c.documentation_url + "#two-merchants"));
+    }
     const findings=node("div",undefined,"case-findings");
     const copy=node("div");
     copy.append(node("h4","What the records show"),node("p",c.answer),node("p",c.interpretation));

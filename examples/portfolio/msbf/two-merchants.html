@@ -1,0 +1,12 @@
+<section id="two-merchants" aria-labelledby="two-merchants-title">
+<h2 id="two-merchants-title">Would you count a blank as a payoff?</h2>
+<p>These two merchants both finished Baseline owing $0. Look across to the stress scenario. Which merchant belongs in its payoff rate, and did either pay off?</p>
+<table class="frequency-table"><caption>Balance still owed on day 120</caption><thead><tr><th scope="col">Merchant</th><th scope="col">Baseline</th><th scope="col">Stress</th></tr></thead><tbody>
+<tr><th scope="row">000006 · Online retailer</th><td>{baseline_6}</td><td>{stress_6}</td></tr>
+<tr><th scope="row">005143 · Professional services</th><td>{baseline_5143}</td><td>{stress_5143}</td></tr>
+</tbody></table>
+<details class="saved-details"><summary>Reveal the two funding decisions</summary>
+<p><strong>000006 received no stress financing.</strong> Baseline funded its $5,000 request and it paid in full. Under stress, the processor was disconnected on two days, leaving 28 usable sales days. The lender required 30. With no advance, there was no balance to repay. Exclude this merchant from the stress payoff rate. <a href="https://andrew-goad.github.io/merchant-sales-based-financing-strategy-simulator/#study=aws25000&amp;merchant=000006&amp;view=stress-rule">See the retailer’s funding rule</a>.</p>
+<p><strong>005143 received $2,500 in each scenario.</strong> The firm requested $5,000 and qualified for a smaller advance. Its $0 Baseline balance records a payoff. Under stress it still owed $64.47. It counts among the funded merchants in the stress payoff rate, and contributes zero payoffs. <a href="https://andrew-goad.github.io/merchant-sales-based-financing-strategy-simulator/#study=aws25000&amp;merchant=005143&amp;day=120&amp;view=monitoring">Inspect both day-120 balances</a>.</p>
+<p>Across the file, turning blanks into zeroes would add 2,332 apparent stress payoffs. Counting the merchants who actually received stress financing gives 962 payoffs among 1,005 merchants.</p>
+</details></section>
