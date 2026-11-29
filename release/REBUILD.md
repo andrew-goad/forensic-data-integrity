@@ -26,3 +26,5 @@ The release build checks the seven published case records before packaging. Afte
 Project names on the hosted portfolio scorecards and their evidence pages open the corresponding live exhibit. The GitHub README and portfolio guide link to those exhibits as well. These navigation links are added to the website and online reading guides so the v1.0.0 offline download retains its audited checksum.
 
 The Pages build also supplies `pages/downloads/Forensic_Scorecard_Teaching_Kit.zip` and its matching `Forensic_Teaching_Kit_SHA256.txt`. Publish current teaching updates through the Pages workflow. Build the original v1.0.0 operator from its tag to reproduce that release. Its two existing GitHub attachments retain their published hashes.
+
+The published [v1.0.0 release description](v1.0.0-public-page.md) links the audited attachment and the current teaching kit. When the teaching kit changes, verify its public ZIP against the named Pages checksum and update its digest in this description and on GitHub Releases. This description lives outside the ZIP so its checksum can be recorded without changing the archive.
