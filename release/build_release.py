@@ -86,13 +86,29 @@ def link_hosted_studies(source, website):
     script = "portfolio-links.js"
     shutil.copyfile(source / "release" / script, website / script)
     home = website / "index.html"
-    pages = [(home, script)]
-    for slug, _ in CASES:
-        if slug != "flights":
-            pages.append((website / "collection" / slug / "evidence.html", "../../" + script))
-    for page, src in pages:
+    pages = [home, *(website / "collection" / slug / "evidence.html" for slug, _ in CASES)]
+    for page in pages:
         html = page.read_text(encoding="utf-8")
+        local_brand = ('<a href="#main" class="brand">' if page == home else
+                       '<a class="brand" href="../../index.html">')
+        if html.count(local_brand) != 1:
+            raise ValueError(f"Expected one author link in {page.relative_to(website)}")
+        html = html.replace(local_brand, '<a class="brand" href="https://andrew-goad.github.io/">')
         if page == home:
+            # Set the live share card while keeping the dated offline kit byte-identical.
+            preview = {
+                "title": "Forensic Data Integrity Scorecard | Profile and Validate Data",
+                "description": (
+                    "Explore field distributions in a local CSV. Use the Python kit to flag duplicate "
+                    "keys and format violations, then share the Excel audit ledger or PowerPoint scorecard."
+                ),
+            }
+            for field, value in preview.items():
+                social_tags = (f'<meta property="og:{field}" content="{value}">\n'
+                               f'<meta name="twitter:{field}" content="{value}">')
+                html, count = re.subn(rf'<meta property="og:{field}" content="[^"]*">', social_tags, html)
+                if count != 1:
+                    raise ValueError(f"Expected one og:{field} tag in the landing page")
             if html.count("</footer>") != 1:
                 raise ValueError("Expected one footer on the hosted landing page")
             history = '<a href="https://github.com/andrew-goad/forensic-data-integrity/blob/main/AI_COLLABORATION.md">Development history</a>'
@@ -102,7 +118,10 @@ def link_hosted_studies(source, website):
             html = html.replace("</head>", '<link rel="stylesheet" href="workbench.css"></head>')
         if html.count("</head>") != 1:
             raise ValueError(f"Expected one document head in {page.name}")
-        page.write_text(html.replace("</head>", f'<script src="{src}" defer></script></head>'), encoding="utf-8")
+        if page.parent.name != "flights":
+            src = script if page == home else "../../" + script
+            html = html.replace("</head>", f'<script src="{src}" defer></script></head>')
+        page.write_text(html, encoding="utf-8")
 
 def build(source, output):
     if output == source or any(output.is_relative_to(source / folder) for folder in (*FOLDERS, 'release', '.git', '.github')):
