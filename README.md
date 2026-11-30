@@ -1,6 +1,6 @@
 # Forensic Data Integrity
 
-**Run your own forensic scorecard** to get to know a file. Choose a local CSV or paste a few rows. Inspect all fields to see which values occur most often, where information is missing, and which records deserve a closer look. Your data stays in your browser. [Open the workbench on GitHub Pages](https://andrew-goad.github.io/forensic-data-integrity/#run)
+**Run your own forensic scorecard** to get to know a file. Choose a local CSV or paste a few rows. Inspect all fields to see which values occur most often, where information is missing, and which records deserve a closer look. Your data stays in your browser. [Open the workbench on GitHub Pages](https://andrew-goad.github.io/forensic-data-integrity/#run) · [All six portfolios](https://andrew-goad.github.io/)
 
 **Choose your download.** The [updated teaching kit](https://andrew-goad.github.io/forensic-data-integrity/downloads/Forensic_Scorecard_Teaching_Kit.zip) includes the two-merchant exercise and the paired flight replay. [Teaching kit checksum](https://andrew-goad.github.io/forensic-data-integrity/downloads/Forensic_Teaching_Kit_SHA256.txt) · [Audited v1.0.0 kit and checksum](https://github.com/andrew-goad/forensic-data-integrity/releases/tag/v1.0.0)
 

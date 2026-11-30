@@ -1,0 +1,5 @@
+/* Let the field explorer use wide desktops while preserving the opening and reading widths. */
+@media (min-width: 1280px) {
+  .workbench > .frame { width: min(90vw, 1440px); }
+  .workbench .hint, .workbench .upload-area p { max-width: 68ch; }
+}

@@ -43,7 +43,7 @@ def offline_readme(data):
     offline = data[:region.start()] + data[region.end():]
     if b"ai_collaboration.md" in offline.lower():
         raise ValueError("Offline README.md still references the repository-only collaboration history")
-    return offline
+    return offline.replace(" · [All six portfolios](https://andrew-goad.github.io/)".encode("utf-8"), b"")
 
 def digest(data):
     return sha256(data).hexdigest()
@@ -96,7 +96,10 @@ def link_hosted_studies(source, website):
             if html.count("</footer>") != 1:
                 raise ValueError("Expected one footer on the hosted landing page")
             history = '<a href="https://github.com/andrew-goad/forensic-data-integrity/blob/main/AI_COLLABORATION.md">Development history</a>'
-            html = html.replace("</footer>", history + "</footer>")
+            portfolio = '<a href="https://andrew-goad.github.io/">All six portfolios</a>'
+            html = html.replace("</footer>", portfolio + history + "</footer>")
+            shutil.copyfile(source / "release" / "workbench.css", website / "workbench.css")
+            html = html.replace("</head>", '<link rel="stylesheet" href="workbench.css"></head>')
         if html.count("</head>") != 1:
             raise ValueError(f"Expected one document head in {page.name}")
         page.write_text(html.replace("</head>", f'<script src="{src}" defer></script></head>'), encoding="utf-8")
