@@ -1,5 +1,7 @@
 # When does filling a blank invent a payoff?
 
+This is a curated account with selected, attributed quotations. Full working conversations are excluded from this public-edition proposal. The owned implementation, tests and run procedures remain available for inspection and reproduction.
+
 In Andrew Goad’s merchant financing simulation, 2,332 merchants had a blank balance under stress. Should an analyst enter zero? The Forensic Data Integrity scorecard flagged the blanks. The financing records showed that these merchants had never received a stress advance. Entering zero would count each of them as having paid one off. [Inspect the merchant study and rerun the count](examples/portfolio/msbf/README.md)
 
 ## Decide what one unfamiliar table can tell you
@@ -21,7 +23,7 @@ The released Python scorecard includes `none` by default. An analyst who knows t
 
 ## Count only the merchants who received financing
 
-During the portfolio build, Andrew asked, “What can the data itself tell us about itself.” He asked to try the scorecard on his financing simulation. Of 25,000 synthetic applicants, 3,337 received financing in at least one scenario. The financed portfolios had different mixes of merchants. Comparing the same 1,005 merchants financed in both scenarios gave the analyst a fairer comparison. Of those 1,005, 969 paid off by day 120 under Baseline and 962 under stress. [Business requirements](docs/BUSINESS_REQUIREMENTS.md)
+During the portfolio build, Andrew asked, “What can the data itself tell us about itself.” He asked to try the scorecard on his financing simulation. Of 25,000 synthetic applicants, 3,337 received financing in at least one scenario. The financed portfolios had different mixes of merchants. Comparing the same 1,005 financed identities removes that membership difference, while their financing terms can still differ. Of those 1,005, 969 paid off by day 120 under Baseline and 962 under stress. This is a descriptive comparison, not a causal estimate. [Business requirements](docs/BUSINESS_REQUIREMENTS.md)
 
 ## Look at the rows still on the screen
 

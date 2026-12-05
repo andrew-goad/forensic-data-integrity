@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 KIT = "Forensic_Scorecard_Kit.zip"
 TEACHING_KIT = "Forensic_Scorecard_Teaching_Kit.zip"
 TEACHING_CHECKSUM = "Forensic_Teaching_Kit_SHA256.txt"
-FILES = ("LICENSE", "README.md", "START_HERE.md", "CHANGELOG.md", "RELEASE_NOTES.md", "requirements.txt")
-FOLDERS = ("src", "examples", "site", "docs", "tests", "validation")
+FILES = ("LICENSE", "README.md", "START_HERE.md", "CHANGELOG.md", "RELEASE_NOTES.md", "requirements.txt", "PUBLIC_DISCLOSURE_POLICY.md")
+FOLDERS = ("src", "examples", "site", "docs", "tests", "validation", "release")
 DOWNLOAD_LINK = (
     f'<a class="button primary" data-kit href="downloads/{TEACHING_KIT}" download>Updated teaching kit</a>'
     f'<a href="downloads/{TEACHING_CHECKSUM}">Teaching kit checksum (SHA-256)</a>'
@@ -89,18 +89,18 @@ def link_hosted_studies(source, website):
     pages = [home, *(website / "collection" / slug / "evidence.html" for slug, _ in CASES)]
     for page in pages:
         html = page.read_text(encoding="utf-8")
-        local_brand = ('<a href="#main" class="brand">' if page == home else
-                       '<a class="brand" href="../../index.html">')
-        if html.count(local_brand) != 1:
-            raise ValueError(f"Expected one author link in {page.relative_to(website)}")
-        html = html.replace(local_brand, '<a class="brand" href="https://andrew-goad.github.io/">')
+        owner_home = '<a class="portfolio-home" href="https://andrew-goad.github.io/">Andrew R. Goad</a>'
+        project_home = ('<a class="portfolio-title" href="index.html">Forensic Data Integrity</a>' if page == home else
+                        '<a class="portfolio-title" href="../../index.html">Forensic Data Integrity</a>')
+        if html.count(owner_home) != 1 or html.count(project_home) != 1:
+            raise ValueError(f"Expected one shared author and local project link in {page.relative_to(website)}")
         if page == home:
-            # Set the live share card while keeping the dated offline kit byte-identical.
+            # Adapt the share card only in the hosted copy, after the kit is sealed.
             preview = {
-                "title": "Forensic Data Integrity Scorecard | Profile and Validate Data",
+                "title": "Forensic Data Integrity | Test whether your data supports the decision",
                 "description": (
-                    "Explore field distributions in a local CSV. Use the Python kit to flag duplicate "
-                    "keys and format violations, then share the Excel audit ledger or PowerPoint scorecard."
+                    "Profile fields, check declared rules, and trace suspect results to the records and definitions behind them. "
+                    "Inspect anomalies in your browser, then reproduce the checks with the Python kit."
                 ),
             }
             for field, value in preview.items():
@@ -111,11 +111,14 @@ def link_hosted_studies(source, website):
                     raise ValueError(f"Expected one og:{field} tag in the landing page")
             if html.count("</footer>") != 1:
                 raise ValueError("Expected one footer on the hosted landing page")
-            history = '<a href="https://github.com/andrew-goad/forensic-data-integrity/blob/main/AI_COLLABORATION.md">Development history</a>'
+            history = '<a href="https://github.com/andrew-goad/forensic-data-integrity/blob/main/AI_COLLABORATION.md">Selected AI collaboration excerpts</a>'
             portfolio = '<a href="https://andrew-goad.github.io/">All six portfolios</a>'
             html = html.replace("</footer>", portfolio + history + "</footer>")
             shutil.copyfile(source / "release" / "workbench.css", website / "workbench.css")
-            html = html.replace("</head>", '<link rel="stylesheet" href="workbench.css"></head>')
+            shell_style = '<link rel="stylesheet" href="portfolio-shell.css">'
+            if html.count(shell_style) != 1:
+                raise ValueError("Expected the shared stylesheet once on the landing page")
+            html = html.replace(shell_style, '<link rel="stylesheet" href="workbench.css">\n' + shell_style)
         if html.count("</head>") != 1:
             raise ValueError(f"Expected one document head in {page.name}")
         if page.parent.name != "flights":

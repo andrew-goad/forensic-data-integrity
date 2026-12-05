@@ -2,6 +2,8 @@
 
 Start with the browser to learn what a CSV contains. [Five questions for a first read](FIRST_READ.md) connects the field explorer to a worked merchant example. Choose Python when you need a business-key check, custom thresholds, an Excel ledger or an executive PowerPoint. Both work locally on your file.
 
+For a complete worked trace before running your own file, use [Follow one field to a defensible count](FORENSIC_TRACE.md). It separates the score, declared contract, source-level checks and interpretation, then supplies the exact offline recount and optional report commands.
+
 ## 1. Run it in a browser
 
 Extract the entire kit into a new folder. Open `site/index.html` and choose **Run your own forensic scorecard**. You can also open the [published workbench](https://andrew-goad.github.io/forensic-data-integrity/#run).

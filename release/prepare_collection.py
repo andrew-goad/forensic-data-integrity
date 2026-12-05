@@ -19,6 +19,7 @@ CASES = (
     ("flights", "public_story"),
 )
 ASSETS = ("input.csv", "contract.json", "scorecard.json")
+MSBF_TRACE_ASSETS = ("cohort_counts.csv", "reproduce.py", "negative_control.py", "verify_negative_control.js", "negative_control_proof.json")
 
 
 def sha(path):
@@ -26,15 +27,22 @@ def sha(path):
 
 
 def merchant_reveal(source):
+    proof = json.loads((source / "negative_control_proof.json").read_text(encoding="utf-8"))
+    for name, expected in proof["source_hashes"].items():
+        if sha(ROOT / name) != expected:
+            raise ValueError(f"Negative-control source changed: {name}. Recompute and review the proof.")
     with (source / "input.csv").open(newline="", encoding="utf-8-sig") as stream:
-        rows = {row["merchant_key"]: row for row in csv.DictReader(stream)
+        rows = {row["merchant_key"]: (number, row) for number, row in enumerate(csv.DictReader(stream), 1)
                 if row["merchant_key"] in {"M000006", "M005143"}}
     amounts = {}
     for merchant in (6, 5143):
-        record = rows[f"M{merchant:06d}"]
+        number, record = rows[f"M{merchant:06d}"]
+        amounts[f"record_{merchant}"] = str(number)
         for scenario, prefix in (("baseline", "baseline"), ("stress", "recession_energy")):
             value = record[f"{prefix}_day120_receivable_usd"]
             amounts[f"{scenario}_{merchant}"] = "$" + escape(value) if value else "Blank"
+            principal = record[f"{prefix}_principal_usd"]
+            amounts[f"{scenario}_principal_{merchant}"] = "$" + escape(principal) if principal else "Blank"
     return (source / "two-merchants.html").read_text(encoding="utf-8").format(**amounts)
 
 
@@ -50,13 +58,15 @@ def evidence_html(case, source_folder, digests):
         for cells in comparison["rows"]:
             body.append('<tr><th scope="row">' + escape(cells[0]) + '</th>'
                         + ''.join(f"<td>{escape(cell)}</td>" for cell in cells[1:]) + '</tr>')
-        comparison_table = f"<table><thead><tr>{headings}</tr></thead><tbody>{''.join(body)}</tbody></table>"
+        caption = f'<caption>{escape(comparison["caption"])}</caption>' if comparison.get("caption") else ""
+        comparison_table = f"<table>{caption}<thead><tr>{headings}</tr></thead><tbody>{''.join(body)}</tbody></table>"
     flags = []
     for field in report["columns"]:
         alerts = ", ".join(f'{a["rule"]} ({a["count"]:,}/{a["denominator"]:,})' for a in field["alerts"])
         flags.append(f'<tr><th scope="row">{escape(field["field"])}</th><td>{field["score_pct"]}</td><td>{escape(alerts or "No profile flags")}</td></tr>')
     route = "#public-story" if case["slug"] == "flights" else "#case-" + case["slug"]
     reveal = merchant_reveal(ROOT / "examples" / source_folder) if case["slug"] == "msbf" else ""
+    question_id = ' id="denominators"' if case["slug"] == "msbf" else ""
     flight = case["slug"] == "flights"
     csv_label = "Download CSV only" if flight else "Input CSV"
     replay_note = '<p>Use the flight field rules for a score of 91.11. Upload the CSV alone for a default score of 85.56. The default also flags varying widths in flight numbers and arrival delays. The flight rules check widths only for origin, destination and scheduled departure time. <a href="../../index.html#public-story">Open the flight replay</a>.</p>' if flight else ""
@@ -64,11 +74,11 @@ def evidence_html(case, source_folder, digests):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · Scorecard evidence</title><link rel="stylesheet" href="../../scorecard.css">
-<style>.case-proof {{max-width:58rem;margin:auto;padding:1.5rem}}.case-proof h1 {{font-size:clamp(2.1rem,6vw,4rem)}}.case-proof h2 {{font-size:1.7rem;margin-top:1.75rem}}.case-proof table {{border-collapse:collapse;width:100%;text-align:left}}.case-proof th,.case-proof td {{padding:.45rem .55rem;border-bottom:1px solid #ccd9d6;overflow-wrap:anywhere}}.case-proof code,.case-proof a {{overflow-wrap:anywhere}}.case-proof dd {{margin:0 0 .5rem;font-weight:bold}}.case-proof .files {{display:flex;flex-wrap:wrap;gap:1.1rem}}</style></head>
-<body><header class="mast"><div class="frame mastrow"><a class="brand" href="../../index.html"><span class="monogram" aria-hidden="true">AG</span> Andrew Goad</a>
-<details><summary>Contents</summary><nav aria-label="Evidence sections"><a href="../../index.html{route}">Return to the case</a><a href="#evidence">Field results</a><a href="#files">Source and files</a></nav></details></div></header>
+<style>.case-proof {{max-width:58rem;margin:auto;padding:1.5rem}}.case-proof h1 {{font-size:clamp(2.1rem,6vw,4rem)}}.case-proof h2 {{font-size:1.7rem;margin-top:1.75rem}}.case-proof table {{border-collapse:collapse;width:100%;text-align:left}}.case-proof th,.case-proof td {{padding:.45rem .55rem;border-bottom:1px solid #ccd9d6;overflow-wrap:anywhere}}.case-proof code,.case-proof a {{overflow-wrap:anywhere}}.case-proof dd {{margin:0 0 .5rem;font-weight:bold}}.case-proof .files {{display:flex;flex-wrap:wrap;gap:1.1rem}}</style><link rel="stylesheet" href="../../portfolio-shell.css"></head>
+<body class="portfolio-experience"><header class="portfolio-shell"><div class="portfolio-shell-inner"><div class="portfolio-shell-row"><a class="portfolio-home" href="https://andrew-goad.github.io/">Andrew R. Goad</a><a class="portfolio-title" href="../../index.html">Forensic Data Integrity</a>
+<details><summary>Contents</summary><nav aria-label="Evidence sections"><a href="../../index.html{route}">Return to the case</a><a href="#evidence">Field results</a><a href="#files">Source and files</a></nav></details></div><nav class="portfolio-tabs" aria-label="Project"><a href="../../index.html">Overview</a><a href="#evidence" aria-current="page" aria-label="Evidence explorer"><span class="portfolio-tab-full">Evidence explorer</span><span class="portfolio-tab-short" aria-hidden="true">Evidence</span></a><a href="../../index.html#method" aria-label="Methods &amp; parameters"><span class="portfolio-tab-full">Methods &amp; parameters</span><span class="portfolio-tab-short" aria-hidden="true">Methods</span></a><a href="../../index.html#run">Run your own</a><a href="../../index.html#assumptions" aria-label="Assumptions &amp; next steps"><span class="portfolio-tab-full">Assumptions &amp; next steps</span><span class="portfolio-tab-short" aria-hidden="true">Assumptions</span></a></nav></div></header>
 <main class="case-proof"><p class="eyebrow">{escape(case["project"])}</p><h1>{title}</h1><p>{escape(case["scope"])}</p>{reveal}
-<h2>{escape(case["question"])}</h2><p>{escape(case["answer"])}</p>{comparison_table}<dl>{metrics}</dl><p>{escape(case["interpretation"])}</p>
+<h2{question_id}>{escape(case["question"])}</h2><p>{escape(case["answer"])}</p>{comparison_table}<dl>{metrics}</dl><p>{escape(case["interpretation"])}</p>
 <h2 id="evidence">What the scorecard found</h2><p>{report["rows"]:,} records · {report["field_count"]} fields · profile {report["score_pct"]:.2f}/100 · business rules {escape(report["contract_status"].lower())}.</p>
 <table><thead><tr><th>Field</th><th>Points</th><th>Rule and count over its eligible records</th></tr></thead><tbody>{''.join(flags)}</tbody></table>
 <h2 id="files">Inspect the evidence</h2><p class="files"><a href="input.csv" download>{csv_label}</a><a href="contract.json" download>Field rules</a><a href="scorecard.json" download>Full scorecard JSON</a><a href="{escape(case["source_url"],quote=True)}">Upstream source</a></p>{replay_note}
@@ -83,7 +93,8 @@ def render(destination):
         source = ROOT / "examples" / source_folder
         case = json.loads((source / "case.json").read_text())
         report = json.loads((source / "scorecard.json").read_text())
-        digests = {name: sha(source / name) for name in ASSETS}
+        assets = ASSETS + (MSBF_TRACE_ASSETS if slug == "msbf" else ())
+        digests = {name: sha(source / name) for name in assets}
         if report["input_sha256"] != digests["input.csv"] or report["contract_sha256"] != digests["contract.json"]:
             raise ValueError(f"Scorecard inputs have changed for {slug}. Rerun the forensic operator.")
         with (source / "input.csv").open(encoding="utf-8-sig", newline="") as stream:
@@ -93,7 +104,7 @@ def render(destination):
                 raise ValueError(f"Scorecard coverage differs for {slug}")
         folder = destination / "collection" / slug
         folder.mkdir(parents=True, exist_ok=True)
-        for name in ASSETS:
+        for name in assets:
             shutil.copyfile(source / name, folder / name)
         prefix = "collection/" + slug + "/"
         case.update(slug=slug, report=report, input_url=prefix+"input.csv", contract_url=prefix+"contract.json",

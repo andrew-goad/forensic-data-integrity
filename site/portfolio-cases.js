@@ -6,7 +6,7 @@ window.ForensicCasesV2 = {
       "question": "Did merchants pay off more often under stress, or did a different group receive financing?",
       "scope": "25,000 simulated applicants. The published file contains 3,337 distinct merchants funded in at least one scenario. Payoff means a zero contractual receivable on monitoring day 120.",
       "answer": "Using each scenario\u2019s own funded merchants, 94.73% paid off under Baseline and 95.72% under stress. Among the same 1,005 merchants funded twice, Baseline led, 96.42% to 95.72%.",
-      "interpretation": "The scorecard flagged 2,332 blanks in each stress field. Those merchants received no stress financing. Treating a blank receivable as $0 would invent 2,332 payoffs. The paired result describes simulated financing and repayment for this shared group. Financing terms could also change.",
+      "interpretation": "The scorecard flagged 2,332 blanks in each stress field. Those merchants received no stress financing. Treating a blank receivable as $0 would invent 2,332 payoffs. The paired result describes recorded simulated outcomes for the same merchant identities. Their financing terms could differ; matching identities does not hold exposure constant or establish a causal effect.",
       "source_url": "https://github.com/andrew-goad/merchant-sales-based-financing-strategy-simulator/blob/d89a9ae1d0ecb3aaa655862e7e343532e33c773d/research-site/evidence/funded_paths_25000.csv",
       "metrics": [
         {
@@ -23,21 +23,25 @@ window.ForensicCasesV2 = {
         }
       ],
       "comparison": {
+        "caption": "Payoff at day 120. Differences are Stress minus Baseline, computed from unrounded rates.",
         "columns": [
           "Merchants compared",
           "Baseline paid off",
-          "Stress paid off"
+          "Stress paid off",
+          "Difference"
         ],
         "rows": [
           [
             "Each scenario\u2019s funded merchants",
             "3,161 / 3,337 \u00b7 94.73%",
-            "962 / 1,005 \u00b7 95.72%"
+            "962 / 1,005 \u00b7 95.72%",
+            "+1.00 percentage points"
           ],
           [
             "Same 1,005 merchants",
             "969 / 1,005 \u00b7 96.42%",
-            "962 / 1,005 \u00b7 95.72%"
+            "962 / 1,005 \u00b7 95.72%",
+            "\u22120.70 percentage points"
           ]
         ]
       },

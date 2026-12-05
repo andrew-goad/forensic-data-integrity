@@ -10,3 +10,27 @@
 <p><strong>005143 received $2,500 in each scenario.</strong> The firm requested $5,000 and qualified for a smaller advance. Its $0 Baseline balance records a payoff. Under stress it still owed $64.47. It counts among the funded merchants in the stress payoff rate, and contributes zero payoffs. <a href="https://andrew-goad.github.io/merchant-sales-based-financing-strategy-simulator/#study=aws25000&amp;merchant=005143&amp;day=120&amp;view=monitoring">Inspect both day-120 balances</a>.</p>
 <p>Across the file, turning blanks into zeroes would add 2,332 apparent stress payoffs. Counting the merchants who actually received stress financing gives 962 payoffs among 1,005 merchants.</p>
 </details></section>
+
+<section id="trace" aria-labelledby="trace-title">
+<h2 id="trace-title">Read the companion field before deciding what to count.</h2>
+<p><a href="../../index.html#repair-proof">Inspect the deliberate bad-repair experiment</a> · <a href="negative_control_proof.json">Computed source/core proof</a> · <a href="negative_control.py">Executable purpose check</a>. The bad copy is created only in memory; the records below remain the original source.</p>
+<p>The five-field extract is one row per merchant funded in at least one scenario. Below are the exact input records. Data record numbers start at 1 after the header; these are monetary amounts in USD, not policy thresholds.</p>
+<table class="frequency-table"><caption>Funding determines whether a day-120 balance belongs in a payoff calculation</caption><thead><tr><th scope="col">Merchant / input record</th><th scope="col">Scenario</th><th scope="col">Principal</th><th scope="col">Day-120 receivable</th></tr></thead><tbody>
+<tr><th scope="row">M000006 · record {record_6}</th><td>Baseline</td><td>{baseline_principal_6}</td><td>{baseline_6}</td></tr>
+<tr><th scope="row">M000006 · record {record_6}</th><td>Stress</td><td>{stress_principal_6}</td><td>{stress_6}</td></tr>
+<tr><th scope="row">M005143 · record {record_5143}</th><td>Baseline</td><td>{baseline_principal_5143}</td><td>{baseline_5143}</td></tr>
+<tr><th scope="row">M005143 · record {record_5143}</th><td>Stress</td><td>{stress_principal_5143}</td><td>{stress_5143}</td></tr>
+</tbody></table>
+<table class="frequency-table"><caption>The counting rule and its consequence</caption><thead><tr><th scope="col">Observed pair</th><th scope="col">What it means in this source</th><th scope="col">Denominator / payoff numerator</th></tr></thead><tbody>
+<tr><th scope="row">Principal and receivable both blank</th><td>No financing in that scenario; no loan balance to classify</td><td>Exclude / exclude</td></tr>
+<tr><th scope="row">Positive principal, receivable exactly $0.00</th><td>Funded account paid off by day 120</td><td>Include / include</td></tr>
+<tr><th scope="row">Positive principal, receivable above $0.00</th><td>Funded account still owes a balance at day 120</td><td>Include / exclude</td></tr>
+</tbody></table>
+<p class="f1-rule-note"><strong>A profile flag is an investigation, not a repair instruction.</strong> The two Stress fields each lose 30 points because 2,332 of 3,337 entries are missing, above the configured 20% threshold. Three fields score 100 and two score 70, so the file scores 88.00. The field contract passes because the merchant keys and observed values meet its declared rules. Neither result establishes the right denominator.</p>
+<details class="saved-details"><summary>Inspect the declared contract and the additional source checks</summary>
+<p><strong>The contract checks</strong> that the merchant key is present, unique and shaped as M followed by six digits. It checks two decimal places for observed principal and receivable values. Only the merchant key is required; the monetary fields can be blank. Width checks are limited to the merchant key.</p>
+<p><strong>The reproduction procedure also checks</strong> that each scenario has a principal if and only if it has a receivable, observed principal is positive, observed receivable is nonnegative, funded totals agree with the study’s decision counts and the matched payoff cells reconcile. Those population and companion-field checks are additional evidence beyond a Passed contract.</p>
+<p>Run <code>python -B examples/portfolio/msbf/reproduce.py</code> from the extracted kit. It uses only Python’s standard library and the retained source files. It checks recorded outputs; it does not execute the financing engine. <a href="https://github.com/andrew-goad/forensic-data-integrity/blob/ab3d4f9b9fcc40feb3e30feeacf45d0e3b87edcf/examples/portfolio/msbf/reproduce.py">Read the exact reproduction source</a>.</p>
+</details>
+<p><a href="../../index.html#reproduce">Continue the source-to-decision trace</a> · <a href="../../index.html#case-msbf">Explore every field in this same input</a></p>
+</section>

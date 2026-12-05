@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "source_checks": {
+    "experiment": "deliberate_negative_control_not_observed_source_corruption",
+    "execution_scope": "standard_library_recorded_output_and_purpose_checks",
+    "source_input_sha256": "cac56271aff85d1c6c73d9082346c1533335902b48e331b3c73c56940ae06d1f",
+    "derived_in_memory_sha256": "710ac7a56acb1e6c8a9e200c57120d16df92ecf60c5540d81f3b9887411425e7",
+    "rows": 3337,
+    "altered_records": 2332,
+    "altered_cells": 4664,
+    "source_unchanged": true,
+    "original": {
+      "blank_pairs": 2332,
+      "populated_pairs": 1005,
+      "positive_principal_records": 1005,
+      "zero_balance_cells": 962,
+      "payoffs_with_positive_principal": 962,
+      "governed_funding_count": 1005,
+      "companion_availability_passes": true,
+      "positive_observed_principal_passes": true,
+      "populated_pairs_match_governed_funding": true,
+      "rejected_record_count": 0,
+      "first_rejected_record_numbers": [],
+      "purpose_status": "Passed"
+    },
+    "deliberate_zero_fill": {
+      "blank_pairs": 0,
+      "populated_pairs": 3337,
+      "positive_principal_records": 1005,
+      "zero_balance_cells": 3294,
+      "payoffs_with_positive_principal": 962,
+      "governed_funding_count": 1005,
+      "companion_availability_passes": true,
+      "positive_observed_principal_passes": false,
+      "populated_pairs_match_governed_funding": false,
+      "rejected_record_count": 2332,
+      "first_rejected_record_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "purpose_status": "Rejected"
+    },
+    "records": [
+      {
+        "record_number": 1,
+        "merchant_key": "M000006",
+        "original": {
+          "recession_energy_principal_usd": "",
+          "recession_energy_day120_receivable_usd": ""
+        },
+        "deliberate_zero_fill": {
+          "recession_energy_principal_usd": "0.00",
+          "recession_energy_day120_receivable_usd": "0.00"
+        }
+      },
+      {
+        "record_number": 668,
+        "merchant_key": "M005143",
+        "original": {
+          "recession_energy_principal_usd": "2500.00",
+          "recession_energy_day120_receivable_usd": "64.47"
+        },
+        "deliberate_zero_fill": {
+          "recession_energy_principal_usd": "2500.00",
+          "recession_energy_day120_receivable_usd": "64.47"
+        }
+      }
+    ]
+  },
+  "browser_core_checks": {
+    "experiment": "deliberate_negative_control_not_observed_source_corruption",
+    "execution_scope": "unchanged_browser_core_in_node_not_browser_navigation",
+    "source_input_sha256": "cac56271aff85d1c6c73d9082346c1533335902b48e331b3c73c56940ae06d1f",
+    "derived_in_memory_sha256": "710ac7a56acb1e6c8a9e200c57120d16df92ecf60c5540d81f3b9887411425e7",
+    "core_sha256": "aae044d49e692e328c7e1aa647439223d7e1971c0e4d84eaf248d64909105ae0",
+    "contract_sha256": "1dfc9b31ee1af3a4ab98f54be694c3325ffe5d729856926c869520da0a9c5f48",
+    "altered_records": 2332,
+    "source_unchanged": true,
+    "original": {
+      "rows": 3337,
+      "field_count": 5,
+      "score_pct": 88,
+      "contract_status": "Passed",
+      "contract_findings": [],
+      "columns": [
+        {
+          "field": "merchant_key",
+          "missing": 0,
+          "score_pct": 100,
+          "alerts": []
+        },
+        {
+          "field": "baseline_principal_usd",
+          "missing": 0,
+          "score_pct": 100,
+          "alerts": []
+        },
+        {
+          "field": "baseline_day120_receivable_usd",
+          "missing": 0,
+          "score_pct": 100,
+          "alerts": []
+        },
+        {
+          "field": "recession_energy_principal_usd",
+          "missing": 2332,
+          "score_pct": 70,
+          "alerts": [
+            {
+              "rule": "Density",
+              "count": 2332,
+              "denominator": 3337,
+              "record_numbers": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "note": "Missing cells exceed the density threshold. Check source coverage and sentinel definitions."
+            }
+          ]
+        },
+        {
+          "field": "recession_energy_day120_receivable_usd",
+          "missing": 2332,
+          "score_pct": 70,
+          "alerts": [
+            {
+              "rule": "Density",
+              "count": 2332,
+              "denominator": 3337,
+              "record_numbers": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              "note": "Missing cells exceed the density threshold. Check source coverage and sentinel definitions."
+            }
+          ]
+        }
+      ]
+    },
+    "deliberate_zero_fill": {
+      "rows": 3337,
+      "field_count": 5,
+      "score_pct": 100,
+      "contract_status": "Passed",
+      "contract_findings": [],
+      "columns": [
+        {
+          "field": "merchant_key",
+          "missing": 0,
+          "score_pct": 100,
+          "alerts": []
+        },
+        {
+          "field": "baseline_principal_usd",
+          "missing": 0,
+          "score_pct": 100,
+          "alerts": []
+        },
+        {
+          "field": "baseline_day120_receivable_usd",
+          "missing": 0,
+          "score_pct": 100,
+          "alerts": []
+        },
+        {
+          "field": "recession_energy_principal_usd",
+          "missing": 0,
+          "score_pct": 100,
+          "alerts": []
+        },
+        {
+          "field": "recession_energy_day120_receivable_usd",
+          "missing": 0,
+          "score_pct": 100,
+          "alerts": []
+        }
+      ]
+    }
+  },
+  "source_hashes": {
+    "examples/portfolio/msbf/input.csv": "cac56271aff85d1c6c73d9082346c1533335902b48e331b3c73c56940ae06d1f",
+    "examples/portfolio/msbf/cohort_counts.csv": "c808eae6a5c2da1dbe703009ef3444284574da786e0b83aa2570d94bbe158a9c",
+    "examples/portfolio/msbf/contract.json": "1dfc9b31ee1af3a4ab98f54be694c3325ffe5d729856926c869520da0a9c5f48",
+    "examples/portfolio/msbf/scorecard.json": "15aa41d0f40d21a7b5d0541e0f8e9d79ac6c3fd7266f5281818b239f938b3c86",
+    "examples/portfolio/msbf/reproduce.py": "1b86f9ca07bcba0de4c320522d5472129024a0cf3403cd962a7b4a3ee3c4d079",
+    "examples/portfolio/msbf/negative_control.py": "d4c3a41926eb6d8a17a473c1bbc9d07bfba63360f85c91fa1779febed46c51e6",
+    "examples/portfolio/msbf/verify_negative_control.js": "6d8233de00c5dd5ab66f20ce513d1a02b5290992161f4ea24063e67079eeabf2",
+    "site/scorecard-core.js": "aae044d49e692e328c7e1aa647439223d7e1971c0e4d84eaf248d64909105ae0"
+  }
+}
