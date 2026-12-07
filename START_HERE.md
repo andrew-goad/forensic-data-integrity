@@ -1,6 +1,6 @@
 # Run your own forensic scorecard
 
-Choose a reading depth in `site/index.html`: **1 minute** for a deliberate bad repair that invents apparent payoffs, **5 minutes** for the original/altered records and the check that rejects them, or **15 minutes** for the [executable negative-control trace](docs/FORENSIC_TRACE.md). These are suggested paths rather than timed comprehension results. The source extract remains unchanged; the local workbench, all saved cases and the full owned Python implementation remain available.
+Open `site/index.html` and follow the failed-repair investigation: the original and deliberate bad copy, a selected merchant, and the positive-financing check that rejects the apparent payoff. Then try your own CSV, inspect the other recorded cases, or [reproduce the negative control](docs/FORENSIC_TRACE.md). The source extract remains unchanged; the full public Python implementation and saved examples remain available.
 
 For an immediate result, extract the entire kit and open `site/index.html`. Select **Run your own forensic scorecard**. Start with an example, then load a local CSV. Inspect all fields, including ones that scored 100. Open a column to see how many entries are populated and which exact values appear most often. The browser performs its checks on your device. [Five questions to ask on a first read](docs/FIRST_READ.md)
 

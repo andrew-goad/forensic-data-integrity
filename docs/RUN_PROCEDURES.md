@@ -165,3 +165,10 @@ engine.export_to_pptx("Executive_Scorecard.pptx")
 One known edge case involves a pandas categorical column containing text and a missing value, with an unused numeric category in its definition. The width check can raise `TypeError` on the unused category. If this matches your input, make a copy and remove unused categories before running the audit, for example `frame["status"] = frame["status"].cat.remove_unused_categories()`. This keeps every observed value and missing cell. The CSV reader imports cells as text. [Tested Python limits](VALIDATION.md#two-python-edge-cases)
 
 This snippet assumes the working directory is the project root and the Python dependencies are installed. Choose fresh output paths for programmatic exports. To verify the teaching examples or inspect independently reproduced cases, see the [case notes](CASE_STUDIES.md) and [validation record](VALIDATION.md).
+
+
+## Restoring a browser investigation
+
+Selections for public examples, the deliberate CDS duplicate, the portfolio case and the two-record failed-repair view travel in the URL. Back, Forward and reload can restore those selections from the bundled public data. The selected field filter is retained for those public examples. Uploaded or pasted CSV bytes are never put in the URL or browser storage. Reload clears your own input; save the result JSON first and reload the file if needed.
+
+The JSON export retains the analytical report and its active policy, input/contract hashes when supported by the browser, plus a `presentation_context` identifying the displayed source and whether a public controlled duplicate was selected. It omits raw cell values. A downloaded JSON report is evidence of the configured checks, not permission to repair source data.

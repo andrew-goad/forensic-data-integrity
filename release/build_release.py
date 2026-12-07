@@ -17,7 +17,7 @@ TEACHING_CHECKSUM = "Forensic_Teaching_Kit_SHA256.txt"
 FILES = ("LICENSE", "README.md", "START_HERE.md", "CHANGELOG.md", "RELEASE_NOTES.md", "requirements.txt", "PUBLIC_DISCLOSURE_POLICY.md")
 FOLDERS = ("src", "examples", "site", "docs", "tests", "validation", "release")
 DOWNLOAD_LINK = (
-    f'<a class="button primary" data-kit href="downloads/{TEACHING_KIT}" download>Updated teaching kit</a>'
+    f'<a class="button primary" data-kit href="downloads/{TEACHING_KIT}" download>Complete teaching kit</a>'
     f'<a href="downloads/{TEACHING_CHECKSUM}">Teaching kit checksum (SHA-256)</a>'
 )
 OFFLINE_LINK = '<a class="button primary" href="../docs/RUN_PROCEDURES.md">Open the Python run guide</a><a href="../KIT_SHA256SUMS.txt">Checksums for the extracted files</a>'

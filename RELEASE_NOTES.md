@@ -1,3 +1,28 @@
+# Forensic Data Integrity — presentation edition
+
+[**Open the live investigation**](https://andrew-goad.github.io/forensic-data-integrity/#repair-proof) · [Use your own data](https://andrew-goad.github.io/forensic-data-integrity/#run)
+
+Follow the deliberate bad repair from a higher profile score to the claim it cannot support. The original and altered records expose why a key/format contract can pass while positive-financing and governed-population checks reject 2,332 apparent payoffs. The recorded supported payoff count remains 962.
+
+The presentation edition adds a source-bound two-record comparison, clearer case returns, and restorable public-example selections. Its analytical inputs, scoring core, Python implementation and recorded proof remain unchanged. Uploaded or pasted input stays in the tab; reload clears it. The browser uses documented missing-value defaults. Custom missing markers and business contracts use Python.
+
+## Choose your evidence or tool
+
+| Download | What it is for | Start here |
+| --- | --- | --- |
+| `Forensic_Scorecard_Teaching_Kit.zip` | Complete offline investigation, public Python source, examples, tests and run procedures | Extract the whole archive; open `site/index.html`. Use `docs/RUN_PROCEDURES.md` for Python configuration. |
+| `Forensic_Teaching_Kit_SHA256.txt` | Identity of that teaching ZIP | Compare the SHA-256 beside its exact filename. The extracted kit also has `KIT_SHA256SUMS.txt`. |
+| `Forensic_Scorecard_Kit.zip` | Same current build under the retained operator-kit name | Same extracted contents and starting points. |
+| Original audited `v1.0.0` release | Historical accepted operator edition | Its published attachments and identities remain separate and unchanged. |
+
+The JSON export carries the active policy, source/contract hashes when the browser supports hashing, and the displayed source context. It excludes raw cell values. A score summarizes configured patterns; source definitions and the business purpose determine whether a repair is valid.
+
+## Original v1.0.0 release notes — retained record
+
+The text below preserves the original release description and its historical proposal wording. It does not describe a new publication approval or change the historical attachments.
+
+---
+
 # Forensic Data Integrity v1.0.0
 
 **Run your own forensic scorecard** to learn what is in a file. Choose a local CSV or paste a few rows. Inspect all fields, open their common values and counts, then follow a finding back to the records behind it. The website works without installing Python. [Open the scorecard workbench on GitHub Pages](https://andrew-goad.github.io/forensic-data-integrity/#run)

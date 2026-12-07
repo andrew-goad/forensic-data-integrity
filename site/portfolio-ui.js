@@ -186,27 +186,29 @@
   }
   function fromHash() {
     if (location.hash==="#credit") return cases.find(isCredit);
-    return cases.find(c=>location.hash==="#case-"+c.slug);
+    return cases.find(c=>location.hash==="#case-"+c.slug) || cases.find(c=>c.slug===new URLSearchParams(location.search).get("forensic_case"));
   }
   function onLocation() {
-    const c=fromHash();
-    if(c) {
-      render(c,true);
+    const chosen=fromHash(),c=chosen||cases[0];
+    if(select.value!==c.slug)render(c,true);
+    if(chosen && (location.hash==="#credit" || location.hash==="#case-"+c.slug)) {
+      // A legacy fragment remains valid and carries its selected case into later section links.
+      const url=new URL(location.href);
+      if(url.searchParams.get("forensic_case")!==c.slug){url.searchParams.set("forensic_case",c.slug);history.replaceState(history.state,"",url);}
       container.firstElementChild.scrollIntoView({block:"start"});
-    } else if (!location.hash || location.hash==="#portfolio") {
-      render(cases[0],true);
     }
   }
   select.addEventListener("change",()=>{
     const c=cases.find(c=>c.slug===select.value);
     if(!c) return;
     render(c,true);
-    const hash="#case-"+c.slug;
-    if(location.hash!==hash) {
-      try { history.pushState(null,"",hash); } catch { location.hash=hash; }
+    const url=new URL(location.href);url.searchParams.set("forensic_case",c.slug);url.hash="case-"+c.slug;
+    if(location.href!==url.href) {
+      try { history.pushState(null,"",url); } catch { location.hash=url.hash; }
     }
   });
   window.addEventListener("hashchange",onLocation);
+  window.addEventListener("popstate",onLocation);
   render(fromHash() || cases[0],false);
   if (fromHash()) requestAnimationFrame(onLocation);
 })();

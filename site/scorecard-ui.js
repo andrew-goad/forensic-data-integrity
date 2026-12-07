@@ -6,7 +6,15 @@
   const pct = n => n.toLocaleString("en-US",{maximumFractionDigits:2}) + "%";
   const count = n => n.toLocaleString("en-US");
   const runs = window.ForensicScorecard;
-  let current=null, requestNumber=0;
+  let current=null, requestNumber=0, pendingPublic=false;
+  function writeSelection(sample,duplicate,sourceCase,fields="all",push=true) {
+    const u=new URL(location.href);
+    const key=sample ? "sample:"+sample : sourceCase ? "case:"+sourceCase.slug : null;
+    for(const name of ["workbench","duplicate","fields"])u.searchParams.delete(name);
+    if(key){u.searchParams.set("workbench",key);if(duplicate)u.searchParams.set("duplicate","1");if(fields==="flagged")u.searchParams.set("fields","flagged");}
+    if(key)u.hash="run";
+    if(u.href!==location.href)history[push?"pushState":"replaceState"](null,"",u);
+  }
   function node(tag,text,className) {
     const n = document.createElement(tag);
     if (text !== undefined) n.textContent = text;
@@ -134,7 +142,7 @@
         "Try repeating the first application in a separate simulation and compare the field score with the unique-key check.";
       el("trial-toggle").textContent=duplicate?"Restore original sample":"Try a duplicate row";
     }
-    el("show-fields").value="all";
+    el("show-fields").value=new URLSearchParams(location.search).get("fields")==="flagged"?"flagged":"all";
     renderFields();
   }
   function hideReport() {
@@ -148,6 +156,7 @@
   function resetOutput() {
     // A pending file read or digest must never restore an old result or error after a switch.
     requestNumber++;
+    pendingPublic=false;
     hideReport();
     el("run-error").hidden=true; el("run-error").textContent="";
     el("run-status").textContent="";
@@ -161,8 +170,12 @@
     const result=await crypto.subtle.digest("SHA-256",data);
     return [...new Uint8Array(result)].map(b=>b.toString(16).padStart(2,"0")).join("");
   }
-  async function run(getSource,name,{kind,sample=null,duplicate=false,sourceCase=null}) {
+  async function run(getSource,name,{kind,sample=null,duplicate=false,sourceCase=null,restore=false}) {
     resetOutput();
+    // History can restore an unselected URL before a public result exists.
+    pendingPublic=Boolean(sample||sourceCase);
+    const shouldFocus=!restore || location.hash==="#run" || location.hash==="#results";
+    if(!restore)writeSelection(sample,duplicate,sourceCase);
     const seq=requestNumber;
     if (kind!=="paste") {
       el("paste-text").value="";
@@ -180,20 +193,22 @@
       const {report,topValues}=runs.auditCSVWithValues(text,contractText?JSON.parse(contractText):{});
       const hashes=await Promise.all([hash(data),contractText?hash(new TextEncoder().encode(contractText)):null]);
       if(seq!==requestNumber) return;
+      pendingPublic=false;
       report.input_sha256=hashes[0]; report.contract_sha256=hashes[1];
-      current={report,topValues,name,sample,duplicate,sourceCase};
+      current={report,topValues,name,sample,duplicate,sourceCase,kind};
       el("results").hidden=false; renderResult(current);
       el("run-status").textContent="Scorecard ready.";
-      el("results").focus({preventScroll:true}); el("results").scrollIntoView({block:"start"});
+      if(shouldFocus){el("results").focus({preventScroll:true}); el("results").scrollIntoView({block:"start"});}
     } catch(error) {
       if(seq!==requestNumber) return;
+      pendingPublic=false;
       hideReport(); el("run-status").textContent="";
       el("run-error").textContent="Could not score this input. "+(error.name==="TypeError" && /encoded data/i.test(error.message)?"Use a UTF-8 CSV file.":error.message);
       el("run-error").hidden=false;
       el("run-error").scrollIntoView({block:"nearest"});
     }
   }
-  function runExample(sample,duplicate=false) {
+  function runExample(sample,duplicate=false,restore=false) {
     if (!Object.hasOwn(sampleNames,sample)) return;
     el("sample").value=sample;
     let csv=window.forensicExamples[sample];
@@ -202,7 +217,7 @@
       const records=csv.trimEnd().split(/\r?\n/);
       csv=records.concat(records[1]).join("\n")+"\n";
     }
-    run(()=>csv,sampleNames[sample]+(duplicate?" · deliberate duplicate":""),{kind:"example",sample,duplicate});
+    return run(()=>csv,sampleNames[sample]+(duplicate?" · deliberate duplicate":""),{kind:"example",sample,duplicate,restore});
   }
   document.addEventListener("click",event=>{
     const button=event.target.closest?.("button[data-study]");
@@ -228,7 +243,7 @@
   el("paste-open").addEventListener("click",()=>setPaste(el("paste-panel").hidden,true));
   el("paste-cancel").addEventListener("click",()=>setPaste(false,true));
   el("paste-text").addEventListener("input",()=>{
-    resetOutput();
+    resetOutput();writeSelection(null,false,null,"all",false);
     el("file").value="";
     el("clear").hidden=false;
   });
@@ -236,18 +251,37 @@
   el("sample-form").addEventListener("submit",e=>{e.preventDefault();runExample(el("sample").value);});
   document.querySelectorAll("[data-case]").forEach(b=>b.addEventListener("click",()=>runExample(b.dataset.case)));
   el("trial-toggle").addEventListener("click",()=>{if(current?.sample==="cds_offers")runExample("cds_offers",!current.duplicate);});
-  el("show-fields").addEventListener("change",()=>{if(current)renderFields();});
+  el("show-fields").addEventListener("change",()=>{if(current){renderFields();if(current.sample||current.sourceCase)writeSelection(current.sample,current.duplicate,current.sourceCase,el("show-fields").value);}});
   el("save").addEventListener("click",()=>{
     if(!current)return;
-    const blob=new Blob([JSON.stringify(current.report,null,2)+"\n"],{type:"application/json"}),url=URL.createObjectURL(blob);
+    const exported={...current.report,presentation_context:{source_name:current.name,origin:current.kind,public_example:current.sourceCase?.slug||current.sample||null,deliberate_duplicate:current.duplicate,field_filter:el("show-fields").value,raw_cell_values_included:false}};
+    const blob=new Blob([JSON.stringify(exported,null,2)+"\n"],{type:"application/json"}),url=URL.createObjectURL(blob);
     const a=node("a");a.href=url;a.download="forensic-scorecard.json";document.body.append(a);a.click();a.remove();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
   el("clear").addEventListener("click",()=>{
-    resetOutput();el("paste-text").value="";el("file").value="";setPaste(false,false);
+    resetOutput();writeSelection(null,false,null);el("paste-text").value="";el("file").value="";setPaste(false,false);
     el("clear").hidden=true;
     el("run-status").textContent="Input and result cleared.";el("file").focus();
   });
+  async function restoreWorkbench(){
+    const p=new URLSearchParams(location.search),selected=p.get("workbench");
+    if(!selected){if(pendingPublic||current?.sample||current?.sourceCase){resetOutput();el("clear").hidden=true;}return;}
+    const duplicate=p.get("duplicate")==="1";
+    const active=current?.sample?"sample:"+current.sample:current?.sourceCase?"case:"+current.sourceCase.slug:null;
+    if(active===selected && Boolean(current?.duplicate)===duplicate){el("show-fields").value=p.get("fields")==="flagged"?"flagged":"all";renderFields();return;}
+    try {
+      if(selected.startsWith("sample:")&&Object.hasOwn(sampleNames,selected.slice(7))){await runExample(selected.slice(7),selected==="sample:cds_offers"&&duplicate,true);}
+      else if(selected.startsWith("case:")){
+        const slug=selected.slice(5),collection=window.ForensicCasesV2;
+        const sourceCase=collection.portfolio.find(c=>c.slug===slug)||(collection.public_story?.slug===slug?collection.public_story:null);
+        if(!sourceCase||!window.ForensicCaseInputs?.[slug])throw new Error("That saved example is unavailable. Choose a worked example or load your CSV.");
+        await run(()=>window.ForensicCaseInputs[slug].csv,sourceCase.title,{kind:"example",sourceCase,restore:true});
+      }else throw new Error("That saved example is unavailable. Choose a worked example or load your CSV.");
+    }catch(error){resetOutput();el("run-error").textContent=error.message;el("run-error").hidden=false;}
+  }
+  window.addEventListener("popstate",restoreWorkbench);
+  restoreWorkbench();
   const menu=el("menu"); menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{menu.open=false;}));
   document.addEventListener("keydown",e=>{if(e.key==="Escape" && menu.open){menu.open=false;menu.querySelector("summary").focus();}});
   document.addEventListener("click",e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});

@@ -1,6 +1,6 @@
 # Reproduce a repair that should fail
 
-This is the 15-minute reading path for an engineer or data scientist. The time is a suggested depth, not a measured completion result. The example uses an existing public five-field extract, retained code and recorded simulation outputs. It creates no new lending campaign.
+The example uses an existing public five-field extract, retained code and recorded simulation outputs. It creates no new lending campaign.
 
 ## Start with a deliberate negative control
 
