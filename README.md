@@ -10,6 +10,8 @@ The complete owned source, tests, examples and run/build procedures are availabl
 
 **Configure checks and reporting in Python.** Set thresholds and missing-value markers, identify required fields, test single or composite business-key uniqueness, and specify full-match value patterns. Contract results are reported separately from the profile score. Produce the JSON report, filterable Excel audit ledger and executive PowerPoint from the same run. The source is read without editing it. [Local setup, rules and outputs](docs/RUN_PROCEDURES.md)
 
+Python contracts can check date-format patterns supplied for a field. The recorded [Metro 2 extraction](examples/portfolio/metro2/extract.py) also checks that the latest history month matches the month before the reporting cutoff, while the [mortgage reproduction](examples/portfolio/mortgage/reproduce.py) checks each saved horizon against the fourth observed release in its recorded calendar.
+
 **Choose your download.** The [complete teaching kit](https://andrew-goad.github.io/forensic-data-integrity/downloads/Forensic_Scorecard_Teaching_Kit.zip) includes the controlled bad-repair experiment, its executable checks, the two-merchant exercise and the paired flight replay. [Teaching kit checksum](https://andrew-goad.github.io/forensic-data-integrity/downloads/Forensic_Teaching_Kit_SHA256.txt) · [Audited v1.0.0 kit and checksum](https://github.com/andrew-goad/forensic-data-integrity/releases/tag/v1.0.0)
 
 **Using the offline kit?** Extract the whole ZIP and open `site/index.html` in a browser. Choose **Run your own forensic scorecard**. For Excel and PowerPoint reports, or to check a rule such as “every account ID must be unique,” use the local Python runner. [Local setup and commands](docs/RUN_PROCEDURES.md)
