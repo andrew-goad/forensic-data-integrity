@@ -65,6 +65,11 @@ def collect(source):
             continue
         if path.is_symlink() or name.parts[:2] == ("site", "downloads"):
             raise ValueError(f"Unexpected source member: {name}")
+        # Mutable release publication text contains the enclosing ZIP identity.
+        # It must stay outside future archive inputs to avoid checksum self-reference.
+        # Existing released archives are frozen and are not rebuilt by this correction.
+        if name.as_posix() == "release/v1.0.0-public-page.md":
+            continue
         # Keep the historical graphic in Git. The operator kit ships measured outputs.
         if name.as_posix() == "docs/executive_dashboard_preview.png":
             continue

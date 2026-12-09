@@ -1,5 +1,7 @@
 # Rebuild the offline kit and website
 
+These instructions prepare a future reviewed edition. The published teaching kit and historical v1.0.0 attachments remain frozen. Documentation and collector changes on main do not rebuild or requalify those downloads, and changed main is not a byte-exact reproduction recipe for an already published kit.
+
 Run from the repository root with Python 3.12. The release builder uses only the standard library. Choose a fresh destination. The build stops if it already exists.
 
 ```powershell
@@ -21,7 +23,7 @@ The F1 private teaching revision includes the owned `release/` build scripts and
 
 The F1 negative-control receipt is produced by `python -B release/prepare_negative_control.py --write` (Python and Node required). Omitting `--write` executes both checks and compares the result to the retained receipt. This verifies a deliberately bad in-memory copy without running the lending simulation or Python reporting engine. `prepare_collection.py` also checks the receipt's source hashes before exposing it with the local evidence page.
 
-For a new versioned release, use the owner-approved commit and its release description in `RELEASE_NOTES.md`. Attach only the two files in `build/downloads/`. Configure GitHub Pages to use GitHub Actions and dispatch the repository's **Publish the reviewed forensic scorecard** workflow from the approved revision. Verify the public release files and the Pages download by SHA-256. The private owner handoff and chat export materials are outside the public release.
+For a new versioned release, use the owner-approved commit and its release description in `RELEASE_NOTES.md`. Attach only the two files in `build/downloads/` after that new edition is reviewed. Any Pages deployment needs an exact publication contract matching the newly built bytes. Do not dispatch changed main against a previously bound artifact manifest. The existing workflow remains manual; this documentation correction does not deploy the site. Verify the public release files and the Pages download by SHA-256. The private owner handoff and chat export materials are outside the public release.
 
 The historical dashboard graphic is retained in repository history and the source checkout. The operator kit includes the measured CDS workbook and presentation as its worked outputs.
 
@@ -29,6 +31,14 @@ The release build checks the seven published case records before packaging. Afte
 
 Project names on the hosted portfolio scorecards and their evidence pages open the corresponding live exhibit. The GitHub README and portfolio guide link to those exhibits as well. The builder adapts those navigation links separately for the new hosted and offline copies. The historical v1.0.0 attachment remains a separate unchanged artifact; the F1 teaching revision has its own checksum.
 
-The Pages build also supplies `pages/downloads/Forensic_Scorecard_Teaching_Kit.zip` and its matching `Forensic_Teaching_Kit_SHA256.txt`. Publish current teaching updates through the Pages workflow. Build the original v1.0.0 operator from its tag to reproduce that release. Its two existing GitHub attachments retain their published hashes.
+The builder also supplies `pages/downloads/Forensic_Scorecard_Teaching_Kit.zip` and its matching `Forensic_Teaching_Kit_SHA256.txt`. A future teaching edition requires its own reviewed source, runtime, member inventory, final ZIP identity and publication contract. Use the immutable v1.0.0 tag and the recorded runtime for historical reproduction. Its two existing GitHub attachments retain their published hashes.
 
-The published [v1.0.0 release description](v1.0.0-public-page.md) links the audited attachment and the current teaching kit. When the teaching kit changes, verify its public ZIP against the named Pages checksum and update its digest in this description and on GitHub Releases. This description lives outside the ZIP so its checksum can be recorded without changing the archive.
+## Whole-archive checksums and release-copy inputs
+
+The frozen teaching ZIP already contains a manifest-covered copy of `release/v1.0.0-public-page.md`. The previous statement that this description was outside that archive and checksum-neutral was incorrect. Updating a whole-ZIP digest inside that member changes the member manifest and the enclosing ZIP. Keep the existing archive unchanged and use its external named checksum for its identity.
+
+For future builds, the collector excludes `release/v1.0.0-public-page.md` from archive inputs. The live GitHub release body and this mutable source copy can then record the final whole-archive identity without changing that archive. Other release documentation, including this rebuild guide, remains an input; README and source changes can also change a future kit's identity.
+
+Assemble the intended member bytes and their inner `KIT_SHA256SUMS.txt` first, then seal the ZIP. The inner manifest lists the delivered members and excludes itself. Measure the final ZIP's byte count and SHA-256, write the external named checksum files, and only then update the [release description](v1.0.0-public-page.md) and GitHub Releases from those measured values. Verify the complete member set, inner hashes, final ZIP, external checksums and every advertised download copy. Do not put the final enclosing-ZIP digest into one of its own member files.
+
+This input-model correction does not create a new kit or extend historical runtime or independent-audit acceptance. The current teaching and historical v1.0.0 archives, tags and attached checksum files remain unchanged.
