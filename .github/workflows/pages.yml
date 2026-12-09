@@ -16,6 +16,8 @@ jobs:
           persist-credentials: false
       - name: Build and check the kit and website
         run: python3 release/build_release.py --output build
+      - name: Apply and verify the exact reviewed presentation
+        run: python3 publication/apply_reviewed_overlay.py --site build/pages --manifest-sha256 216afcfe84def08afb1098e577fabf9e1cfec756bc9d40fce5d1cec70a701673 --receipt build/forensic-overlay-receipt.json
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
           path: build/pages
