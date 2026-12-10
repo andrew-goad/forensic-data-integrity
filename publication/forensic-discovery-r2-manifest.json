@@ -2,9 +2,9 @@
   "schema": "forensic-discovery-presentation-r2-source-only",
   "baseline_commit": "7196045da8775406b1be224fbb4be03baf643bbe",
   "baseline_tree": "3d21941b48a70a708c09ebedbef368468bde1109",
-  "source_parent": "c5976c993bfa317bcaa44150e1a7ff2f60ddf58b",
+  "source_parent": "f944db3818feb9fa6810eeef740955176c43a4df",
   "baseline_manifest_sha256": "216afcfe84def08afb1098e577fabf9e1cfec756bc9d40fce5d1cec70a701673",
-  "purpose": "Presentation-only successor; original public workflow reproduces frozen kit from pinned public source; no archive stored in Git.",
+  "purpose": "Presentation-only successor for clearer case findings, responsive project navigation and immediate workbench location cues. Pinned historical source reproduces the frozen teaching kit.",
   "baseline_files": [
     {
       "path": "collection/baseball/contract.json",
@@ -359,8 +359,8 @@
     {
       "path": "collection/baseball/evidence.html",
       "mode": "100644",
-      "bytes": 7106,
-      "sha256": "24fd77f888a46e8bcb2e017a9558f929346d6344d0ba25aff447f8d7f8f982dd"
+      "bytes": 6910,
+      "sha256": "6a8bbfec8bd0277c727e3acd42550b7bc9512d6d10a832210d678ee87f922399"
     },
     {
       "path": "collection/baseball/input.csv",
@@ -383,8 +383,8 @@
     {
       "path": "collection/cds/evidence.html",
       "mode": "100644",
-      "bytes": 6903,
-      "sha256": "262c7bf2dafea0f8e1ec71030fab7c2435603a26caac3fc7d925269fcb36f73d"
+      "bytes": 6717,
+      "sha256": "ed6f0d726de176290e0378617632f060d2cea3e26ea35c5a7f02f988538eb3ad"
     },
     {
       "path": "collection/cds/input.csv",
@@ -407,8 +407,8 @@
     {
       "path": "collection/flights/evidence.html",
       "mode": "100644",
-      "bytes": 7548,
-      "sha256": "aa6cb4011c99a20023624fc4b17e556fae99de4369271f787ed011eb8049f3d4"
+      "bytes": 7376,
+      "sha256": "22385742d040f2462eca6475f6206040f570caefcf44608a631485f3302f1604"
     },
     {
       "path": "collection/flights/input.csv",
@@ -431,8 +431,8 @@
     {
       "path": "collection/football/evidence.html",
       "mode": "100644",
-      "bytes": 7543,
-      "sha256": "c3f9ab058a9b6e2ff88637cda9c846c0a4baad0346d4a91ec495790ac08df917"
+      "bytes": 7347,
+      "sha256": "35d33fb193911ffa72a3678e44d900b5eab1d0caf1a7ba1277cfe72d650b5cb3"
     },
     {
       "path": "collection/football/input.csv",
@@ -455,8 +455,8 @@
     {
       "path": "collection/metro2/evidence.html",
       "mode": "100644",
-      "bytes": 7391,
-      "sha256": "4c6276e1c8a7c2db30b51cd4400fa35e46c5e10079bbf134ac467df07667d1df"
+      "bytes": 7199,
+      "sha256": "db50142b42b7cae588928c0805ca87d7860d8fb9983addcf60510343f6d20358"
     },
     {
       "path": "collection/metro2/input.csv",
@@ -479,8 +479,8 @@
     {
       "path": "collection/mortgage/evidence.html",
       "mode": "100644",
-      "bytes": 7009,
-      "sha256": "ea1a7d9c848c0b387773abc49fcb807ca554e8c0d76357b4e82d5c0ecfdeb308"
+      "bytes": 6813,
+      "sha256": "9774495efe2d9e796cb489d84f2f6cd9ef0385d1427c0339350a39d8dc98b5d4"
     },
     {
       "path": "collection/mortgage/input.csv",
@@ -509,8 +509,8 @@
     {
       "path": "collection/msbf/evidence.html",
       "mode": "100644",
-      "bytes": 14510,
-      "sha256": "32e611fabd3b02f0537759e908685b548eaf4dc276fd0653b8f8d08313e9414c"
+      "bytes": 14322,
+      "sha256": "29a68318e88716cf68ca33808793cd648f4098dec26c76f5d1e3d010ac4f71f9"
     },
     {
       "path": "collection/msbf/input.csv",
@@ -551,8 +551,8 @@
     {
       "path": "discovery-r1.css",
       "mode": "100644",
-      "bytes": 4147,
-      "sha256": "8c407c63ab42c606e659a9108aa42a79cece40facfd862d4840a6e0d3b48cee2"
+      "bytes": 5903,
+      "sha256": "637f59de21cc560edcc9cfaec56c47eb192eb9342aeec64fdde6dff06b88180f"
     },
     {
       "path": "downloads/Forensic_Scorecard_Kit.zip",
@@ -629,8 +629,8 @@
     {
       "path": "index.html",
       "mode": "100644",
-      "bytes": 48448,
-      "sha256": "69816d9ca0f541ad5bf10837b84c0d78df6f19b168f55198719bb1b7ff3e099d"
+      "bytes": 47521,
+      "sha256": "3791e8f2c8fdc75d3c8f383ebb30ed22452acdf17cba27c9ff3d4dc8107769c1"
     },
     {
       "path": "portfolio-cases.js",
@@ -671,8 +671,8 @@
     {
       "path": "presentation-r1.js",
       "mode": "100644",
-      "bytes": 2397,
-      "sha256": "031d017e4d554f9bdc096042ae00b0c3660fa45406347430f8fc0a5d8e1e02cd"
+      "bytes": 2873,
+      "sha256": "479daa37aedd0a00bab6aecfff1fe76a5b686a5b76fe193e6875d023bad9118d"
     },
     {
       "path": "scorecard-core.js",
