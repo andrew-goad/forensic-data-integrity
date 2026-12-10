@@ -1,0 +1,718 @@
+{
+  "schema": "forensic-discovery-presentation-r2-source-only",
+  "baseline_commit": "7196045da8775406b1be224fbb4be03baf643bbe",
+  "baseline_tree": "3d21941b48a70a708c09ebedbef368468bde1109",
+  "source_parent": "c5976c993bfa317bcaa44150e1a7ff2f60ddf58b",
+  "baseline_manifest_sha256": "216afcfe84def08afb1098e577fabf9e1cfec756bc9d40fce5d1cec70a701673",
+  "purpose": "Presentation-only successor; original public workflow reproduces frozen kit from pinned public source; no archive stored in Git.",
+  "baseline_files": [
+    {
+      "path": "collection/baseball/contract.json",
+      "mode": "100644",
+      "bytes": 340,
+      "sha256": "40d5c68ee9e3ee6e804eaab6f391f3c11d1a1d70d25e5681d5969133b96d2f47"
+    },
+    {
+      "path": "collection/baseball/evidence.html",
+      "mode": "100644",
+      "bytes": 6309,
+      "sha256": "9ea28585823393ac35b0a1bcb062901b7cdb61d6acfa5087a7c9bb97df9bac68"
+    },
+    {
+      "path": "collection/baseball/input.csv",
+      "mode": "100644",
+      "bytes": 90163,
+      "sha256": "46d90967358dec5f2c248b8afb1e3834ecf56b108b297ce301e9038aba851823"
+    },
+    {
+      "path": "collection/baseball/scorecard.json",
+      "mode": "100644",
+      "bytes": 4115,
+      "sha256": "569b00017f07246fe6905299f62898c8860628094eb31801e8dfd56fbe5fdbd0"
+    },
+    {
+      "path": "collection/cds/contract.json",
+      "mode": "100644",
+      "bytes": 353,
+      "sha256": "241ca9dd5618b0f111e774cf9c77d6a9aaa42259a030599f0d3a564fad8e9440"
+    },
+    {
+      "path": "collection/cds/evidence.html",
+      "mode": "100644",
+      "bytes": 6063,
+      "sha256": "6cdd4ce9239593120afc6d1b787d888b8cd82c5da9aa454b8d7822cb043e7203"
+    },
+    {
+      "path": "collection/cds/input.csv",
+      "mode": "100644",
+      "bytes": 65016,
+      "sha256": "a53a8cfce362fc7d533af38826d402f681f83dcdf819972a48326e28fd6e9357"
+    },
+    {
+      "path": "collection/cds/scorecard.json",
+      "mode": "100644",
+      "bytes": 2815,
+      "sha256": "16dfac8d5496f7b2cf8723dde4392a589547dccf7089dc51eeacc63ee547c05a"
+    },
+    {
+      "path": "collection/flights/contract.json",
+      "mode": "100644",
+      "bytes": 561,
+      "sha256": "feca4e71364c27cdc44a48ba5a00452caf72b30f1979a0e129d36d0788628aad"
+    },
+    {
+      "path": "collection/flights/evidence.html",
+      "mode": "100644",
+      "bytes": 6737,
+      "sha256": "c148804101370789e768e4d8856c3795ca98a83f67f3f79a2032f29b281df0c7"
+    },
+    {
+      "path": "collection/flights/input.csv",
+      "mode": "100644",
+      "bytes": 26191,
+      "sha256": "30d25547d8ba13e87818f42b7370921d2addb32155d5df149d7405feb8fd1cbc"
+    },
+    {
+      "path": "collection/flights/scorecard.json",
+      "mode": "100644",
+      "bytes": 4765,
+      "sha256": "5ca311cecb07da3b94e9d8d9891cd675dfe84f791ad012f937b6ad6c22ccde0c"
+    },
+    {
+      "path": "collection/football/contract.json",
+      "mode": "100644",
+      "bytes": 343,
+      "sha256": "2b78eb8d1d0c3f80a1227a443adc0cf84cd02af1bbf037d3ec1900b7e96f31be"
+    },
+    {
+      "path": "collection/football/evidence.html",
+      "mode": "100644",
+      "bytes": 6738,
+      "sha256": "981b317c22eaf4e9ece52153517aa906ca7772b8f25b811969a55c30bebe3a3c"
+    },
+    {
+      "path": "collection/football/input.csv",
+      "mode": "100644",
+      "bytes": 7310,
+      "sha256": "d35319ee71bac241f5f70f2d652c799fb17b4ae250e6eff3bdf9c1d34f50bbec"
+    },
+    {
+      "path": "collection/football/scorecard.json",
+      "mode": "100644",
+      "bytes": 3662,
+      "sha256": "3bddb9514066de23001fcb0ee144f7a9cfbc25a373e242f38754974650f10c23"
+    },
+    {
+      "path": "collection/metro2/contract.json",
+      "mode": "100644",
+      "bytes": 508,
+      "sha256": "fe06626bd473b87f80363c566a97c4d3b569c8bdf37f4e98dfeb6bede949c34d"
+    },
+    {
+      "path": "collection/metro2/evidence.html",
+      "mode": "100644",
+      "bytes": 6582,
+      "sha256": "12bb6cf78aa44974c18d51f1ec4bd919fb81e99581effa44ee4df9954b273e0d"
+    },
+    {
+      "path": "collection/metro2/input.csv",
+      "mode": "100644",
+      "bytes": 340354,
+      "sha256": "b9d17b89cf1fa43896040d1ce87e2da931e622e5671759f99f8218d309b72b95"
+    },
+    {
+      "path": "collection/metro2/scorecard.json",
+      "mode": "100644",
+      "bytes": 4986,
+      "sha256": "399985fcabac946c189c35b74297567a228c1233bdb754a5e46acf428f81dc1b"
+    },
+    {
+      "path": "collection/mortgage/contract.json",
+      "mode": "100644",
+      "bytes": 454,
+      "sha256": "bd87867862bb6acc1f8086994bf956c96ff485e5ad27210380aa445a6dbd8a40"
+    },
+    {
+      "path": "collection/mortgage/evidence.html",
+      "mode": "100644",
+      "bytes": 6203,
+      "sha256": "590bb61e580a4d528e1e4fe3af38974f33708ed717e65ce8fcd4b6eeedfd03ae"
+    },
+    {
+      "path": "collection/mortgage/input.csv",
+      "mode": "100644",
+      "bytes": 6583,
+      "sha256": "e511d128fc0a9bb644858a639d05b3309324b5141150308cca3c7e140aa40a70"
+    },
+    {
+      "path": "collection/mortgage/scorecard.json",
+      "mode": "100644",
+      "bytes": 2912,
+      "sha256": "b4d34002f353b77cbb3b51a0e2c045d1eee27429ad5d827a8166d032d38b6e7e"
+    },
+    {
+      "path": "collection/msbf/cohort_counts.csv",
+      "mode": "100644",
+      "bytes": 2209,
+      "sha256": "c808eae6a5c2da1dbe703009ef3444284574da786e0b83aa2570d94bbe158a9c"
+    },
+    {
+      "path": "collection/msbf/contract.json",
+      "mode": "100644",
+      "bytes": 388,
+      "sha256": "1dfc9b31ee1af3a4ab98f54be694c3325ffe5d729856926c869520da0a9c5f48"
+    },
+    {
+      "path": "collection/msbf/evidence.html",
+      "mode": "100644",
+      "bytes": 13477,
+      "sha256": "5ef1aa2d7c5ee812c17be0c47869854023fbca1d616b39ba60c97aaf4035ec4b"
+    },
+    {
+      "path": "collection/msbf/input.csv",
+      "mode": "100644",
+      "bytes": 90363,
+      "sha256": "cac56271aff85d1c6c73d9082346c1533335902b48e331b3c73c56940ae06d1f"
+    },
+    {
+      "path": "collection/msbf/negative_control.py",
+      "mode": "100644",
+      "bytes": 4878,
+      "sha256": "d4c3a41926eb6d8a17a473c1bbc9d07bfba63360f85c91fa1779febed46c51e6"
+    },
+    {
+      "path": "collection/msbf/negative_control_proof.json",
+      "mode": "100644",
+      "bytes": 6814,
+      "sha256": "a2c639241e1387477538e5cf51d7d31f908cc71e4757027af13060de48b1a0e0"
+    },
+    {
+      "path": "collection/msbf/reproduce.py",
+      "mode": "100644",
+      "bytes": 5895,
+      "sha256": "1b86f9ca07bcba0de4c320522d5472129024a0cf3403cd962a7b4a3ee3c4d079"
+    },
+    {
+      "path": "collection/msbf/scorecard.json",
+      "mode": "100644",
+      "bytes": 3293,
+      "sha256": "15aa41d0f40d21a7b5d0541e0f8e9d79ac6c3fd7266f5281818b239f938b3c86"
+    },
+    {
+      "path": "collection/msbf/verify_negative_control.js",
+      "mode": "100644",
+      "bytes": 3367,
+      "sha256": "6d8233de00c5dd5ab66f20ce513d1a02b5290992161f4ea24063e67079eeabf2"
+    },
+    {
+      "path": "downloads/Forensic_Scorecard_Kit.zip",
+      "mode": "100644",
+      "bytes": 586247,
+      "sha256": "d8ea95d3d9412b4731fc3dafe9a2e142f4d9d0d367218ab02e58a92800ee5394"
+    },
+    {
+      "path": "downloads/Forensic_Scorecard_Teaching_Kit.zip",
+      "mode": "100644",
+      "bytes": 586247,
+      "sha256": "d8ea95d3d9412b4731fc3dafe9a2e142f4d9d0d367218ab02e58a92800ee5394"
+    },
+    {
+      "path": "downloads/Forensic_Teaching_Kit_SHA256.txt",
+      "mode": "100644",
+      "bytes": 102,
+      "sha256": "16222112a23f0844dd58a5e442efb6e557cdad1d348a5ebae720a56d494a0a25"
+    },
+    {
+      "path": "downloads/SHA256SUMS.txt",
+      "mode": "100644",
+      "bytes": 93,
+      "sha256": "1367dc28b75c88f53ca75b30518872499a27765a2ad68169ff4ee429acd73ee9"
+    },
+    {
+      "path": "elevation.css",
+      "mode": "100644",
+      "bytes": 8455,
+      "sha256": "74a36818153cbce976ba484164375b91682475fac43f5b6a46a01e6a8509d239"
+    },
+    {
+      "path": "elevation.js",
+      "mode": "100644",
+      "bytes": 7285,
+      "sha256": "aa329bf9ddfe882c75bb1e4929e7cc148828d4239c942634a4a1fedd67169e1f"
+    },
+    {
+      "path": "evidence/CDS_Audit_Ledger.xlsx",
+      "mode": "100644",
+      "bytes": 8065,
+      "sha256": "324e8090c44f41d03add41f73808219d804529c77e39cccbb8747e88bd6d2381"
+    },
+    {
+      "path": "evidence/CDS_Executive_Scorecard.pptx",
+      "mode": "100644",
+      "bytes": 51369,
+      "sha256": "5f6b14042e4e8cc3659495259331fd63cab9f67e29a135c773bf873b02ef4320"
+    },
+    {
+      "path": "evidence-navigation.js",
+      "mode": "100644",
+      "bytes": 938,
+      "sha256": "64f38e8ad6c2cba32e11e885410698b3c02da37c82007ec401f61fecbf4b7948"
+    },
+    {
+      "path": "examples.js",
+      "mode": "100644",
+      "bytes": 71095,
+      "sha256": "bf972831cdcea5a648adfed03559cb2cd90b8eed40e1696c8079eb309248b891"
+    },
+    {
+      "path": "flight-scorecard-preview.png",
+      "mode": "100644",
+      "bytes": 55292,
+      "sha256": "45c8df790256ded24e413fedc6bcfdeb7ae2aee4651e0fc22261637e9269361b"
+    },
+    {
+      "path": "index.html",
+      "mode": "100644",
+      "bytes": 34868,
+      "sha256": "33333550949d5a3b358c92a8f4d019f9e602f4494e16d7a5667fd4ffc6c0ef4d"
+    },
+    {
+      "path": "portfolio-cases.js",
+      "mode": "100644",
+      "bytes": 46430,
+      "sha256": "4ac8e17ba72a3391bc38e00afb4a6c980de1751bd27cbe09b9462dc3a22ed9dc"
+    },
+    {
+      "path": "portfolio-inputs.js",
+      "mode": "100644",
+      "bytes": 641338,
+      "sha256": "b7fae826e35ac5934b4a0c66ed81ec81c3c75b577b2796bc6ef1d7e7081a0b8d"
+    },
+    {
+      "path": "portfolio-links.js",
+      "mode": "100644",
+      "bytes": 1526,
+      "sha256": "968cc9df7c452e83f325df938375051a75f8d5e2726cad53aa6a693db395be0f"
+    },
+    {
+      "path": "portfolio-shell.css",
+      "mode": "100644",
+      "bytes": 5575,
+      "sha256": "a1eb374758e23bac0f4abf1ea0a987b5db851c8accea71212fdb33ac329d238e"
+    },
+    {
+      "path": "portfolio-ui.js",
+      "mode": "100644",
+      "bytes": 11126,
+      "sha256": "5a247a6c2dc2452db492ead93c466020c0c83a98bacc4fbcf089d48cefe5ffb5"
+    },
+    {
+      "path": "presentation-r1.css",
+      "mode": "100644",
+      "bytes": 4044,
+      "sha256": "b0f92c48f16fcd1371e07f6a83bb779fe8bfec31c65621ecf5a171dd8a2f86b8"
+    },
+    {
+      "path": "presentation-r1.js",
+      "mode": "100644",
+      "bytes": 2437,
+      "sha256": "9e9ab4c7f44fd5702696445a2ede21a03b02a3741823e449a8b38e42dd48c08e"
+    },
+    {
+      "path": "scorecard-core.js",
+      "mode": "100644",
+      "bytes": 11431,
+      "sha256": "aae044d49e692e328c7e1aa647439223d7e1971c0e4d84eaf248d64909105ae0"
+    },
+    {
+      "path": "scorecard-ui.js",
+      "mode": "100644",
+      "bytes": 18510,
+      "sha256": "7815e90fb10c3bfe2ed3ae15a4401a49a5a084f25a5011269b2529815e99b720"
+    },
+    {
+      "path": "scorecard.css",
+      "mode": "100644",
+      "bytes": 21305,
+      "sha256": "fee05be065c3ba7ff0a5de508371d8cd250b9fa7ea8a2c712266063f85a21946"
+    },
+    {
+      "path": "sps-r1.css",
+      "mode": "100644",
+      "bytes": 5468,
+      "sha256": "2609d9be171cb6d28dfacc60fb3e8f3bb7849203f8dbba71dda7801441733e51"
+    },
+    {
+      "path": "workbench.css",
+      "mode": "100644",
+      "bytes": 246,
+      "sha256": "b22e600b389358d0ebd6bbd8ced96880d89ba8bd11b3c5e54ece95d3bfc869b9"
+    }
+  ],
+  "files": [
+    {
+      "path": "collection/baseball/contract.json",
+      "mode": "100644",
+      "bytes": 340,
+      "sha256": "40d5c68ee9e3ee6e804eaab6f391f3c11d1a1d70d25e5681d5969133b96d2f47"
+    },
+    {
+      "path": "collection/baseball/evidence.html",
+      "mode": "100644",
+      "bytes": 7106,
+      "sha256": "24fd77f888a46e8bcb2e017a9558f929346d6344d0ba25aff447f8d7f8f982dd"
+    },
+    {
+      "path": "collection/baseball/input.csv",
+      "mode": "100644",
+      "bytes": 90163,
+      "sha256": "46d90967358dec5f2c248b8afb1e3834ecf56b108b297ce301e9038aba851823"
+    },
+    {
+      "path": "collection/baseball/scorecard.json",
+      "mode": "100644",
+      "bytes": 4115,
+      "sha256": "569b00017f07246fe6905299f62898c8860628094eb31801e8dfd56fbe5fdbd0"
+    },
+    {
+      "path": "collection/cds/contract.json",
+      "mode": "100644",
+      "bytes": 353,
+      "sha256": "241ca9dd5618b0f111e774cf9c77d6a9aaa42259a030599f0d3a564fad8e9440"
+    },
+    {
+      "path": "collection/cds/evidence.html",
+      "mode": "100644",
+      "bytes": 6903,
+      "sha256": "262c7bf2dafea0f8e1ec71030fab7c2435603a26caac3fc7d925269fcb36f73d"
+    },
+    {
+      "path": "collection/cds/input.csv",
+      "mode": "100644",
+      "bytes": 65016,
+      "sha256": "a53a8cfce362fc7d533af38826d402f681f83dcdf819972a48326e28fd6e9357"
+    },
+    {
+      "path": "collection/cds/scorecard.json",
+      "mode": "100644",
+      "bytes": 2815,
+      "sha256": "16dfac8d5496f7b2cf8723dde4392a589547dccf7089dc51eeacc63ee547c05a"
+    },
+    {
+      "path": "collection/flights/contract.json",
+      "mode": "100644",
+      "bytes": 561,
+      "sha256": "feca4e71364c27cdc44a48ba5a00452caf72b30f1979a0e129d36d0788628aad"
+    },
+    {
+      "path": "collection/flights/evidence.html",
+      "mode": "100644",
+      "bytes": 7548,
+      "sha256": "aa6cb4011c99a20023624fc4b17e556fae99de4369271f787ed011eb8049f3d4"
+    },
+    {
+      "path": "collection/flights/input.csv",
+      "mode": "100644",
+      "bytes": 26191,
+      "sha256": "30d25547d8ba13e87818f42b7370921d2addb32155d5df149d7405feb8fd1cbc"
+    },
+    {
+      "path": "collection/flights/scorecard.json",
+      "mode": "100644",
+      "bytes": 4765,
+      "sha256": "5ca311cecb07da3b94e9d8d9891cd675dfe84f791ad012f937b6ad6c22ccde0c"
+    },
+    {
+      "path": "collection/football/contract.json",
+      "mode": "100644",
+      "bytes": 343,
+      "sha256": "2b78eb8d1d0c3f80a1227a443adc0cf84cd02af1bbf037d3ec1900b7e96f31be"
+    },
+    {
+      "path": "collection/football/evidence.html",
+      "mode": "100644",
+      "bytes": 7543,
+      "sha256": "c3f9ab058a9b6e2ff88637cda9c846c0a4baad0346d4a91ec495790ac08df917"
+    },
+    {
+      "path": "collection/football/input.csv",
+      "mode": "100644",
+      "bytes": 7310,
+      "sha256": "d35319ee71bac241f5f70f2d652c799fb17b4ae250e6eff3bdf9c1d34f50bbec"
+    },
+    {
+      "path": "collection/football/scorecard.json",
+      "mode": "100644",
+      "bytes": 3662,
+      "sha256": "3bddb9514066de23001fcb0ee144f7a9cfbc25a373e242f38754974650f10c23"
+    },
+    {
+      "path": "collection/metro2/contract.json",
+      "mode": "100644",
+      "bytes": 508,
+      "sha256": "fe06626bd473b87f80363c566a97c4d3b569c8bdf37f4e98dfeb6bede949c34d"
+    },
+    {
+      "path": "collection/metro2/evidence.html",
+      "mode": "100644",
+      "bytes": 7391,
+      "sha256": "4c6276e1c8a7c2db30b51cd4400fa35e46c5e10079bbf134ac467df07667d1df"
+    },
+    {
+      "path": "collection/metro2/input.csv",
+      "mode": "100644",
+      "bytes": 340354,
+      "sha256": "b9d17b89cf1fa43896040d1ce87e2da931e622e5671759f99f8218d309b72b95"
+    },
+    {
+      "path": "collection/metro2/scorecard.json",
+      "mode": "100644",
+      "bytes": 4986,
+      "sha256": "399985fcabac946c189c35b74297567a228c1233bdb754a5e46acf428f81dc1b"
+    },
+    {
+      "path": "collection/mortgage/contract.json",
+      "mode": "100644",
+      "bytes": 454,
+      "sha256": "bd87867862bb6acc1f8086994bf956c96ff485e5ad27210380aa445a6dbd8a40"
+    },
+    {
+      "path": "collection/mortgage/evidence.html",
+      "mode": "100644",
+      "bytes": 7009,
+      "sha256": "ea1a7d9c848c0b387773abc49fcb807ca554e8c0d76357b4e82d5c0ecfdeb308"
+    },
+    {
+      "path": "collection/mortgage/input.csv",
+      "mode": "100644",
+      "bytes": 6583,
+      "sha256": "e511d128fc0a9bb644858a639d05b3309324b5141150308cca3c7e140aa40a70"
+    },
+    {
+      "path": "collection/mortgage/scorecard.json",
+      "mode": "100644",
+      "bytes": 2912,
+      "sha256": "b4d34002f353b77cbb3b51a0e2c045d1eee27429ad5d827a8166d032d38b6e7e"
+    },
+    {
+      "path": "collection/msbf/cohort_counts.csv",
+      "mode": "100644",
+      "bytes": 2209,
+      "sha256": "c808eae6a5c2da1dbe703009ef3444284574da786e0b83aa2570d94bbe158a9c"
+    },
+    {
+      "path": "collection/msbf/contract.json",
+      "mode": "100644",
+      "bytes": 388,
+      "sha256": "1dfc9b31ee1af3a4ab98f54be694c3325ffe5d729856926c869520da0a9c5f48"
+    },
+    {
+      "path": "collection/msbf/evidence.html",
+      "mode": "100644",
+      "bytes": 14510,
+      "sha256": "32e611fabd3b02f0537759e908685b548eaf4dc276fd0653b8f8d08313e9414c"
+    },
+    {
+      "path": "collection/msbf/input.csv",
+      "mode": "100644",
+      "bytes": 90363,
+      "sha256": "cac56271aff85d1c6c73d9082346c1533335902b48e331b3c73c56940ae06d1f"
+    },
+    {
+      "path": "collection/msbf/negative_control.py",
+      "mode": "100644",
+      "bytes": 4878,
+      "sha256": "d4c3a41926eb6d8a17a473c1bbc9d07bfba63360f85c91fa1779febed46c51e6"
+    },
+    {
+      "path": "collection/msbf/negative_control_proof.json",
+      "mode": "100644",
+      "bytes": 6814,
+      "sha256": "a2c639241e1387477538e5cf51d7d31f908cc71e4757027af13060de48b1a0e0"
+    },
+    {
+      "path": "collection/msbf/reproduce.py",
+      "mode": "100644",
+      "bytes": 5895,
+      "sha256": "1b86f9ca07bcba0de4c320522d5472129024a0cf3403cd962a7b4a3ee3c4d079"
+    },
+    {
+      "path": "collection/msbf/scorecard.json",
+      "mode": "100644",
+      "bytes": 3293,
+      "sha256": "15aa41d0f40d21a7b5d0541e0f8e9d79ac6c3fd7266f5281818b239f938b3c86"
+    },
+    {
+      "path": "collection/msbf/verify_negative_control.js",
+      "mode": "100644",
+      "bytes": 3367,
+      "sha256": "6d8233de00c5dd5ab66f20ce513d1a02b5290992161f4ea24063e67079eeabf2"
+    },
+    {
+      "path": "discovery-r1.css",
+      "mode": "100644",
+      "bytes": 4147,
+      "sha256": "8c407c63ab42c606e659a9108aa42a79cece40facfd862d4840a6e0d3b48cee2"
+    },
+    {
+      "path": "downloads/Forensic_Scorecard_Kit.zip",
+      "mode": "100644",
+      "bytes": 586247,
+      "sha256": "d8ea95d3d9412b4731fc3dafe9a2e142f4d9d0d367218ab02e58a92800ee5394"
+    },
+    {
+      "path": "downloads/Forensic_Scorecard_Teaching_Kit.zip",
+      "mode": "100644",
+      "bytes": 586247,
+      "sha256": "d8ea95d3d9412b4731fc3dafe9a2e142f4d9d0d367218ab02e58a92800ee5394"
+    },
+    {
+      "path": "downloads/Forensic_Teaching_Kit_SHA256.txt",
+      "mode": "100644",
+      "bytes": 102,
+      "sha256": "16222112a23f0844dd58a5e442efb6e557cdad1d348a5ebae720a56d494a0a25"
+    },
+    {
+      "path": "downloads/SHA256SUMS.txt",
+      "mode": "100644",
+      "bytes": 93,
+      "sha256": "1367dc28b75c88f53ca75b30518872499a27765a2ad68169ff4ee429acd73ee9"
+    },
+    {
+      "path": "elevation.css",
+      "mode": "100644",
+      "bytes": 8455,
+      "sha256": "74a36818153cbce976ba484164375b91682475fac43f5b6a46a01e6a8509d239"
+    },
+    {
+      "path": "elevation.js",
+      "mode": "100644",
+      "bytes": 7285,
+      "sha256": "aa329bf9ddfe882c75bb1e4929e7cc148828d4239c942634a4a1fedd67169e1f"
+    },
+    {
+      "path": "evidence/CDS_Audit_Ledger.xlsx",
+      "mode": "100644",
+      "bytes": 8065,
+      "sha256": "324e8090c44f41d03add41f73808219d804529c77e39cccbb8747e88bd6d2381"
+    },
+    {
+      "path": "evidence/CDS_Executive_Scorecard.pptx",
+      "mode": "100644",
+      "bytes": 51369,
+      "sha256": "5f6b14042e4e8cc3659495259331fd63cab9f67e29a135c773bf873b02ef4320"
+    },
+    {
+      "path": "evidence/CDS_Executive_Scorecard_Preview.png",
+      "mode": "100644",
+      "bytes": 110511,
+      "sha256": "0f481cc3e825ed50c979eef1da1ae5cb4c601e80c68d3859175723e0cf4a725b"
+    },
+    {
+      "path": "evidence-navigation.js",
+      "mode": "100644",
+      "bytes": 938,
+      "sha256": "64f38e8ad6c2cba32e11e885410698b3c02da37c82007ec401f61fecbf4b7948"
+    },
+    {
+      "path": "examples.js",
+      "mode": "100644",
+      "bytes": 71095,
+      "sha256": "bf972831cdcea5a648adfed03559cb2cd90b8eed40e1696c8079eb309248b891"
+    },
+    {
+      "path": "flight-scorecard-preview.png",
+      "mode": "100644",
+      "bytes": 55292,
+      "sha256": "45c8df790256ded24e413fedc6bcfdeb7ae2aee4651e0fc22261637e9269361b"
+    },
+    {
+      "path": "index.html",
+      "mode": "100644",
+      "bytes": 48448,
+      "sha256": "69816d9ca0f541ad5bf10837b84c0d78df6f19b168f55198719bb1b7ff3e099d"
+    },
+    {
+      "path": "portfolio-cases.js",
+      "mode": "100644",
+      "bytes": 46430,
+      "sha256": "4ac8e17ba72a3391bc38e00afb4a6c980de1751bd27cbe09b9462dc3a22ed9dc"
+    },
+    {
+      "path": "portfolio-inputs.js",
+      "mode": "100644",
+      "bytes": 641338,
+      "sha256": "b7fae826e35ac5934b4a0c66ed81ec81c3c75b577b2796bc6ef1d7e7081a0b8d"
+    },
+    {
+      "path": "portfolio-links.js",
+      "mode": "100644",
+      "bytes": 1526,
+      "sha256": "968cc9df7c452e83f325df938375051a75f8d5e2726cad53aa6a693db395be0f"
+    },
+    {
+      "path": "portfolio-shell.css",
+      "mode": "100644",
+      "bytes": 5575,
+      "sha256": "a1eb374758e23bac0f4abf1ea0a987b5db851c8accea71212fdb33ac329d238e"
+    },
+    {
+      "path": "portfolio-ui.js",
+      "mode": "100644",
+      "bytes": 11126,
+      "sha256": "5a247a6c2dc2452db492ead93c466020c0c83a98bacc4fbcf089d48cefe5ffb5"
+    },
+    {
+      "path": "presentation-r1.css",
+      "mode": "100644",
+      "bytes": 4044,
+      "sha256": "b0f92c48f16fcd1371e07f6a83bb779fe8bfec31c65621ecf5a171dd8a2f86b8"
+    },
+    {
+      "path": "presentation-r1.js",
+      "mode": "100644",
+      "bytes": 2397,
+      "sha256": "031d017e4d554f9bdc096042ae00b0c3660fa45406347430f8fc0a5d8e1e02cd"
+    },
+    {
+      "path": "scorecard-core.js",
+      "mode": "100644",
+      "bytes": 11431,
+      "sha256": "aae044d49e692e328c7e1aa647439223d7e1971c0e4d84eaf248d64909105ae0"
+    },
+    {
+      "path": "scorecard-ui.js",
+      "mode": "100644",
+      "bytes": 18510,
+      "sha256": "7815e90fb10c3bfe2ed3ae15a4401a49a5a084f25a5011269b2529815e99b720"
+    },
+    {
+      "path": "scorecard.css",
+      "mode": "100644",
+      "bytes": 21305,
+      "sha256": "fee05be065c3ba7ff0a5de508371d8cd250b9fa7ea8a2c712266063f85a21946"
+    },
+    {
+      "path": "sps-r1.css",
+      "mode": "100644",
+      "bytes": 5468,
+      "sha256": "2609d9be171cb6d28dfacc60fb3e8f3bb7849203f8dbba71dda7801441733e51"
+    },
+    {
+      "path": "workbench.css",
+      "mode": "100644",
+      "bytes": 246,
+      "sha256": "b22e600b389358d0ebd6bbd8ced96880d89ba8bd11b3c5e54ece95d3bfc869b9"
+    }
+  ],
+  "preservation": {
+    "historical_v1_0_0_tag": "cd0ea75b11a418ded5cc7eeed5e49c13625e583a",
+    "historical_release_assets": "unchanged",
+    "offline_teaching_edition": "Original pinned public build must reproduce all existing download identities; no new edition.",
+    "analytical_execution": false,
+    "new_runtime_qualification": false,
+    "original_histories": "preserved",
+    "N1_N2": "LOW/deferred",
+    "PROT_RES_1": "HIGH/OPEN/inherited"
+  }
+}

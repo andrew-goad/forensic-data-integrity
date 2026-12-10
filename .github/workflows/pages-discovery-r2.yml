@@ -1,0 +1,70 @@
+name: Publish reviewed Forensic discovery R2
+run-name: Forensic discovery R2 — ${{ inputs.expected_commit }}
+on:
+  workflow_dispatch:
+    inputs:
+      expected_commit:
+        description: Exact reviewed main commit SHA
+        required: true
+        type: string
+permissions: {}
+concurrency:
+  group: forensic-scorecard-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7196045da8775406b1be224fbb4be03baf643bbe
+          path: baseline
+          persist-credentials: false
+      - name: Verify both exact public source revisions
+        env:
+          REVIEWED_COMMIT: ${{ inputs.expected_commit }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REVIEWED_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          test "$GITHUB_REF" = refs/heads/main
+          test "$GITHUB_SHA" = "$REVIEWED_COMMIT"
+          test "$(git -C candidate rev-parse HEAD)" = "$REVIEWED_COMMIT"
+          test "$(git -C baseline rev-parse HEAD)" = 7196045da8775406b1be224fbb4be03baf643bbe
+          test "$(git -C baseline rev-parse HEAD^{tree})" = 3d21941b48a70a708c09ebedbef368468bde1109
+          test "$(sha256sum baseline/publication/presentation-r2-overlay-manifest.json | cut -d' ' -f1)" = 216afcfe84def08afb1098e577fabf9e1cfec756bc9d40fce5d1cec70a701673
+      - name: Original approved kit and site build at pinned R3.2 source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 baseline/release/build_release.py --output "$RUNNER_TEMP/forensic-r32-build"
+          test "$(sha256sum "$RUNNER_TEMP/forensic-r32-build/downloads/Forensic_Scorecard_Kit.zip" | cut -d' ' -f1)" = d8ea95d3d9412b4731fc3dafe9a2e142f4d9d0d367218ab02e58a92800ee5394
+          python3 baseline/publication/apply_reviewed_overlay.py --site "$RUNNER_TEMP/forensic-r32-build/pages" --manifest-sha256 216afcfe84def08afb1098e577fabf9e1cfec756bc9d40fce5d1cec70a701673 --receipt "$RUNNER_TEMP/forensic-r32-receipt.json"
+      - name: Apply only the eleven verified discovery presentation bodies
+        env:
+          REVIEWED_COMMIT: ${{ inputs.expected_commit }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 candidate/publication/assemble_discovery_r2.py --baseline "$RUNNER_TEMP/forensic-r32-build/pages" --baseline-manifest baseline/publication/presentation-r2-overlay-manifest.json --overlay candidate/publication/discovery-r2-overlay --manifest candidate/publication/forensic-discovery-r2-manifest.json --manifest-sha256 95dc29e7ee68a784fef30f01a5d0ccd13376944f85ca97559202e9bc62ea89c8 --expected-commit "$REVIEWED_COMMIT" --repo-root candidate --output "$RUNNER_TEMP/forensic-discovery-pages" --receipt "$RUNNER_TEMP/forensic-discovery-receipt.json"
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: ${{ runner.temp }}/forensic-discovery-pages
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

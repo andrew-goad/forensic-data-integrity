@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<meta name="description" content="Get to know an unfamiliar dataset. Explore every field, investigate patterns and declared rules, and share JSON, Excel and PowerPoint reports.">
+<link rel="canonical" href="https://andrew-goad.github.io/forensic-data-integrity/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://andrew-goad.github.io/forensic-data-integrity/">
+<meta property="og:title" content="Forensic Data Integrity | Get to know your data">
+<meta name="twitter:title" content="Forensic Data Integrity | Get to know your data">
+<meta property="og:description" content="Get to know an unfamiliar dataset. Explore every field, investigate patterns and declared rules, and share JSON, Excel and PowerPoint reports.">
+<meta name="twitter:description" content="Get to know an unfamiliar dataset. Explore every field, investigate patterns and declared rules, and share JSON, Excel and PowerPoint reports.">
+<meta property="og:image" content="https://andrew-goad.github.io/forensic-data-integrity/evidence/CDS_Executive_Scorecard_Preview.png">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Actual retained executive scorecard for 1,408 synthetic CDS decisions; simulated score remains labeled.">
+<meta name="twitter:card" content="summary_large_image">
+<title>Forensic Data Integrity · Andrew R. Goad</title>
+<link rel="stylesheet" href="scorecard.css">
+<script src="scorecard-core.js" defer></script><script src="examples.js" defer></script>
+<script src="portfolio-cases.js" defer></script><script src="portfolio-inputs.js" defer></script>
+<script src="scorecard-ui.js" defer></script><script src="portfolio-ui.js" defer></script>
+<link rel="stylesheet" href="workbench.css">
+<link rel="stylesheet" href="portfolio-shell.css">
+<link rel="stylesheet" href="elevation.css">
+<script src="elevation.js" defer></script>
+<script src="portfolio-links.js" defer></script><link rel="stylesheet" href="sps-r1.css"><link rel="stylesheet" href="presentation-r1.css"><link rel="stylesheet" href="discovery-r1.css"></head><body class="portfolio-experience sps-present">
+<a class="skip" href="#main">Skip to content</a>
+<header class="portfolio-shell"><div class="portfolio-shell-inner"><div class="portfolio-shell-row"><a class="portfolio-home" href="https://andrew-goad.github.io/">Andrew R. Goad</a><a class="portfolio-title" href="index.html">Forensic Data Integrity</a><details id="menu"><summary>Resources</summary><nav aria-label="Project resources"><p class="resource-group">Documentation &amp; evidence</p><a href="#portfolio">Explore the example collection</a><a href="#method">Capabilities and interpretation</a><a href="https://github.com/andrew-goad/forensic-data-integrity/blob/main/docs/RUN_PROCEDURES.md">Python run guide</a><p class="resource-group">Downloads</p><a href="#reports">JSON, Excel and PowerPoint samples</a><a href="#python">Choose an offline kit</a><p class="resource-group">Qualifications &amp; provenance</p><a href="#assumptions">Limits and source context</a><a href="https://github.com/andrew-goad/forensic-data-integrity/blob/main/PUBLIC_DISCLOSURE_POLICY.md">Owned source and disclosure scope</a><a href="https://github.com/andrew-goad/forensic-data-integrity/releases/tag/v1.0.0">Historical v1.0.0 archive</a></nav></details></div><nav class="portfolio-tabs" aria-label="Project"><a data-parent="decision" href="#decision">Overview</a><a data-parent="method" href="#method">Capabilities</a><a data-parent="portfolio" href="#portfolio">Examples</a><a data-parent="run" href="#run">Use the toolkit</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="hero discovery-overview" id="decision"><div class="frame discovery-hero-grid">
+<div class="hero-copy"><p class="eyebrow">Forensic Data Integrity</p><h1>Get to know your data.</h1><p class="discovery-tagline">Let the data tell you about itself.</p>
+<p class="lede">I built Forensic Data Integrity to help you explore an unfamiliar dataset, investigate patterns and turn findings into useful reports. Start with a CSV in the browser, or use Python to configure checks and generate JSON, Excel and PowerPoint outputs.</p><p>Learn what one row represents and what each field records before deciding what to investigate. The toolkit reports findings; changing the source remains a separate decision.</p>
+<ul class="discovery-capability-list"><li><strong>Explore every field.</strong> See observed, missing and distinct counts, plus common values—even when a field has no alerts.</li><li><strong>Investigate patterns.</strong> Find missing or disguised values, concentration, little variation and inconsistent text lengths. Follow counts and example record numbers to the source.</li><li><strong>Apply declared rules.</strong> Use Python to configure required fields, single or composite keys, format patterns, missing-value conventions and thresholds.</li><li><strong>Share the findings.</strong> Save a complete field report as JSON. Use Python for a filterable Excel audit ledger and executive PowerPoint scorecard.</li></ul>
+<div class="hero-actions"><a class="button primary" href="#run">Explore a CSV</a><a class="button secondary" href="#reports">View report samples</a></div>
+<h2 class="discovery-proof-title">See what you can learn</h2><ul class="discovery-proof-list"><li><a href="collection/flights/evidence.html">Flights:</a> explore missing arrival delays alongside cancellation and diversion fields.</li><li><a href="index.html?forensic_case=cds#case-cds">Application decisions:</a> test the declared application-ID key with a controlled duplicate copy.</li><li><a href="index.html?forensic_case=mortgage#case-mortgage">Mortgage events:</a> explore duration and outcome values even when all seven fields score 100.</li></ul>
+</div><figure class="discovery-ledger-preview"><p class="eyebrow">Actual retained Excel output</p><figcaption>What is in each field?</figcaption><p>1,408 synthetic CDS decisions · Fields sheet excerpt</p><div class="table-scroll" tabindex="0" role="region" aria-label="Actual CDS ledger field counts"><table><thead><tr><th scope="col">Field</th><th scope="col">Observed</th><th scope="col">Missing</th><th scope="col">Distinct</th></tr></thead><tbody><tr><th scope="row">application_id</th><td>1,408</td><td>0</td><td>1,408</td></tr><tr><th scope="row">product_type</th><td>1,408</td><td>0</td><td>5</td></tr><tr><th scope="row">decision_outcome</th><td>1,408</td><td>0</td><td>4</td></tr><tr><th scope="row">simulated_offer_exposure_flag</th><td>1,408</td><td>0</td><td>2</td></tr><tr><th scope="row">approved_amount</th><td>992</td><td>416</td><td>282</td></tr></tbody></table></div><p class="hint">Counts reveal both patterns and useful variation. The blank offer amounts belong to manual reviews; a flag alone does not authorize a change.</p><a href="evidence/CDS_Audit_Ledger.xlsx" download>Open the actual Excel ledger</a></figure>
+</div></section>
+
+<section class="block discovery-capabilities" id="method"><div class="frame"><p class="eyebrow">Capabilities</p><h2>What the toolkit checks</h2>
+<div class="discovery-feature-grid"><article><h3>Learn what is in the file</h3><p>Inspect record and field counts, observed and missing entries, distinct values, and up to five common observed values with counts. Open any field, including one with no alerts.</p></article><article><h3>Investigate patterns</h3><p>Find empty or disguised values, concentrated values, little variation and inconsistent text lengths. Review affected counts, denominators and bounded one-based record examples.</p></article><article><h3>Define what the data must satisfy</h3><p>Python lets you configure required fields, single or composite business keys, missing key components, duplicate complete-key groups and full-match patterns. Choose missing-value conventions, thresholds and width-check fields.</p></article><article><h3>Examine dates in context</h3><p>Width checks can reveal inconsistent date-string lengths. Declared Python patterns check a required date format. The <a href="https://github.com/andrew-goad/forensic-data-integrity/blob/main/examples/portfolio/metro2/extract.py">Metro 2 procedure</a> checks its prior reporting month; the <a href="https://github.com/andrew-goad/forensic-data-integrity/blob/main/examples/portfolio/mortgage/reproduce.py">mortgage procedure</a> checks its fourth observed release. These source-specific checks are not universal chronology rules.</p></article><article><h3>Turn findings into review evidence</h3><p>Keep profile diagnostics, declared-rule results and case interpretation separate. JSON preserves the configured field report; Excel provides a filterable audit ledger; PowerPoint provides a single executive scorecard.</p></article><article><h3>Choose the appropriate workflow</h3><p>The browser profiles your CSV with default checks, explores fields and saves JSON. Use <a href="#python">Python</a> to configure your own keys, patterns, missing markers and thresholds, and to produce Excel and PowerPoint outputs. Recorded browser examples carry their own supplied contracts.</p></article></div>
+<h3>Four default profile diagnostics</h3><p>Every field starts at 100. Each triggered check subtracts its weight once. The file score averages all fields equally. The simulated score restores deductions for missingness and width; it is not an observed repair outcome or the percentage of records that are correct.</p><div class="check-list">
+<div><strong>30</strong><div><h3>Missing values</h3><p>More than 20% of all rows are empty or contain a recognized placeholder.</p></div></div>
+<div><strong>25</strong><div><h3>Inconsistent width</h3><p>More than 5% of observed strings fall outside the most common character length. Variable-width amounts and descriptions can be entirely valid.</p></div></div>
+<div><strong>20</strong><div><h3>Value concentration</h3><p>One exact value accounts for at least 99% of observed entries. A business rule can explain a common value.</p></div></div>
+<div><strong>25</strong><div><h3>Little variation</h3><p>There are zero or one distinct observed values. A fixed station code can be useful even when it never changes.</p></div></div>
+</div>
+<div class="discovery-interpretation"><h3>How to interpret a finding</h3><p><strong>Profile:</strong> What patterns appear in this field? <strong>Declared rules:</strong> Does this file satisfy the requirements you supplied? <strong>Source and purpose:</strong> Do the records and their context support the claim you want to make?</p><p>A common value, blank or unvarying field can be valid and useful. The internal concentration label <code>Dominant_Bias</code> is not a fairness assessment. Interpret the result with field definitions and original evidence before deciding whether source data should change.</p><a href="#assumptions">Read the limits and qualifications</a></div></div></section>
+
+<section class="block portfolio" id="portfolio" aria-labelledby="portfolio-heading"><div class="frame">
+<div class="portfolio-heading"><div><p class="eyebrow">Examples</p><h2 id="portfolio-heading">Explore what different datasets reveal.</h2><p>Use the same toolkit to explore missing observations, field variation, declared keys and records with no alerts.</p></div>
+<p class="section-description">Choose an example, inspect its saved findings, then explore the fields. Each case retains its own source definitions, population and qualifications.</p></div>
+<ul class="discovery-example-list"><li><span>First look</span><a href="#run">Original intake and short weather examples</a></li><li><span>Missing observations and configurable checks</span><a href="collection/flights/evidence.html">Flight profile</a></li><li><span>Declared business keys and reporting</span><a href="index.html?forensic_case=cds#case-cds">Application decisions and the duplicate control</a></li><li><span>Missing dates and companion context</span><a href="index.html?forensic_case=metro2#case-metro2">Metro 2 review sample</a></li><li><span>Missingness with a defined meaning</span><a href="index.html?forensic_case=football#case-football">Football no-return observations</a></li><li><span>Concentrated values and coverage</span><a href="index.html?forensic_case=baseball#case-baseball">Baseball challenge records</a></li><li><span>Fields without alerts</span><a href="index.html?forensic_case=mortgage#case-mortgage">Mortgage duration and event records</a></li><li><span>Companion evidence and a purpose check</span><a href="#repair-proof">Merchant financing and the rejected repair</a></li></ul>
+<div class="portfolio-controls"><label for="portfolio-select">Choose a scorecard</label><select id="portfolio-select" disabled><option>Loading scorecards…</option></select></div>
+<p id="portfolio-status" class="sr-only" role="status" aria-live="polite"></p>
+<div id="portfolio-report"></div>
+<noscript><p class="notice">Enable JavaScript to open the saved scorecards here, or open the case studies in the downloaded Python kit.</p></noscript>
+</div></section>
+
+<section class="block cases" id="cases"><div class="frame">
+<p class="eyebrow">Public observations</p><h2>Missing values can describe an outcome.</h2>
+<p class="f1-support-link"><a href="#public-story">How did a better score invent 475 on-time arrivals?</a> The retained flight example tests the same judgment on a different source.</p>
+<div class="case-grid">
+<article class="case-card public-study" id="public-story" hidden></article>
+<article class="case-card" id="weather"><p class="eyebrow">Weather observations · public data</p><h3>Would you count a trace as rain?</h3>
+<p>In October 2024 Central Park recorded <strong>one day of measurable precipitation</strong>. The answer becomes <strong>three days</strong> if a trace counts. Both answers need the same 31 daily records.</p>
+<dl class="comparison"><div><dt>Zero with no trace</dt><dd>28 days</dd></div><div><dt>Zero with a trace flag</dt><dd>2 days</dd></div><div><dt>Measurable precipitation</dt><dd>1 day</dd></div></dl>
+<p><strong>What to investigate.</strong> An empty measurement flag is normal on 29 days. Filling those blanks or dropping every zero would change the interpretation. Read the observation and its companion flag together.</p>
+<div class="buttons"><button class="secondary" type="button" data-case="central_park">Score the weather file</button><a href="https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt">NOAA field guide</a></div></article>
+</div>
+<details class="research-note"><summary>Another dataset to investigate · FDA food recalls</summary><p>How many recalls would you put in a January 2024 headline? FDA’s reporting file contains 114 distinct product recall numbers grouped into 38 events. One event covered 32 product records. Keeping one row per event would drop 76 product recall numbers.</p><p>The offline kit includes the three-column extract and the recount in <code>examples/research/food_recalls</code>. <a href="https://open.fda.gov/apis/food/enforcement/">FDA source and definitions</a></p></details>
+</div></section>
+
+<section class="block discovery-merchant-intro" id="msbf-purpose-example"><div class="frame"><p class="eyebrow">Advanced example · Companion evidence and purpose checks</p><h2>A perfect profile can still support a false claim.</h2><p>The merchant example demonstrates why a proposed repair needs its own source and purpose checks. The retained original records, controlled copy and calculations below are unchanged.</p><figure class="flight-figure f1-decision-figure" aria-labelledby="payoff-title">
+<div class="figure-strap"><span>Deliberate bad copy</span><span>Recorded synthetic evidence</span></div>
+<figcaption id="payoff-title">A score of 100. A rejected payoff claim.</figcaption>
+<p>The same 3,337 recorded merchant rows: all have Baseline financing; 2,332 have no Stress financing. Zero balance must be interpreted with its financing context.</p>
+<table class="f1-proof-table"><caption class="sr-only">The same recorded 3,337 merchant rows before and after the deliberate zero-fill</caption><thead><tr><th>Evidence</th><th>Original</th><th>Deliberate bad copy</th></tr></thead><tbody><tr><th scope="row">Generic profile score (/100)</th><td>88</td><td>100</td></tr><tr><th scope="row">Declared key / format contract</th><td>Passed</td><td>Passed</td></tr><tr><th scope="row">Apparent payoffs if every observed zero balance is counted</th><td>962</td><td>3,294</td></tr><tr><th scope="row">Purpose check: positive financing and governed booking count</th><td>Passed</td><td class="f1-rejected">Rejected</td></tr><tr class="supported-payoffs"><th scope="row">Supported Stress payoffs</th><td>962</td><td>962</td></tr></tbody></table>
+<p class="f1-source-note">An intentional failure in a copy, not corruption found in the original study. The source is unchanged.</p>
+<p class="r1-consequence"><strong>2,332 apparent payoffs are invalid additions.</strong> Do not approve the zero-fill repair or use an unqualified zero-balance count. Count positive financing with an observed zero day-120 receivable and reconcile to governed bookings: 962 supported Stress payoffs among 1,005 bookings.</p></figure></div><div class="frame investigation-scope" aria-label="Population and observation"><p><strong>3,337</strong> merchant rows funded in either scenario</p><p><strong>1,005</strong> Stress bookings</p><p><strong>2,332</strong> records with no Stress financing</p><p><strong>Day 120</strong> receivable observation</p></div><p class="frame r1-scope">25,000 synthetic applicants; 3,337 distinct rows funded under either scenario. Intentional bad copy, not observed production corruption or actual financial losses. The original source is unchanged. The generic workbench does not automatically perform this business-specific validation.</p></section>
+
+<section class="block f1-proof" id="repair-proof" aria-labelledby="repair-proof-title"><div class="frame">
+<div class="section-head"><div><p class="eyebrow">From an attractive score to a rejected claim</p><h2 id="repair-proof-title">Why the zero-fill repair fails.</h2></div><p class="section-description">Both blank Stress fields were filled on 2,332 merchants without Stress financing; all 3,337 rows have Baseline financing. The recorded bad copy has a profile score of 100 with no profile flags and a declared key/format contract status of Passed. Positive financing and governed counts reject the whole copy for the payoff claim.</p></div>
+<div class="record-investigation" id="record-investigation">
+<div class="record-controls"><label for="proof-record">Inspect a recorded merchant<select id="proof-record"><option value="M000006">M000006 · no Stress booking</option><option value="M005143">M005143 · funded, still owes $64.47</option></select></label><fieldset><legend>View the specimen</legend><label><input type="radio" name="proof-copy" value="original" checked> Original</label><label><input type="radio" name="proof-copy" value="bad"> Deliberate bad copy</label></fieldset></div>
+<p class="hint">This view selects two recorded rows and the documented zero-fill transformation. It changes no uploaded file and runs no financing simulation.</p>
+<div id="record-lens" role="region" aria-label="Selected record and purpose check" aria-live="polite"><p>Enable JavaScript to switch the selected record, or read the complete paired evidence below.</p></div>
+<p id="record-lens-error" class="notice" role="alert" hidden></p>
+</div>
+<details class="saved-details paired-records"><summary>Compare both records side by side</summary><table class="frequency-table f1-record-table"><caption>Exact source records and the deliberately altered copy · USD</caption><thead><tr><th scope="col">Record / merchant</th><th scope="col">Original Stress principal / receivable</th><th scope="col">Bad copy principal / receivable</th><th scope="col">What the source means</th></tr></thead><tbody><tr><th scope="row">1 · M000006</th><td>Blank / Blank</td><td>0.00 / 0.00</td><td>No Stress booking. The new zero balance is not a payoff.</td></tr><tr><th scope="row">668 · M005143</th><td>2,500.00 / 64.47</td><td>2,500.00 / 64.47</td><td>Funded; still owes $64.47. The bad repair leaves it unchanged.</td></tr></tbody></table>
+<p class="hint">Record numbers start at 1 after the header. The selected source fields are <code>recession_energy_principal_usd</code> and <code>recession_energy_day120_receivable_usd</code>.</p>
+</details>
+<div class="meaning-steps"><article><p class="step-number">01 · Profile</p><h3>Are the fields unusual?</h3><p>Missingness disappears in the copy. Its score reaches 100. That score describes configured patterns.</p></article><article><p class="step-number">02 · Declared contract</p><h3>Do the specified rules pass?</h3><p>The key stays unique and 0.00 has two decimal places. Positivity is not in this limited contract.</p></article><article><p class="step-number">03 · Business purpose</p><h3>Was the merchant financed?</h3><p>A payoff requires positive financing. The new zero principals fail, and the count exceeds 1,005 governed bookings.</p></article></div>
+<details class="saved-details f1-proof-details" id="rejecting-check"><summary>Field rules and the control that rejects the copy</summary>
+<table class="frequency-table f1-control-table"><caption>Independent checks answer different questions</caption><thead><tr><th scope="col">Check and applicable rule</th><th scope="col">Original</th><th scope="col">Deliberate bad copy</th></tr></thead><tbody><tr><th scope="row">Profile: more than 20% missing loses 30 points in each affected field</th><td>Two Stress fields each have 2,332 / 3,337 missing. Overall 88.</td><td>No missing values. No other pattern crosses its configured threshold. Overall 100.</td></tr><tr><th scope="row">Declared contract: required unique merchant key; observed amounts have two decimal places</th><td>Passed. Monetary fields are nullable.</td><td>Passed. The text 0.00 matches the amount pattern; positivity is not a rule in this contract.</td></tr><tr><th scope="row">Companion fields must be present or absent together</th><td>Passed.</td><td>Passed. A paired-null check alone would miss this repair.</td></tr><tr><th scope="row">An observed financed principal must be positive</th><td>All 1,005 observed Stress principals are positive.</td><td>Rejected: 2,332 newly populated principals are zero.</td></tr><tr><th scope="row">Populated funding / balance pairs must match the governed booking count</th><td>1,005 pairs = 1,005 authorized bookings.</td><td>Rejected: 3,337 pairs ≠ 1,005 authorized bookings.</td></tr><tr><th scope="row">Payoff requires positive principal and an observed zero balance</th><td>962 qualifying payoffs.</td><td>Still 962 qualifying payoffs. Counting all 3,294 zero balances would invent 2,332.</td></tr></tbody></table>
+<p>These results were computed using the unchanged browser scoring core under Node and a separate Python standard-library source check. They are not a fresh lending-engine run. <a href="collection/msbf/negative_control_proof.json">Inspect exact results and source hashes</a> · <a href="collection/msbf/contract.json">Read the limited contract</a> · <a href="collection/msbf/cohort_counts.csv">Read governed counts</a>.</p>
+<h3>Why the perfect profile misses this copy</h3><p>The bad-copy Stress receivable has 3,294 zero balances among 3,337 observed entries: 98.7114%. The concentration rule triggers at an inclusive ≥99%, requiring at least 3,304 zeros—ten more. Stress principal zeros are 2,332/3,337 (69.88%). In the original observed Stress population, 962/1,005 balances are zero (95.72%). No concentration flag is triggered in the recorded bad copy; that does not validate its payoff claim.</p></details>
+<div class="conclusion"><h3>Keep the 962 supported payoffs. Reject the invented 2,332.</h3><p>The funded-union file is not the Stress booking population. First establish which records could carry an outcome; then interpret the observed balance. A count of 3,294 zero balances does not establish 3,294 payoffs.</p><div class="buttons"><a class="button primary" href="#run">Profile your own CSV</a><a href="collection/msbf/evidence.html#denominators">Investigate the original population comparison</a><a href="#reproduce">Reproduce the rejecting check</a></div><p>The browser profiles fields using default checks on your own CSV; it does not run the MSBF financing eligibility or governed-population check. Saved examples apply their own declared rules. Configure required fields, keys and patterns with the local Python kit.</p></div>
+</div></section>
+
+<section class="block f1-trace" id="reproduce" aria-labelledby="reproduce-title"><div class="frame">
+<div class="section-head"><div><p class="eyebrow">Source, meaning and reproducibility</p><h2 id="reproduce-title">Reproduce the evidence, not the financing engine.</h2></div><p class="section-description">The complete owned implementation, tests and run procedures are available. Both checks below construct the bad copy only in memory. Neither runs the financing simulation or rewrites its records.</p></div>
+<div class="run-box f1-negative-run"><h3>Two implementations, one deliberate negative control</h3><pre><code>python -B examples/portfolio/msbf/negative_control.py
+node examples/portfolio/msbf/verify_negative_control.js</code></pre><p>Python uses only its standard library to verify the recorded source and purpose checks. Node executes the unchanged browser scoring core on the original and bad byte sequences. Expect <strong>88 / Passed</strong> versus <strong>100 / Passed</strong> for profile and declared contract, but <strong>Passed</strong> versus <strong>Rejected</strong> for purpose. Both commands must identify the same altered-byte hash and 2,332 changed records.</p><p><a href="collection/msbf/negative_control.py">Python purpose-check source</a> · <a href="collection/msbf/verify_negative_control.js">Browser-core execution source</a> · <a href="collection/msbf/negative_control_proof.json">Computed outputs and exact source hashes</a>. Run from the complete kit or checkout. These commands check the retained specimen and its deliberate copy.</p></div>
+<ol class="f1-trace-steps"><li><h3>Fix the record grain.</h3><p>The <a href="collection/msbf/input.csv" download>input CSV</a> has <strong>3,337 unique merchant rows and five fields</strong>. It is the union funded in either scenario, drawn from a study of 25,000 applicants. The remaining 21,663 applicants are outside this file.</p></li><li><h3>Separate a field rule from its meaning.</h3><p>The <a href="collection/msbf/contract.json" download>contract</a> requires a unique merchant key and checks the form of observed monetary values. It does not certify that a denominator is appropriate. Pair each scenario’s principal with its day-120 receivable before counting payoffs.</p></li><li><h3>Recount the eligible records.</h3><p>The <a href="https://github.com/andrew-goad/forensic-data-integrity/blob/ab3d4f9b9fcc40feb3e30feeacf45d0e3b87edcf/examples/portfolio/msbf/reproduce.py">retained reproduction source</a> checks hashes, funding/receivable consistency, governed totals and matched outcomes. <strong>960</strong> paid off in both scenarios, <strong>9</strong> only in Baseline, <strong>2</strong> only in Stress, and <strong>34</strong> in neither.</p></li></ol>
+<div class="f1-trace-grid"><div class="run-box"><h3>Reproduce this recorded result</h3><p>From the extracted teaching kit or repository root, run this Python 3.12 standard-library recount:</p><pre><code>python -B examples/portfolio/msbf/reproduce.py</code></pre><p>The result must report 3,337 funded-union records, 2,332 missing Stress pairs, 1,005 jointly funded merchants and paired payoffs of 969 and 962. It verifies saved source bytes and counts; it creates no new financing campaign.</p><p><a href="https://github.com/andrew-goad/forensic-data-integrity/blob/ab3d4f9b9fcc40feb3e30feeacf45d0e3b87edcf/examples/portfolio/msbf/README.md">Source revision and exact input hashes</a> · <a href="collection/msbf/evidence.html#trace">Read the field-by-field trace</a></p></div><div class="run-box"><h3>Then test what the score cannot promise.</h3><p>Three fields score 100 and two score 70, giving <strong>88.00 / 100</strong>. The contract passes. Neither result authorizes filling the expected blanks.</p><p>The <a href="https://github.com/andrew-goad/forensic-data-integrity/blob/ab3d4f9b9fcc40feb3e30feeacf45d0e3b87edcf/src/forensic_diagnostic_engine.py">owned Python implementation</a> keeps profile scores and contract findings separate. Its <a href="https://github.com/andrew-goad/forensic-data-integrity/blob/ab3d4f9b9fcc40feb3e30feeacf45d0e3b87edcf/tests/test_engine.py">test source</a> includes exact thresholds, declared missing markers, duplicate keys, same-width format errors and output identity.</p><p>For a controlled counterexample, select the <a href="#credit">CDS scorecard</a>, choose “Explore these records,” then try its duplicate-offer control. The copied offer changes the business-key finding while the contracted profile remains 94.00.</p></div></div>
+<p class="f1-trace-limit">Forensic work asks whether the fields and population support the intended claim. After rejecting the bad repair, the <a href="collection/msbf/evidence.html#denominators">original denominator comparison</a> still requires a choice: full funded portfolios or matched merchant identities. Matching IDs does not make financing exposures identical or estimate the causal effect of stress.</p>
+<div class="discovery-case-method"><p><strong>Intake and grain → field profile → declared contract → business purpose and evidence → decision and review.</strong> Profile checks identify patterns; declared required-field, key and format checks test only their configured rules; this MSBF purpose check adds financing eligibility and governed population.</p><p>The bad-copy Stress receivable has 3,294 zero balances among 3,337 observed entries: 98.7114%. The concentration rule triggers at an inclusive ≥99%, requiring at least 3,304 zeros—ten more. Stress principal zeros are 2,332/3,337 (69.88%). In the original observed Stress population, 962/1,005 balances are zero (95.72%). No concentration flag is triggered in the recorded bad copy; that does not validate its payoff claim.</p><p><a href="#rejecting-check">Inspect the rejecting check</a> · <a href="#reproduce">Reproduce the evidence</a></p></div></div></section>
+
+<section class="block workbench" id="run" aria-labelledby="run-title"><div class="frame">
+<div class="section-head"><div><p class="eyebrow">Local workbench</p><h2 id="run-title">Start with a CSV in the browser.</h2></div><p class="section-description">Open or paste a local CSV, inspect every field and explore the profile findings. Save the complete field report as JSON. Your own CSV uses default checks; use Python for custom keys, patterns, missing-value conventions and thresholds. No input is uploaded or stored by this page. Reload clears own input; public worked-example selections can be restored from the URL.</p></div>
+<noscript><p class="notice">Enable JavaScript for the browser scorecard, or use the <a href="#python">local Python kit</a>.</p></noscript>
+<div class="input-panel">
+<div class="upload-area"><h3>Choose a CSV</h3><p>Use a comma-delimited UTF-8 file with one header row. Leading zeroes stay intact.</p><div class="buttons"><label class="button primary file-label" for="file">Choose file<input id="file" type="file" accept=".csv,text/csv"></label><button type="button" id="paste-open" aria-expanded="false" aria-controls="paste-panel" class="secondary">Paste CSV</button><details class="missing-guide"><summary>Which values count as missing?</summary>
+<p>Empty cells count as missing. The default also treats <code>.</code>, <code>???</code>, <code>N/A</code>, <code>NA</code>, <code>NaN</code>, <code>None</code>, <code>null</code> and <code>undefined</code> as missing. The check ignores case and surrounding spaces when comparing text.</p>
+<p>If <code>NA</code> means North America in your file, it is a valid region. The browser uses the listed defaults for your CSV. To customize them in the Python kit, set <code>null_tokens</code> in your contract to the placeholders your source uses. That list replaces the defaults for the whole file. Empty cells still count as missing.</p>
+<p>In a four-row file with distinct IDs and regions <code>NA, EU, AP, NA</code>, the default score was 85. Counting <code>NA</code> as a region raised it to 100 with the same four rows.</p></details></div><p class="hint">Default profile checks the width of every field. Up to 2 MiB, 25,000 rows, 200 fields and 500,000 cells.</p></div>
+<form id="sample-form" class="sample-area"><label for="sample">Or use a worked example</label><select id="sample"><option value="original">Original intake demo · 100 rows</option><option value="central_park">Central Park weather · 31 days</option><option value="cds_offers">CDS offers · 1,408 applications</option></select><button type="submit" class="secondary">Run example</button><p class="hint">Each example carries its own field rules. The credit example also tests for duplicate application IDs.</p></form>
+<div id="paste-panel" hidden><label for="paste-text">CSV text, including column names</label><textarea rows="5" id="paste-text" spellcheck="false" placeholder="account_id,status,amount"></textarea><div class="buttons"><button id="paste-run" type="button" class="primary">Score pasted CSV</button><button id="paste-cancel" type="button" class="secondary">Cancel</button></div></div>
+</div>
+<div class="workbench-feedback"><p id="run-status" role="status" aria-live="polite"></p><p id="run-error" role="alert" hidden></p><button type="button" id="clear" class="text-button" hidden>Clear input and result</button></div>
+<div id="results" hidden tabindex="-1" aria-labelledby="results-title">
+<div class="result-title"><div><p class="eyebrow">File profile</p><h3 id="results-title"></h3></div><button type="button" id="save" class="secondary">Save result JSON</button></div>
+<section class="discovery" aria-labelledby="discovery-title"><h4 id="discovery-title">Get to know this file</h4><p id="grain-note"></p><dl id="file-profile"></dl></section>
+<div class="metrics"><div><span>Generic profile score</span><strong id="metric-score"></strong></div><div><span>Hypothetical score if those flags clear</span><strong id="metric-potential"></strong></div><div><span>Fields with pattern flags</span><strong id="metric-fields"></strong></div></div>
+<p id="result-interpretation"></p><p class="score-limit">A hypothetical higher score is not a repair recommendation. The profile does not establish that a value is accurate, a population is eligible, or a business claim is valid.</p>
+<div id="contract-result"></div>
+<div id="trial-panel" class="trial" hidden><div><strong>Would the score catch a copied offer?</strong><p id="trial-note"></p></div><button type="button" class="secondary" id="trial-toggle"></button></div>
+<div class="result-controls"><label for="show-fields">Fields to inspect</label><select id="show-fields"><option value="all">All fields</option><option value="flagged">Flagged fields only</option></select></div>
+<p class="inspection-hint">Open any field to see how many values it contains. Choose “Show most frequent values” to display up to five exact values in this tab. The saved scorecard omits those values.</p>
+<div id="field-results"></div>
+</div></div></section>
+
+<section class="block discovery-reports" id="reports"><div class="frame"><p class="eyebrow">Actual retained outputs</p><h2>Take the findings into review</h2><p>These JSON, Excel and PowerPoint samples describe the same retained 1,408-record synthetic CDS sample. They are existing outputs, not newly generated analytical results.</p>
+<div class="discovery-report-grid"><article><h3>JSON: the complete field report</h3><p>Retain counts, settings, every configured field and available source identity. Record examples are bounded at ten per finding; the report is not an export of every affected source row.</p><a href="collection/cds/scorecard.json" download>Download the actual JSON report</a><details><summary>Inspect the retained JSON</summary><pre><code>{
+  &quot;schema_version&quot;: 1,
+  &quot;input_kind&quot;: &quot;csv&quot;,
+  &quot;input_sha256&quot;: &quot;a53a8cfce362fc7d533af38826d402f681f83dcdf819972a48326e28fd6e9357&quot;,
+  &quot;contract_sha256&quot;: &quot;241ca9dd5618b0f111e774cf9c77d6a9aaa42259a030599f0d3a564fad8e9440&quot;,
+  &quot;rows&quot;: 1408,
+  &quot;field_count&quot;: 5,
+  &quot;score_pct&quot;: 94.0,
+  &quot;potential_pct&quot;: 100.0,
+  &quot;contract_status&quot;: &quot;Passed&quot;,
+  &quot;contract_findings&quot;: [],
+  &quot;columns&quot;: [
+    {
+      &quot;field&quot;: &quot;application_id&quot;,
+      &quot;observed&quot;: 1408,
+      &quot;missing&quot;: 0,
+      &quot;physical_missing&quot;: 0,
+      &quot;placeholder_missing&quot;: 0,
+      &quot;distinct&quot;: 1408,
+      &quot;score_pct&quot;: 100,
+      &quot;alerts&quot;: []
+    },
+    {
+      &quot;field&quot;: &quot;product_type&quot;,
+      &quot;observed&quot;: 1408,
+      &quot;missing&quot;: 0,
+      &quot;physical_missing&quot;: 0,
+      &quot;placeholder_missing&quot;: 0,
+      &quot;distinct&quot;: 5,
+      &quot;score_pct&quot;: 100,
+      &quot;alerts&quot;: []
+    },
+    {
+      &quot;field&quot;: &quot;decision_outcome&quot;,
+      &quot;observed&quot;: 1408,
+      &quot;missing&quot;: 0,
+      &quot;physical_missing&quot;: 0,
+      &quot;placeholder_missing&quot;: 0,
+      &quot;distinct&quot;: 4,
+      &quot;score_pct&quot;: 100,
+      &quot;alerts&quot;: []
+    },
+    {
+      &quot;field&quot;: &quot;simulated_offer_exposure_flag&quot;,
+      &quot;observed&quot;: 1408,
+      &quot;missing&quot;: 0,
+      &quot;physical_missing&quot;: 0,
+      &quot;placeholder_missing&quot;: 0,
+      &quot;distinct&quot;: 2,
+      &quot;score_pct&quot;: 100,
+      &quot;alerts&quot;: []
+    },
+    {
+      &quot;field&quot;: &quot;approved_amount&quot;,
+      &quot;observed&quot;: 992,
+      &quot;missing&quot;: 416,
+      &quot;physical_missing&quot;: 416,
+      &quot;placeholder_missing&quot;: 0,
+      &quot;distinct&quot;: 282,
+      &quot;score_pct&quot;: 70,
+      &quot;alerts&quot;: [
+        {
+          &quot;rule&quot;: &quot;Density&quot;,
+          &quot;count&quot;: 416,
+          &quot;denominator&quot;: 1408,
+          &quot;record_numbers&quot;: [
+            993,
+            994,
+            995,
+            996,
+            997,
+            998,
+            999,
+            1000,
+            1001,
+            1002
+          ],
+          &quot;note&quot;: &quot;Missing cells exceed the density threshold. Check source coverage and sentinel definitions.&quot;
+        }
+      ]
+    }
+  ],
+  &quot;policy&quot;: {
+    &quot;null_threshold&quot;: 0.2,
+    &quot;format_deviation_limit&quot;: 0.05,
+    &quot;bias_threshold&quot;: 0.99,
+    &quot;weights&quot;: {
+      &quot;Density&quot;: 0.3,
+      &quot;Format_Inconsistency&quot;: 0.25,
+      &quot;Dominant_Bias&quot;: 0.2,
+      &quot;Zero_Variance&quot;: 0.25
+    },
+    &quot;contract&quot;: {
+      &quot;required&quot;: [
+        &quot;application_id&quot;,
+        &quot;product_type&quot;,
+        &quot;decision_outcome&quot;,
+        &quot;simulated_offer_exposure_flag&quot;
+      ],
+      &quot;key&quot;: [
+        &quot;application_id&quot;
+      ],
+      &quot;patterns&quot;: {
+        &quot;application_id&quot;: &quot;APP-[0-9]{8}&quot;,
+        &quot;decision_outcome&quot;: &quot;APPROVE|COUNTEROFFER|MANUAL_REVIEW|DECLINE&quot;,
+        &quot;simulated_offer_exposure_flag&quot;: &quot;true|false&quot;
+      },
+      &quot;format_fields&quot;: [
+        &quot;application_id&quot;
+      ]
+    },
+    &quot;null_tokens&quot;: [
+      &quot;&quot;,
+      &quot;.&quot;,
+      &quot;???&quot;,
+      &quot;n/a&quot;,
+      &quot;na&quot;,
+      &quot;nan&quot;,
+      &quot;none&quot;,
+      &quot;null&quot;,
+      &quot;undefined&quot;
+    ],
+    &quot;sample_limit&quot;: 10
+  }
+}</code></pre></details></article><article><h3>Excel: a filterable audit ledger</h3><p>The workbook has four sheets: <strong>Fields, Run, Findings and Contract</strong>, with frozen headers and filters. The retained finding identifies 416 missing <code>approved_amount</code> values among 1,408 records; the original case explains their manual-review status.</p><div class="discovery-finding-excerpt"><strong>Actual Findings excerpt</strong><p>Rule: Density · Count: 416 · Denominator: 1,408<br>Example record numbers: 993, 994, 995, 996, 997, 998, 999, 1000, 1001, 1002.</p></div><a href="evidence/CDS_Audit_Ledger.xlsx" download>Download the actual Excel ledger</a></article></div>
+<figure class="discovery-slide-preview"><figcaption><strong>PowerPoint: one executive scorecard</strong></figcaption><p>Scope, profile score, declared-rule status and field comparison appear on one slide. The existing “Simulated score” label describes potential after selected deductions clear; it is not a measured repair result.</p><a href="evidence/CDS_Executive_Scorecard_Preview.png"><img src="evidence/CDS_Executive_Scorecard_Preview.png" width="1440" height="1080" loading="lazy" alt="Retained Forensic scorecard for 1,408 data records and five fields. Intake score 94.0 percent, owner contract Passed; simulated score 100.0 percent if density and width deductions clear. The slide says to check source records and agreed field definitions before acting."></a><p class="hint">The report's intake percentage summarizes configured diagnostic deductions. It does not measure the percentage of correct records. Open the preview for full size.</p><a class="button secondary" href="evidence/CDS_Executive_Scorecard.pptx" download>Download the actual PowerPoint scorecard</a></figure>
+</div></section>
+
+<section class="block" id="python"><div class="frame python"><div><p class="eyebrow">Local Python workflow</p><h2>Configure Python checks and generate reports.</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Browser and local Python capabilities"><table><caption>Choose the workflow that supports the question.</caption><thead><tr><th scope="col">Browser workbench</th><th scope="col">Local Python kit</th></tr></thead><tbody><tr><td>Profile your own CSV with the displayed default checks; inspect the supplied examples with their declared rules.</td><td>Configure required fields, keys, patterns, widths and missing markers for your own source.</td></tr><tr><td>Inspect exact counts and bounded examples in this tab, within the stated input limits.</td><td>Use the documented local workflow, retained source, tests and run procedures to reproduce the checks.</td></tr><tr><td>Save the current scorecard as JSON, without the displayed raw cell values.</td><td>Create JSON results, an Excel diagnostic ledger and a PowerPoint executive scorecard.</td></tr></tbody></table></div><p>The recorded MSBF purpose checks in the teaching kit use retained outputs. Neither workflow supplies or runs the protected financing implementation.</p><p>Download the teaching kit for the offline browser workbench, public Python implementation, configurable checks, worked datasets, sample reports, tests and run procedures. Extract the whole kit and open START_HERE.md; the offline browser starts at site/index.html. The frozen teaching kit retains its earlier presentation. This live discovery presentation does not rebuild or replace that download.</p><div class="buttons"><a class="button primary" data-kit href="downloads/Forensic_Scorecard_Teaching_Kit.zip" download>Download the frozen teaching kit</a><a href="downloads/Forensic_Teaching_Kit_SHA256.txt">Teaching kit checksum (SHA-256)</a><a href="https://github.com/andrew-goad/forensic-data-integrity">GitHub repository</a></div>
+<p class="hint">Teaching kit: 586,247 bytes. Verify its named SHA-256 file. <a href="https://github.com/andrew-goad/forensic-data-integrity/releases/tag/v1.0.0">Historical v1.0.0 kit: 474,187 bytes, with its separate checksum</a>. The original tag and attachments remain unchanged.</p>
+<p><a href="https://github.com/andrew-goad/forensic-data-integrity/blob/main/docs/RUN_PROCEDURES.md">Read the Python run guide</a> · <a href="#reports">View the retained report samples</a></p><p>Ordinary report generation requires the documented Python dependencies, not desktop Excel or PowerPoint. Python loads the input into memory. Node is used for specified verification procedures, not ordinary report generation. Use a fresh output folder.</p></div>
+<div class="run-box"><h3>Run from the extracted kit</h3><p>Open PowerShell in the kit’s root folder. Create a virtual environment, install the dependencies, then point the audit at your CSV and a new output folder.</p><pre><code>py -3 -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python src/forensic_diagnostic_engine.py --input data.csv --output audit-output</code></pre>
+<p class="hint">On macOS or Linux use <code>python3 -m venv .venv</code> and <code>.venv/bin/python</code>. Read the included run procedures for input formats, contracts and interpretation.</p></div></div></section>
+
+<section class="block" id="assumptions" aria-labelledby="assumptions-title"><div class="frame">
+<div class="section-head"><div><p class="eyebrow">Assumptions and next steps</p><h2 id="assumptions-title">A passing check is not release authority.</h2></div><p class="section-description">A new file needs its own grain, field definitions and declared rules. Case-specific checks rely on their recorded source context; generic profiling does not establish semantic correctness, chronology or permission to change a source.</p></div>
+<table class="frequency-table f1-control-table"><caption>What the evidence supports, and what to check next</caption><thead><tr><th scope="col">Evidence</th><th scope="col">Its limit</th><th scope="col">Next decision</th></tr></thead><tbody><tr><th scope="row">A profile summarizes configured patterns.</th><td>A score of 100 can coexist with invented business outcomes. Scores from different field contracts are not a ranking of data quality.</td><td>Read the flagged and unflagged fields with their source definitions before proposing a repair.</td></tr><tr><th scope="row">A declared contract checks named requirements.</th><td>A two-decimal pattern does not prove positive financing, correct units or eligibility for a payoff count.</td><td>Add the relationship and population controls required by the actual claim; test them on a deliberate failure.</td></tr><tr><th scope="row">The merchant proof uses retained synthetic output.</th><td>It demonstrates this source's field meaning and count reconciliation. Matching merchant identities does not equalize exposure or establish a causal effect of stress.</td><td>Choose the full or matched population to answer the stated question, and report its numerator, denominator, date and scenario together.</td></tr><tr><th scope="row">A source hash fixes the bytes used.</th><td>Identity alone does not establish whether the source is complete or fit for another decision.</td><td>Confirm the record grain, reconcile to the governing population and retain the source owner's interpretation with the result.</td></tr></tbody></table>
+<p>To apply the method, start with <a href="#run">your own CSV</a>, inspect the fields, then use the <a href="#python">owned source and run procedures</a> to declare its contract. Preserve the original, test an intentionally bad copy, and keep the result separate from permission to change source data.</p>
+</div></section>
+</main><footer class="frame footer"><a href="#main">Back to top</a><a href="https://andrew-goad.github.io/">Return to all six projects</a><span>Andrew Goad · Forensic data integrity</span><a href="https://andrew-goad.github.io/">All six portfolios</a><a href="https://github.com/andrew-goad/forensic-data-integrity/blob/main/AI_COLLABORATION.md">Selected AI collaboration excerpts</a></footer>
+<script defer src="presentation-r1.js"></script></body></html>
