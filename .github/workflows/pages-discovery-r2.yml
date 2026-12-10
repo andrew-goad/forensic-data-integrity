@@ -52,7 +52,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 candidate/publication/assemble_discovery_r2.py --baseline "$RUNNER_TEMP/forensic-r32-build/pages" --baseline-manifest baseline/publication/presentation-r2-overlay-manifest.json --overlay candidate/publication/discovery-r2-overlay --manifest candidate/publication/forensic-discovery-r2-manifest.json --manifest-sha256 74cd1913407ddeabfb177b2f1feeda1f0e3bf6e3c7d6c137d3ab50df17c0ac16 --expected-commit "$REVIEWED_COMMIT" --repo-root candidate --output "$RUNNER_TEMP/forensic-discovery-pages" --receipt "$RUNNER_TEMP/forensic-discovery-receipt.json"
+          python3 candidate/publication/assemble_discovery_r2.py --baseline "$RUNNER_TEMP/forensic-r32-build/pages" --baseline-manifest baseline/publication/presentation-r2-overlay-manifest.json --overlay candidate/publication/discovery-r2-overlay --manifest candidate/publication/forensic-discovery-r2-manifest.json --manifest-sha256 c67115d06185decea01eeeda560b5ba507f2d727089e2674dbc9a1bb2ea9d872 --expected-commit "$REVIEWED_COMMIT" --repo-root candidate --output "$RUNNER_TEMP/forensic-discovery-pages" --receipt "$RUNNER_TEMP/forensic-discovery-receipt.json"
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
           path: ${{ runner.temp }}/forensic-discovery-pages

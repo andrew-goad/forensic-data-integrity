@@ -2,7 +2,7 @@
   "schema": "forensic-discovery-presentation-r2-source-only",
   "baseline_commit": "7196045da8775406b1be224fbb4be03baf643bbe",
   "baseline_tree": "3d21941b48a70a708c09ebedbef368468bde1109",
-  "source_parent": "f944db3818feb9fa6810eeef740955176c43a4df",
+  "source_parent": "8d236622e41572255b97bb1a42c87e1271a7eb82",
   "baseline_manifest_sha256": "216afcfe84def08afb1098e577fabf9e1cfec756bc9d40fce5d1cec70a701673",
   "purpose": "Presentation-only successor for clearer case findings, responsive project navigation and immediate workbench location cues. Pinned historical source reproduces the frozen teaching kit.",
   "baseline_files": [
@@ -551,8 +551,8 @@
     {
       "path": "discovery-r1.css",
       "mode": "100644",
-      "bytes": 5903,
-      "sha256": "637f59de21cc560edcc9cfaec56c47eb192eb9342aeec64fdde6dff06b88180f"
+      "bytes": 6327,
+      "sha256": "605c1af42faf5e2786c026ea32e57fd3e5525d216a58d5df3fff2f5042989287"
     },
     {
       "path": "downloads/Forensic_Scorecard_Kit.zip",
